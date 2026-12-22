@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jade Studio — Vente de produits numériques et affiliation</title>
+  <meta name="description" content="Explorez les outils de vente en ligne de Jade Studio et simulez la répartition des commissions entre vendeur et affiliés sur plusieurs niveaux.">
+  <link rel="icon" href="./signe.svg">
+  <script type="module" crossorigin src="./assets/index-ZLADkVUp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-nl0-EY8J.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+  </svg>
+  <div class="intro" id="accueil">
+    <header class="wrap">
+      <a class="logo" href="#accueil"><img src="./signe.svg" alt="" width="36" height="36">Jade Studio</a>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="#outils">Outils SaaS</a>
+        <a href="#offre">Vendeurs</a>
+        <a href="#affiliation">Affiliation</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="pill" href="#offre">Commencer <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"></button>
+    </header>
+    <div class="hero wrap">
+      <div class="copy">
+        <div class="label">Marketing digital & affiliation</div>
+        <h1>Vendez plus.<br><em>Ensemble.</em></h1>
+        <p>Avec les outils SaaS de Jade Studio, préparez vos campagnes et faites connaître vos produits numériques grâce à un réseau d’affiliés sur plusieurs niveaux.</p>
+        <div class="actions">
+          <a class="pill dark" href="#outils">Explorer les outils <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button id="demo"><span>▶</span> Voir la démo</button>
+        </div>
+      </div>
+      <img class="jade" src="./jade.png" alt="" fetchpriority="high" width="1254" height="1254">
+    </div>
+    <div class="formats wrap" aria-label="Formats de produits">
+      <span><svg><use href="#video"/></svg>Webinaires</span>
+      <span><svg><use href="#cap"/></svg>Formations</span>
+      <span><svg><use href="#book"/></svg>E-books</span>
+      <span><svg><use href="#layers"/></svg>Modèles</span>
+      <span><svg><use href="#mic"/></svg>Podcasts</span>
+    </div>
+  </div>
+  <main class="wrap">
+    <section id="outils">
+      <div class="label">Outils SaaS</div>
+      <h2>Vos outils de marketing digital</h2>
+      <div class="cards">
+        <article><b>01</b><h3>Liens de campagne</h3><p>Identifiez la provenance des visites dans votre outil d’analyse grâce aux paramètres UTM.</p><a href="#campagne">Créer un lien →</a></article>
+        <article><b>02</b><h3>Promotion de produits</h3><p>Préparez une annonce pour votre webinaire, votre formation ou votre e-book et transmettez-la à vos affiliés.</p><a href="#offre">Préparer une annonce →</a></article>
+        <article><b>03</b><h3>Marketing multiniveau</h3><p>Simulez la part de chaque vente qui revient au vendeur, à l’affilié direct et à ses parrains.</p><a href="#affiliation">Tester les commissions →</a></article>
+      </div>
+    </section>
+    <section id="campagne" class="grid">
+      <div>
+        <div class="label">Générateur de liens UTM</div>
+        <h2>Suivez vos campagnes</h2>
+        <p>Créez un lien distinct par canal. Une fois le lien partagé, consultez les visites dans l’outil d’analyse de votre site. Ce lien ne déclenche aucune commission.</p>
+      </div>
+      <form id="tracking">
+        <label>Page du produit<input type="url" name="page" required pattern="https?://.+" placeholder="https://exemple.com/webinaire"></label>
+        <div class="fields">
+          <label>Source<input name="source" required pattern=".*\S.*" placeholder="instagram"></label>
+          <label>Canal<input name="medium" required pattern=".*\S.*" placeholder="social"></label>
+        </div>
+        <label>Nom de la campagne<input name="campaign" required pattern=".*\S.*" placeholder="lancement"></label>
+        <button class="pill dark">Générer le lien</button>
+        <div id="generated" hidden>
+          <label>Lien à partager<input readonly id="link"></label>
+          <button type="button" id="attach" class="pill">Ajouter à mon annonce</button>
+        </div>
+      </form>
+    </section>
+    <section id="offre" class="grid">
+      <div>
+        <div class="label">Espace vendeur</div>
+        <h2>Faites connaître votre produit</h2>
+        <form id="draft">
+          <label>Titre du produit<input name="title" required maxlength="90" placeholder="Ex. Réussir son premier lancement"></label>
+          <div class="fields">
+            <label>Format<select name="format"><option>Webinaire</option><option>Formation</option><option>E-book</option><option>Modèle</option><option>Podcast</option></select></label>
+            <label>Prix ($ CA)<input type="number" name="price" value="100" min="0.01" max="1000000" step="0.01" required></label>
+          </div>
+          <label>Lien du produit (facultatif)<input name="product" type="url" pattern="https?://.+" placeholder="https://exemple.com/formation"></label>
+          <button class="pill dark">Enregistrer le brouillon</button>
+          <small role="status" id="status">Brouillon local uniquement. Aucun produit ne sera publié.</small>
+        </form>
+      </div>
+      <div class="panel" id="promotion">
+        <h3>Annonce à partager</h3>
+        <p id="ad"></p>
+        <button class="pill" id="copy">Copier l’annonce</button>
+        <small role="status" id="feedback"></small>
+      </div>
+    </section>
+    <section id="affiliation">
+      <div class="label">Marketing multiniveau (MLM)</div>
+      <h2>Qui touche quoi sur une vente ?</h2>
+      <p>Le premier niveau correspond à l’affilié qui apporte le client. Les niveaux suivants correspondent à ses parrains successifs. Chaque taux s’applique au prix de vente, sans rémunération pour le recrutement.</p>
+      <div class="grid">
+        <form id="rates">
+          <div class="fields">
+            <label>Vente ($ CA)<input id="sale" type="number" required min="0.01" max="1000000" step=".01" value="100"></label>
+            <label>Niveaux<select id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <div id="levels"></div>
+        </form>
+        <div class="panel" aria-live="polite">
+          <h3>Répartition estimée</h3>
+          <div id="result"></div>
+          <small>Simulation par vente, avant taxes et frais. Les taux sont donnés à titre d’exemple.</small>
+        </div>
+      </div>
+    </section>
+    <section class="grid" id="faq">
+      <h2>Questions fréquentes</h2>
+      <div>
+        <details><summary>Puis-je déjà encaisser une vente ?</summary><p>Cette première version permet de préparer votre offre et de tester les commissions. Le paiement et la livraison des produits ne sont pas encore intégrés à cette page.</p></details>
+        <details><summary>Comment fonctionne l’affiliation multiniveau ?</summary><p>Pour une vente de 100 $ avec des taux de 20 %, 5 % et 2 %, l’affilié direct reçoit 20 $, son parrain 5 $ et le parrain précédent 2 $. Il reste 73 $ au vendeur avant taxes et frais.</p></details>
+        <details><summary>Où est conservée mon offre ?</summary><p>Le dernier brouillon enregistré reste dans ce navigateur. Un nouvel enregistrement le remplace. Effacer les données du site supprime le brouillon.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="logo" href="#accueil"><img src="./signe.svg" width="32" alt="">Jade Studio</a><a href="#accueil">Retour en haut ↑</a></div></footer>
+  <dialog aria-labelledby="step">
+    <form method="dialog"><button aria-label="Fermer">×</button></form>
+    <div class="label" id="count"></div><h3 id="step"></h3><p id="description"></p>
+    <button class="pill dark" id="next"></button>
+  </dialog>
+</body>
+</html>
+
+

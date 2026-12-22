@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <g stroke="#101912" stroke-width="6">
+    <path id="a" d="M20 0v40M0 20h40"/>
+    <use href="#a" transform="rotate(30 20 20)"/>
+    <use href="#a" transform="rotate(60 20 20)"/>
+  </g>
+</svg>

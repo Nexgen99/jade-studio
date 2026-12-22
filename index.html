@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title data-text="title">Jade Studio · Vente et MLM</title>
+  <meta name="description" content="Utilisez les outils SaaS de Jade Studio pour promouvoir vos webinaires, formations et autres produits numériques avec un réseau d’affiliés sur plusieurs niveaux.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=003">
+  <link rel="stylesheet" href="tools.css?v=004">
+  <script src="language.js?v=005" defer></script>
+  <script src="app-004.js" defer></script>
+  <script src="tools.js?v=004" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body>
+  <header id="top" tabindex="-1">
+    <div class="logo"><img src="favicon.svg" width="36" height="36" alt=""><span data-text="brand">Jade Studio</span></div>
+    <div class="account">
+      <button type="button" aria-haspopup="dialog" aria-controls="auth" data-text="login">Connexion</button>
+      <button type="button" aria-haspopup="dialog" aria-controls="auth" data-text="signup">Inscription</button>
+    </div>
+  </header>
+  <dialog id="auth" aria-labelledby="authTitle">
+    <div class="mast"><img src="favicon.svg" width="34" alt=""><b id="authTitle">Jade Studio</b><button id="dismiss" type="button">×</button></div>
+    <div role="tablist">
+      <button role="tab" id="login" aria-controls="panel" data-text="login">Connexion</button>
+      <button role="tab" id="signup" aria-controls="panel" data-text="signup">Inscription</button>
+    </div>
+    <div role="tabpanel" id="panel">
+      <form method="post">
+        <div class="names">
+          <label><span></span><input name="first" autocomplete="given-name" maxlength="80" required></label>
+          <label><span></span><input name="last" autocomplete="family-name" maxlength="80"></label>
+        </div>
+        <label><span></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label><span></span><input name="password" type="password" maxlength="256" required></label>
+        <label><span></span><input name="confirm" type="password" autocomplete="new-password" maxlength="256" required></label>
+        <small id="hint"></small>
+        <button type="button" id="forgot"></button>
+        <div role="status"></div>
+        <button type="submit"></button>
+      </form>
+    </div>
+  </dialog>
+  <main>
+    <div class="hero"><div class="intro"><div class="status" data-text="soon">Marketing digital</div>
+      <h1><span data-text="line1">Vendez vos produits.</span> <span data-text="line2">Développez votre réseau.</span></h1>
+      <p><span data-text="intro">Utilisez les outils SaaS de Jade Studio pour promouvoir vos webinaires, formations et autres produits numériques avec un réseau d’affiliés sur plusieurs niveaux.</span></p><nav><a href="#tools"><span data-text="cta">Découvrir les outils</span> ↓</a><a href="#affiliation"><span data-text="mlmButton">Simuler les commissions</span></a></nav></div><img class="art" src="jade.svg" alt="">
+    </div>
+
+    <section id="tools">
+      <h2><span data-text="catalog">Les outils</span></h2>
+      <article class="find">
+        <div>
+          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><h3><span data-text="one">01</span> <span data-text="find">Campagnes</span></h3>
+          <p><span data-text="detail">Ajoutez des paramètres UTM à vos liens pour identifier les sources de trafic dans votre outil d’analyse.</span></p>
+        </div>
+        <a href="#campagne"><span data-text="linkButton">Créer un lien</span> →</a>
+      </article>
+      <article class="create">
+        <div>
+          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M4 15L17 2l5 5L9 20l-6 1z"/></svg><h3><span data-text="two">02</span> <span data-text="create">Vendeurs</span></h3>
+          <p><span data-text="plan">Présentez votre produit numérique dans une annonce prête à partager avec vos affiliés.</span></p>
+        </div>
+        <a href="#offre"><span data-text="offerButton">Préparer une annonce</span> →</a>
+      </article>
+      <article class="talk">
+        <div>
+          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V5Q3 3 5 3H19Q21 3 21 5V15Q21 17 19 17H9L3 21Z M8 9h8M8 12h5"/></svg><h3><span data-text="three">03</span> <span data-text="talk">Affiliation MLM</span></h3>
+          <p><span data-text="reply">Simulez la répartition d’une vente entre vous et vos affiliés sur un à cinq niveaux.</span></p>
+        </div>
+        <a href="#affiliation"><span data-text="mlmButton">Simuler les commissions</span> →</a>
+      </article>
+    </section>
+
+    <section class="tool" hidden tabindex="-1" id="campagne">
+      <h2><span data-text="utm">Générateur de liens UTM</span></h2>
+      <div><p><span data-text="utmHelp">Créez un lien par canal. Votre outil d’analyse pourra distinguer les visites depuis un courriel de celles d’un réseau social. Ce lien ne déclenche aucune commission.</span></p><a href="#tools">↑ <span data-text="back">Retour aux outils</span></a></div>
+      <form id="tracking">
+        <label><span data-text="page">Page du produit</span><input name="page" type="url" pattern="https?://.+" placeholder="https://example.com/" required></label>
+        <div class="pair">
+          <label><span data-text="source">Source</span><input name="source" placeholder="instagram" required pattern=".*\S.*"></label>
+          <label><span data-text="medium">Canal</span><input name="medium" placeholder="social" required pattern=".*\S.*"></label>
+        </div>
+        <label><span data-text="campaign">Nom de la campagne</span><input name="campaign" required pattern=".*\S.*"></label>
+        <button ><span data-text="linkButton">Créer un lien</span></button>
+        <div hidden id="generated">
+          <label><span data-text="generatedLink">Lien à partager</span><input id="link" readonly></label>
+          <button type="button" id="attach"><span data-text="attach">Ajouter à mon annonce</span></button>
+        </div>
+      </form>
+    </section>
+    <section class="tool" hidden tabindex="-1" id="offre">
+      <h2><span data-text="offerButton">Préparer une annonce</span></h2>
+      <form id="draft">
+        <label><span data-text="productTitle">Titre du produit</span><input name="title" maxlength="90" required></label>
+        <div class="pair">
+          <label><span data-text="format">Format</span><select name="format"><option value="webinar" data-text="webinar">Webinaire</option><option value="course" data-text="course">Formation</option><option value="ebook" data-text="ebook">Livre numérique</option><option value="template" data-text="template">Modèle</option><option value="podcast" data-text="podcast">Balado</option></select></label>
+          <label><span data-text="price">Prix ($ CA)</span><input name="price" type="number" min="0.01" max="1000000" step="0.01" value="100" required></label>
+        </div>
+        <label><span data-text="productLink">Lien du produit (facultatif)</span><input name="product" type="url" pattern="https?://.+" placeholder="https://example.com/"></label>
+        <button ><span data-text="save">Enregistrer le brouillon</span></button>
+        <output id="saved"></output>
+      </form>
+      <div class="panel">
+        <h3 data-text="adTitle">Votre annonce</h3>
+        <p id="ad"></p>
+        <button id="copy"><span data-text="copy">Copier l’annonce</span></button><output id="feedback"></output>
+        <a href="#affiliation"><span data-text="mlmButton">Simuler les commissions</span> →</a>
+        <a href="#tools">↑ <span data-text="back">Retour aux outils</span></a>
+      </div>
+    </section>
+    <section class="tool" hidden tabindex="-1" id="affiliation">
+      <h2><span data-text="mlm">Marketing multiniveau (MLM)</span></h2>
+      <div>
+        <p><span data-text="how">L’affilié direct apporte le client. Les niveaux suivants correspondent à ses parrains successifs. Chaque commission est calculée sur la vente du produit. Le recrutement seul ne rapporte rien.</span></p>
+        <form id="rates">
+          <div class="pair">
+            <label><span data-text="sale">Vente ($ CA)</span><input id="sale" type="number" min="0.01" max="1000000" step="0.01" value="100" required></label>
+            <label><span data-text="depth">Niveaux</span><select id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <div id="levels"></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h3 data-text="split">Répartition estimée</h3>
+        <div id="result" aria-live="polite"></div>
+        <p><span data-text="notice">Taux d’exemple, avant taxes et frais. Cette simulation ne déclenche aucun paiement.</span></p>
+        <a href="#tools">↑ <span data-text="back">Retour aux outils</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <img src="favicon.svg" width="28" height="28" alt=""><span data-text="brand">Jade Studio</span> <span data-text="version">0.0.4</span>
+    <a href="#top"><span data-text="top">Retour en haut</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M5 10L12 3L19 10"/></svg></a>
+  </footer>
+</body>
+</html>
+
+
+
