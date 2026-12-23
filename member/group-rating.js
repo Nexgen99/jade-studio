@@ -18,11 +18,11 @@ export function rating(row,clicks) {
      [t('Ventes','Sales','Ventas'),number(row[7]),5,40],
      [t('Commissions ($ CA)','Commissions (CAD)','Comisiones (CAD)'),number(row[8]),100,40]]
   ]
-  return metrics.map(parts=>{
+  return metrics.map((parts,index)=>{
     const known=parts.filter(([,value])=>value!==null)
     const weight=known.reduce((sum,[,,,w])=>sum+w,0)
     const points=known.reduce((sum,[,value,max,w])=>sum+w*Math.min(1,value/max),0)
-    const score=weight?Math.round(100*points/weight):null
+    const score=weight ? Math.round(index===0 ? points : 100*points/weight) : null
     const suffix=weight && weight<100?'*':''
     return {score,parts,badge:score===null?'—':String(score)+suffix,
       label:score===null?unavailable:score+' / 100'+(suffix?' · '+partial:'')}
@@ -32,5 +32,5 @@ export function breakdown(row,clicks) {
   return '<div class="jg-ratings">'+rating(row,clicks).map(({label,parts},i)=>
     `<section><strong>${dimensions[i]} · ${label}</strong>
     ${parts.map(([name,value,max,weight])=>`<div><span>${esc(name)} · ${weight} %</span><b>${value===null?'—':format.format(value)} / ${format.format(max)}</b></div>`).join('')}</section>`
-  ).join('')+`<p>${t('Chaque critère est plafonné à son objectif. Les données manquantes sont exclues du calcul. Résultats cumulés depuis le début du suivi.','Each metric is capped at its target. Missing values are excluded. Results are cumulative since tracking began.','Cada indicador se limita a su objetivo. Se omiten los datos desconocidos. Resultados acumulados desde el inicio del seguimiento.')}</p></div>`
+  ).join('')+`<p>${t('Chaque critère est plafonné à son objectif. Une donnée manquante ne rapporte aucun point de potentiel. Les résultats cumulés se basent uniquement sur les données disponibles.','Each metric is capped at its target. Missing data earns no potential points. Cumulative results use only available data.','Cada indicador se limita a su objetivo. Los datos faltantes no suman puntos de potencial. Los resultados acumulados solo incluyen datos disponibles.')}</p></div>`
 }

@@ -56,10 +56,12 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
   function paintRatings() {
     for(const badge of main.querySelectorAll('[data-group] .jg-score')) {
       const row=rows('groups')[Number(badge.parentElement.dataset.group)]
-      const result=stateOf(row)==='untreated'
-        ? {badge:'0',label:'0 · '+postStates.get('untreated')[0]}
-        : rating(row,clicks)[dimension]
+      const result=rating(row,clicks)[dimension]
       badge.textContent=result.badge
+      badge.toggleAttribute('data-rated',result.score!==null)
+      badge.toggleAttribute('data-perfect',result.score===100)
+      if(result.score===null) badge.style.removeProperty('--score-hue')
+      else badge.style.setProperty('--score-hue',String(result.score*1.2))
       badge.title=dimensions[dimension]+' · '+result.label
       badge.setAttribute('aria-label',badge.title)
     }
@@ -120,7 +122,9 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     cancel()
     if (!list.length) return status(reason || t('Aucun nouveau groupe trouvé.', 'No new groups found.', 'No se encontraron grupos nuevos.'))
     page = Math.floor(rows('groups').length / capacity)
-    const ok = await commit('groups', data => data.push(...list), false)
+    const ranked = list.map(row=>({row, score:rating(row,null)[0].score ?? -1}))
+      .sort((a,b)=>b.score-a.score).map(item=>item.row)
+    const ok = await commit('groups', data => data.push(...ranked), false)
     status(ok ? [reason, t('Groupes importés','Groups imported','Grupos importados') + ' · ' + list.length].filter(Boolean).join(' — ')
       : t('Import non enregistré. Réessaie.', 'Import not saved. Try again.', 'Importación no guardada. Vuelve a intentarlo.'))
   }
@@ -243,7 +247,8 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
           const content=name
             ? `<button type="button" data-group="${i}" title="${esc(name)}"><b class="jg-score"></b><span>${esc(name)}</span></button>${statusControl(groups[i],i)}`
             : `<div class="jg-empty"><b class="jg-score">0</b></div><span class="jg-empty-mark" role="img" aria-label="${postStates.get('untreated')[0]}">${statusIcon('untreated')}</span>`
-          return `<td data-tier="${tier}"><div class="jg-cell"><small title="${level}" aria-label="${level}, ${r+1}">${r+1}</small>${content}</div></td>`
+          const line=name ? '' : `<small title="${level}" aria-label="${level}, ${r+1}">${r+1}</small>`
+          return `<td data-tier="${tier}"><div class="jg-cell">${line}${content}</div></td>`
         }).join('')}</tr>`).join('')}</tbody></table></div>
       </div></section>`
     status(message)
