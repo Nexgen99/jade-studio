@@ -1101,13 +1101,8 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
 .jg td { height:41px; padding:0 4px; border-top:1px solid #263934 }
 .jg tr:nth-child(even) td { background:#152521 }
 .jg-cell { display:flex; align-items:center; gap:4px; height:36px }
-.jg-cell small {
-  flex:0 0 26px; color:#8cc8b6; text-align:center; font-size:12px;
-  font-variant-numeric:tabular-nums; border-right:1px solid #38514b;
-}
 .jg tbody tr:nth-child(n+10) td { background:#222729; border-color:#363d3f }
 .jg tbody tr:nth-child(n+10):nth-child(even) td { background:#262c2e }
-.jg tbody tr:nth-child(n+10) small { color:#b0baba; border-color:#465052 }
 .jg tbody tr:nth-child(n+10) button { color:#d0d6d6 }
 .jg tbody tr:is(:nth-child(10),:nth-child(20),:nth-child(30)) td { border-top:3px solid #738880 }
 .jg-connection { margin-left:auto; font-size:13px; color:var(--muted); gap:7px; min-height:32px }
@@ -1159,7 +1154,6 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
 .jg td .jg-mark-button { flex:0 0 28px; padding:0; justify-content:center; border-radius:6px }
 .jg td .jg-mark-button:hover .jg-mark rect { fill-opacity:.22 }
 .jg-cell { gap:1px }
-.jg-cell small { flex-basis:22px }
 .jg td button[data-group] { padding-inline:2px; gap:2px }
 .jg-score { flex-basis:27px }
 .jg-choices { display:grid; gap:7px; margin-top:16px }
@@ -1174,19 +1168,15 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
   color:hsl(var(--score-hue) 90% 76%);
 }
 .jg-cell .jg-score[data-perfect] {
-  color:#071612;
-  font-weight:800;
-  background:#66ff94;
-  box-shadow:0 0 6px #66ff9480;
+  color:#8af4ba;
+  background:#194833;
+  font-weight:700;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .jg-cell .jg-score[data-perfect] { animation:jg-disco 3s ease-in-out infinite }
-  @keyframes jg-disco {
-    0%,100% { background:#66ff94; box-shadow:0 0 4px #66ff9480 }
-    20% { background:#58eeff; box-shadow:0 0 10px #58eeffcc }
-    40% { background:#c4a2ff; box-shadow:0 0 5px #c4a2ff99 }
-    60% { background:#ff8bdd; box-shadow:0 0 10px #ff8bddcc }
-    80% { background:#ffe364; box-shadow:0 0 5px #ffe36499 }
+  .jg-cell .jg-score[data-perfect] { animation:jg-pulse 3s ease-in-out infinite }
+  @keyframes jg-pulse {
+    0%,100% { box-shadow:0 0 0 transparent }
+    50% { background:#20563e; box-shadow:0 0 5px #62eabb45 }
   }
 }
 .jg-reset { margin-left:auto; min-height:36px; gap:7px; font-size:13px }

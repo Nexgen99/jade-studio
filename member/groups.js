@@ -120,11 +120,16 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!job) return
     const list = job.result.list
     cancel()
-    if (!list.length) return status(reason || t('Aucun nouveau groupe trouvé.', 'No new groups found.', 'No se encontraron grupos nuevos.'))
-    page = Math.floor(rows('groups').length / capacity)
+    if (reason===missing || reason===interrupted || (reason===stopped && !list.length)) {
+      if(get('.jg')) show()
+      return status(reason)
+    }
+    page = 0
     const ranked = list.map(row=>({row, score:rating(row,null)[0].score ?? -1}))
       .sort((a,b)=>b.score-a.score).map(item=>item.row)
-    const ok = await commit('groups', data => data.push(...ranked), false)
+    const ok = await commit('groups', data => data.splice(0,data.length,...ranked), false)
+    if(!ok && get('.jg')) show()
+    if(ok && !list.length) return status(t('Aucun groupe trouvé.', 'No groups found.', 'No se encontraron grupos.'))
     status(ok ? [reason, t('Groupes importés','Groups imported','Grupos importados') + ' · ' + list.length].filter(Boolean).join(' — ')
       : t('Import non enregistré. Réessaie.', 'Import not saved. Try again.', 'Importación no guardada. Vuelve a intentarlo.'))
   }
@@ -151,7 +156,11 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     keyword = get('#jg-query').value.trim()
     exclusions = get('#jg-exclude').value.trim()
     if (!keyword) return get('#jg-query').focus()
-    job = {id:crypto.randomUUID(), result:selection(rows('groups'),keyword,exclusions)}
+    job = {id:crypto.randomUUID(), result:selection([],keyword,exclusions)}
+    page=0
+    dimension=0
+    clicks=null
+    show()
     status(t('Connexion à l’extension…','Connecting to the extension…','Conectando con la extensión…'))
     timer = setTimeout(() => finish(missing), 4500)
     send({type:'start',id:job.id,keyword})
@@ -211,7 +220,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     }
   }
   function show() {
-    const groups = rows('groups')
+    const groups = job ? [] : rows('groups')
     const pages = Math.max(1,Math.ceil(groups.length / capacity))
     page = Math.min(page,pages-1)
     const start = page * capacity
@@ -247,15 +256,14 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
           const content=name
             ? `<button type="button" data-group="${i}" title="${esc(name)}"><b class="jg-score"></b><span>${esc(name)}</span></button>${statusControl(groups[i],i)}`
             : `<div class="jg-empty"><b class="jg-score">0</b></div><span class="jg-empty-mark" role="img" aria-label="${postStates.get('untreated')[0]}">${statusIcon('untreated')}</span>`
-          const line=name ? '' : `<small title="${level}" aria-label="${level}, ${r+1}">${r+1}</small>`
-          return `<td data-tier="${tier}"><div class="jg-cell">${line}${content}</div></td>`
+          return `<td data-tier="${tier}" title="${level}"><div class="jg-cell">${content}</div></td>`
         }).join('')}</tr>`).join('')}</tbody></table></div>
       </div></section>`
     status(message)
     get('.jg-reset').onclick=resetBoard
     get('.jg-rank select').onchange=e=>{dimension=Number(e.target.value);paintRatings()}
     paintRatings()
-    loadClicks(get('.jg'))
+    if(!job) loadClicks(get('.jg'))
     updateConnection(connection)
     window.dispatchEvent(new Event('jade:connection:check'))
     get('.jg-search').onsubmit = submit
@@ -269,5 +277,5 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
       if (b) details(+b.dataset.group)
     }
   }
-  return {show,leave:()=>finish(stopped)}
+  return {show,leave:()=>{if(job){cancel();message=stopped}}}
 }
