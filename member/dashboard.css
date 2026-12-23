@@ -1159,7 +1159,6 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
 .jg td .jg-mark-button:hover .jg-mark rect { fill-opacity:.22 }
 .jg-cell { gap:1px }
 .jg td button[data-group] { padding-inline:2px; gap:2px }
-.jg-score { flex-basis:48px }
 .jg-cell [data-group] .jg-score { cursor:help; pointer-events:auto }
 #jg-score-tip {
   position:fixed; z-index:1000; box-sizing:border-box; width:min(350px,calc(100vw - 16px));

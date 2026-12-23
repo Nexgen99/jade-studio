@@ -112,7 +112,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     for(const badge of main.querySelectorAll('[data-group] .jg-score')) {
       const row=rows('groups')[Number(badge.parentElement.dataset.group)]
       const result=rating(row,clicks)
-      badge.textContent=result.badge
+      badge.textContent=String(result.score)
       badge.toggleAttribute('data-rated',result.score!==null)
       badge.toggleAttribute('data-perfect',result.score===100)
       if(result.score===null) badge.style.removeProperty('--score-hue')
