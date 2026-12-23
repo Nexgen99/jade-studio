@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Jade Studio",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "minimum_chrome_version": "106",
   "description": "__MSG_description__",
   "default_locale": "en",
@@ -12,6 +12,12 @@
     "128": "icons/jade-128.png"
   },
   "action": {
+    "default_icon": {
+      "16": "icons/jade-16.png",
+      "32": "icons/jade-32.png",
+      "48": "icons/jade-48.png",
+      "128": "icons/jade-128.png"
+    },
     "default_title": "Jade Studio",
     "default_popup": "popup.html"
   },
@@ -20,7 +26,11 @@
   "content_scripts": [
     {
       "matches":["https://dev.jade-studio.ca/dashboard.html*"],
-      "js":["modules/groups/bridge.js"]
+      "js":["modules/connection/dashboard.js","modules/groups/bridge.js"]
+    },
+    {
+      "matches":["https://www.facebook.com/*","https://facebook.com/*","https://m.facebook.com/*"],
+      "js":["modules/connection/facebook.js"]
     },
     {
       "matches":["https://www.facebook.com/search/groups/*"],

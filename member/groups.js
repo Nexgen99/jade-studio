@@ -35,6 +35,24 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
   const missing = t('Active l’extension Jade Studio dans Chrome puis recharge cette page.', 'Enable the Jade Studio extension in Chrome and reload this page.', 'Activa la extensión Jade Studio en Chrome y recarga esta página.')
   const interrupted = t('Recherche interrompue. Vérifie ta session Facebook.', 'Search interrupted. Check your Facebook session.', 'Búsqueda interrumpida. Comprueba tu sesión de Facebook.')
   const send = detail => window.dispatchEvent(new CustomEvent('jade:groups:request',{detail}))
+  const connectionLabels = {
+    ready: t('Facebook détecté','Facebook detected','Facebook detectado'),
+    login: t('Se reconnecter à Facebook','Sign in to Facebook again','Volver a iniciar sesión en Facebook'),
+    closed: t('Ouvrir Facebook','Open Facebook','Abrir Facebook'),
+    unknown: t('Vérifier Facebook','Check Facebook','Verificar Facebook'),
+    missing: t('Extension non détectée','Extension not detected','Extensión no detectada')
+  }
+  let connection = 'missing'
+  function updateConnection(state) {
+    if (!Object.hasOwn(connectionLabels,state)) return
+    connection = state
+    const link = get('.jg-connection')
+    if (!link) return
+    link.dataset.state = state
+    link.textContent = connectionLabels[state]
+    link.href = state === 'missing' ? '/Jade-Studio-0.0.2.zip' : 'https://www.facebook.com/'
+  }
+  window.addEventListener('jade:connection:state', e => updateConnection(e.detail))
   function cancel() {
     clearTimeout(timer)
     const id = job?.id
@@ -114,6 +132,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
       <div class="jg-board">
         <div class="jg-top"><h2>${icon('calendar')}${t('Répartition par jour','Groups by day','Distribución por día')}</h2>
         <span>${groups.length} ${groups.length === 1 ? t('groupe','group','grupo') : t('groupes','groups','grupos')}</span>
+        <a class="jg-connection" target="_blank" rel="noopener noreferrer"></a>
         <div class="jg-pages"><button aria-label="${t('Page précédente','Previous page','Página anterior')}" ${page ? '' : 'disabled'}>${icon('prev')}</button>
         ${page+1} / ${pages}<button aria-label="${t('Page suivante','Next page','Página siguiente')}" ${page+1 < pages ? '' : 'disabled'}>${icon('next')}</button></div></div>
         <div class="jg-scroll" tabindex="0" role="region" aria-label="${t('Groupes par jour','Groups by day','Grupos por día')}">
@@ -121,10 +140,14 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
         <tbody>${Array.from({length:39},(_,r)=>`<tr>${days.map((_,c)=>{
           const i = start+r*7+c
           const name = groups[i]?.[0]
-          return `<td>${name ? `<button type="button" data-group="${i}" title="${esc(name)}"><span>${esc(name)}</span></button>` : ''}</td>`
+          const tier = Math.floor((r+1)/10)+1
+          const level = t('Palier','Tier','Nivel') + ' ' + tier
+          return `<td data-tier="${tier}"><div class="jg-cell"><small title="${level}" aria-label="${level}, ${r+1}">${r+1}</small>${name ? `<button type="button" data-group="${i}" title="${esc(name)}"><span>${esc(name)}</span></button>` : ''}</div></td>`
         }).join('')}</tr>`).join('')}</tbody></table></div>
       </div></section>`
     status(message)
+    updateConnection(connection)
+    window.dispatchEvent(new Event('jade:connection:check'))
     get('.jg-search').onsubmit = submit
     get('.jg-search').oninput = () => {keyword=get('#jg-query').value; exclusions=get('#jg-exclude').value}
     get('.jg-pages').firstElementChild.onclick = () => {page--; show()}

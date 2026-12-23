@@ -18,3 +18,6 @@ summary:hover,a:hover,#installed a:hover{background:#214638}
 a:focus-visible,summary:focus-visible{outline:2px solid #efc77b;outline-offset:-2px}
 svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #installed svg,details svg{color:#62eabb}
+#installed a+a{margin-top:8px}
+#installed output{display:block;font-size:12px;color:#e8cd93;font-weight:400;margin-top:3px}
+#installed output[data-state=ready]{color:#83f3cf}

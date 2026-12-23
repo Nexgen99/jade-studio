@@ -32,3 +32,24 @@ for (const [section,keys] of labels.sections) {
   }
   if (details.children.length > 1) el('shortcuts').append(details)
 }
+
+const connection = document.createElement('a')
+connection.href='https://www.facebook.com/'
+connection.target='_blank'
+connection.rel='noopener noreferrer'
+const strings = ({
+  fr:['Liaison Facebook','Facebook détecté','Reconnexion requise','Ouvrir Facebook','Session à vérifier'],
+  en:['Facebook connection','Facebook detected','Sign in again','Open Facebook','Check session'],
+  es:['Conexión con Facebook','Facebook detectado','Volver a iniciar sesión','Abrir Facebook','Verificar sesión']
+})[document.documentElement.lang]
+connection.innerHTML = jadeIcons.links + '<span>'+strings[0]+'<output></output></span><small>0.0.1</small>'
+el('installed').append(connection)
+async function refresh() {
+  const output=connection.querySelector('output')
+  let state
+  try { state=await chrome.runtime.sendMessage({module:'connection',type:'check'}) } catch {}
+  output.textContent=strings[({ready:1,login:2,closed:3})[state] || 4]
+  output.dataset.state=state || 'unknown'
+}
+refresh()
+setInterval(refresh,5000)

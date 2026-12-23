@@ -54,6 +54,7 @@ async function handle(message,sender) {
 }
 
 chrome.runtime.onMessage.addListener((message,sender,respond) => {
+  if (message.module === 'connection') return
   handle(message,sender).then(respond,()=>respond({ok:false}))
   return true
 })
