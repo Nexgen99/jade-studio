@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="titre desc" font-family="'Segoe UI',system-ui,sans-serif">
+  <title id="titre">Schéma du changement de profil dans Liaison Facebook</title>
+  <desc id="desc">À gauche, la fenêtre Liaison Facebook montre le profil fictif Léa Exemple actif et deux Pages fictives dont le nom est cliquable. À droite, quatre étapes : cliquer sur un nom, laisser la fenêtre temporaire ouverte, attendre la relecture, vérifier le repère Actif.</desc>
+  <rect width="900" height="440" rx="16" fill="#0d1715"/>
+
+  <rect x="24" y="24" width="410" height="392" rx="14" fill="#10241f" stroke="#39735f"/>
+  <text x="44" y="58" font-size="17" font-weight="600" fill="#f0faf6">Liaison Facebook</text>
+  <rect x="40" y="76" width="378" height="68" rx="10" fill="#18362e"/>
+  <circle cx="58" cy="99" r="5" fill="#62eabb"/>
+  <text x="72" y="104" font-size="14" font-weight="600" fill="#62eabb">Facebook détecté</text>
+  <text x="54" y="130" font-size="14" font-weight="600" fill="#f0faf6">Léa Exemple</text>
+
+  <text x="44" y="176" font-size="15" font-weight="600" fill="#f0faf6">Profils et Pages</text>
+  <text x="44" y="200" font-size="12" fill="#a9c4bc">Clique sur un nom pour changer de profil sur Facebook.</text>
+  <g stroke="#2b4a41"><path d="M44 250h370M44 292h370M44 334h370"/></g>
+  <g font-size="14">
+    <text x="44" y="236" fill="#f0faf6">Léa Exemple</text>
+    <text x="44" y="278" font-weight="600" fill="#62eabb">Atelier photo fictif</text>
+    <text x="44" y="320" font-weight="600" fill="#62eabb">Boutique fictive</text>
+  </g>
+  <g font-size="12" fill="#a9c4bc">
+    <text x="290" y="236">Profil</text><text x="290" y="278">Page</text><text x="290" y="320">Page</text>
+  </g>
+  <rect x="356" y="219" width="54" height="24" rx="12" fill="#17473b"/>
+  <text x="383" y="235" font-size="12" font-weight="700" text-anchor="middle" fill="#62eabb">Actif</text>
+  <rect x="44" y="362" width="96" height="34" rx="8" fill="#18362e" stroke="#39735f"/>
+  <text x="92" y="384" font-size="13" text-anchor="middle" fill="#f0faf6">Actualiser</text>
+
+  <text x="466" y="58" font-size="17" font-weight="600" fill="#f0faf6">Changer de profil</text>
+  <g fill="#62eabb">
+    <circle cx="480" cy="98" r="14"/><circle cx="480" cy="164" r="14"/><circle cx="480" cy="230" r="14"/><circle cx="480" cy="296" r="14"/>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle" fill="#10241f">
+    <text x="480" y="103">1</text><text x="480" y="169">2</text><text x="480" y="235">3</text><text x="480" y="301">4</text>
+  </g>
+  <g font-size="14" font-weight="600" fill="#f0faf6">
+    <text x="508" y="96">Cliquez sur un nom</text>
+    <text x="508" y="162">Laissez la fenêtre temporaire ouverte</text>
+    <text x="508" y="228">Attendez la relecture</text>
+    <text x="508" y="294">Vérifiez le repère « Actif »</text>
+  </g>
+  <g font-size="12.5" fill="#a9c4bc">
+    <text x="508" y="115">Le profil déjà actif n’est pas cliquable.</text>
+    <text x="508" y="181">Elle sélectionne le profil, puis se ferme.</text>
+    <text x="508" y="247">Jade Studio relit la liste des profils sur Facebook.</text>
+    <text x="508" y="313">Il indique le profil confirmé par Facebook.</text>
+  </g>
+  <rect x="466" y="340" width="410" height="56" rx="10" fill="#33290f" stroke="#c9973f"/>
+  <text x="482" y="363" font-size="13" font-weight="600" fill="#ffda91">Changement bloqué</text>
+  <text x="482" y="383" font-size="12.5" fill="#f3e3bd">Pendant un scan ou si deux profils portent le même nom.</text>
+</svg>

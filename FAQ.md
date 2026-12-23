@@ -496,9 +496,9 @@ Cet outil recherche des groupes par mot-clé, les classe par note et répartit v
 
 ### Comment installer l’extension ?
 
-La version actuelle est l’extension **0.0.9**, avec le module Groupes Facebook **0.0.8** et le module Liaison Facebook **0.0.1**. Elle demande Chrome 106 ou plus récent, sur ordinateur.
+La version actuelle est l’extension **0.0.14**, avec le module Groupes Facebook **0.0.10** et le module Liaison Facebook **0.0.6**. Elle demande Chrome 106 ou plus récent, sur ordinateur.
 
-1. Téléchargez [Jade-Studio-0.0.9.zip](https://dev.jade-studio.ca/Jade-Studio-0.0.9.zip) et décompressez-le dans un dossier que vous conserverez.
+1. Téléchargez [Jade-Studio-0.0.14.zip](https://dev.jade-studio.ca/Jade-Studio-0.0.14.zip) et décompressez-le dans un dossier que vous conserverez.
 2. Ouvrez `chrome://extensions` et activez le **Mode développeur**.
 3. Cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier.
 4. Rechargez l’espace membre.
@@ -513,7 +513,34 @@ Pour une mise à jour, remplacez le contenu du dossier, actualisez l’extension
 | Se reconnecter à Facebook | Ouvrez Facebook et connectez-vous |
 | Ouvrir Facebook | Ouvrez Facebook dans le même navigateur |
 | Vérifier Facebook | L’état de la session n’a pas pu être confirmé. Ouvrez Facebook pour le vérifier |
-| Extension non détectée | Cliquez sur le texte pour télécharger l’extension, puis installez-la |
+| Extension non détectée | Téléchargez l’extension depuis la fenêtre **Liaison Facebook**, puis installez-la |
+| Profils différents détectés | Gardez seulement les onglets Facebook du même profil, puis actualisez |
+| Hors connexion | Vérifiez votre connexion Internet |
+
+Le bouton **Facebook** en haut de l’espace membre affiche une pastille de couleur et, si Facebook le montre, le nom du profil actif. Cliquez dessus pour ouvrir **Liaison Facebook**. Vous y voyez l’état, vos profils et vos Pages, ainsi que les derniers événements de la session Chrome.
+
+### Comment changer de profil Facebook ?
+
+1. Ouvrez **Liaison Facebook** et attendez la fin de la lecture des profils et des Pages.
+2. Cliquez sur le nom à utiliser. Le profil déjà actif n’est pas cliquable.
+3. Laissez ouverte la fenêtre Facebook temporaire. Elle sélectionne le profil, puis se ferme.
+4. Attendez la relecture de la liste. Le repère **Actif** indique le profil confirmé par Facebook.
+
+![Schéma de la fenêtre Liaison Facebook avec un profil actif, deux Pages fictives et les quatre étapes du changement](docs/faq-liaison.svg)
+
+> [!IMPORTANT]
+> Le changement s’applique à votre session Facebook dans ce navigateur. Il a été testé par simulation. En conditions réelles, seul l’affichage des boutons a été vérifié, sans changer de profil.
+
+### Pourquoi ne puis-je pas changer de profil ?
+
+- Un scan de groupes est en cours. Terminez-le d’abord.
+- Deux profils portent le même nom, ou le profil actif n’a pas pu être reconnu. Jade Studio ne choisit pas à votre place.
+- Le nom vient seulement de la liste de vos Pages et n’apparaît pas dans le sélecteur de profils de Facebook.
+- Le message « Changement non confirmé » s’affiche. Cliquez sur **Actualiser** et vérifiez le profil actif avant de recommencer.
+
+### Que se passe-t-il si le profil change pendant un scan ?
+
+Le scan s’arrête s’il détecte un autre profil. Si la session n’est plus lisible, il se met en pause pendant 2 minutes au plus. Il reprend seulement si le même profil est reconnu.
 
 ### Comment lancer une recherche ?
 

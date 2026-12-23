@@ -53,9 +53,9 @@ Jade Studio est en développement. Chaque composant a sa propre version.
 | Composant | Version |
 | --- | --- |
 | Site | 0.0.4 |
-| Extension Jade Studio pour Chrome | [0.0.9](https://dev.jade-studio.ca/Jade-Studio-0.0.9.zip) |
-| Module Groupes Facebook de l’extension | 0.0.8 |
-| Module Liaison Facebook de l’extension | 0.0.1 |
+| Extension Jade Studio pour Chrome | [0.0.14](https://dev.jade-studio.ca/Jade-Studio-0.0.14.zip) |
+| Module Groupes Facebook de l’extension | 0.0.10 |
+| Module Liaison Facebook de l’extension | 0.0.6 |
 
 | Adresse | Contenu |
 | --- | --- |
@@ -122,6 +122,8 @@ Cliquez sur votre prénom ou votre initiale en haut à droite. **Profil** affich
 ### Marketing
 
 **Groupes Facebook** recherche des groupes par mot-clé à l’aide de l’extension Chrome, jusqu’à 1 000 par scan. Les 273 premiers sont répartis sur la semaine et les suivants vont en réserve. Une note sur 100 combine le potentiel du groupe et vos résultats. Le scan a été vérifié par simulation et un essai réel complet sur Facebook reste à faire. Consultez le [guide illustré](FAQ.md#groupes-facebook).
+
+**Liaison Facebook** affiche l’état de la session, vos profils et vos Pages. Un clic sur un nom [change de profil Facebook](FAQ.md#comment-changer-de-profil-facebook-). Cette fonction a été testée par simulation, sans changement de profil réel.
 
 Dans **Liens UTM et QR**, enregistrez une campagne puis sélectionnez **Créer un lien court**. Donnez un nom à la publication et, si nécessaire, choisissez un produit, un affilié, un code personnalisé et une date d’expiration. Conservez le code affilié du vendeur dans l’adresse de destination. Le choix d’un affilié sert au classement interne.
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Jade Studio",
-  "version": "0.0.9",
+  "version": "0.0.14",
   "minimum_chrome_version": "106",
   "description": "__MSG_description__",
   "default_locale": "en",
@@ -30,7 +30,7 @@
     },
     {
       "matches":["https://www.facebook.com/*","https://facebook.com/*","https://m.facebook.com/*"],
-      "js":["modules/connection/facebook.js"]
+      "js":["modules/connection/facebook.js","modules/connection/directory.js"]
     },
     {
       "matches":["https://www.facebook.com/search/groups/*"],

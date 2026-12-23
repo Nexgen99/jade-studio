@@ -1289,3 +1289,34 @@ dialog .jt-switch input,.jt-sub input[type=checkbox] { width:17px; height:17px; 
   .jt-pair { grid-template-columns:1fr; gap:0 }
   #jt .jt-goal { padding:12px; gap:8px }
 }
+
+/* Liaison Facebook — espace connecté */
+#jf-link { flex:none; gap:8px; padding:8px 11px; border:1px solid #334842; background:#13221f; color:#c4dad3; font-size:13px }
+#jf-link:hover { border-color:var(--jade) }
+#jf-link i,.jf-summary strong::before { content:''; display:inline-block; height:8px; width:8px; border-radius:50%; background:var(--jf-tone,var(--gold)) }
+:is(#jf-link,.jf-summary)[data-state=ready] { --jf-tone:var(--jade) }
+:is(#jf-link,.jf-summary):is([data-state=login],[data-state=offline],[data-state=conflict]) { --jf-tone:#ff9d94 }
+:is(#jf-link,.jf-summary):is([data-state=closed],[data-state=missing]) { --jf-tone:var(--muted) }
+.jf-summary { display:grid; gap:6px; padding:16px; border-radius:12px; background:#10211d; color:var(--jf-tone,var(--gold)) }
+.jf-summary strong::before { margin-right:9px }
+.jf-summary b { color:#f4fcfa; overflow-wrap:anywhere }
+#jf-details p,.jf-summary small,#jf-details time { font-size:13px; color:var(--muted) }
+#jf-details p { margin:12px 0 }
+#jf-details h3 { font-size:15px; margin:20px 0 8px }
+#jf-details ul { list-style:none; margin:0 0 16px; padding:0; max-height:32vh; overflow:auto }
+#jf-details li { display:flex; gap:14px; align-items:baseline; font-size:13px; padding:10px 0; border-bottom:1px solid var(--line) }
+#jf-details time { flex:none; font-variant-numeric:tabular-nums }
+.jf-actions { flex-wrap:wrap; justify-content:space-between }
+.jf-actions a { color:var(--jade) }
+#jf-link span {max-width:min(17vw,230px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1250px){#jf-link span {display:none} #jf-link {padding:8px}}
+@media(max-width:650px){#workspace>header {gap:8px} #workspace>header h1 {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #jf-link {gap:4px;padding:6px}}
+
+#jf-details .jf-profiles li {align-items:center;gap:8px}
+.jf-profiles span {flex:1;overflow-wrap:anywhere}
+.jf-profiles small {color:var(--muted)}
+.jf-profiles strong {background:#17473b;color:var(--jade);border-radius:12px;padding:3px 9px;font-size:12px}
+.jf-profiles button[data-jf-switch] {flex:1;min-width:0;text-align:left;justify-content:flex-start;color:var(--jade);background:transparent;border:0;padding:6px 0;overflow-wrap:anywhere;font:inherit;font-weight:600;cursor:pointer}
+.jf-profiles button[data-jf-switch]:hover {text-decoration:underline}
+.jf-profiles button[data-jf-switch]:focus-visible {outline:2px solid var(--jade);outline-offset:2px}
+.jf-profiles button[data-jf-switch]:disabled {opacity:.6;cursor:wait}

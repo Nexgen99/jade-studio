@@ -1,7 +1,7 @@
 const lang = navigator.language.toLowerCase().split('-')[0]
 const labels = jadeCatalog[lang] || jadeCatalog.en
 document.documentElement.lang = jadeCatalog[lang] ? lang : 'en'
-const modules = [{key:'groups', version:'0.0.8'}]
+const modules = [{key:'groups', version:'0.0.10'}]
 const el = id => document.getElementById(id)
 const link = (key, a = document.createElement('a')) => {
   a.href = 'https://dev.jade-studio.ca/dashboard.html#' + key
@@ -42,13 +42,14 @@ const strings = ({
   en:['Facebook connection','Facebook detected','Sign in again','Open Facebook','Check session'],
   es:['Conexión con Facebook','Facebook detectado','Volver a iniciar sesión','Abrir Facebook','Verificar sesión']
 })[document.documentElement.lang]
-connection.innerHTML = jadeIcons.links + '<span>'+strings[0]+'<output></output></span><small>0.0.1</small>'
+connection.innerHTML = jadeIcons.links + '<span>'+strings[0]+'<output></output></span><small>0.0.6</small>'
 el('installed').append(connection)
 async function refresh() {
   const output=connection.querySelector('output')
-  let state
-  try { state=await chrome.runtime.sendMessage({module:'connection',type:'check'}) } catch {}
-  output.textContent=strings[({ready:1,login:2,closed:3})[state] || 4]
+  let snapshot
+  try { snapshot=await chrome.runtime.sendMessage({module:'connection',type:'snapshot'}) } catch {}
+  const state=snapshot?.state
+  output.textContent=strings[({ready:1,login:2,closed:3})[state] || 4]+(state==='ready' && snapshot.name?' · '+snapshot.name:'')
   output.dataset.state=state || 'unknown'
 }
 refresh()
