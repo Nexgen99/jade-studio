@@ -1,0 +1,756 @@
+# FAQ de Jade Studio
+
+Cette FAQ décrit la version active sur [dev.jade-studio.ca](https://dev.jade-studio.ca). Pour une présentation générale du projet, consultez le [README](README.md).
+
+## Sommaire
+
+**Premiers pas**
+
+- [Découvrir Jade Studio](#découvrir-jade-studio)
+- [Langues et affichage](#langues-et-affichage)
+
+**Outils publics**
+
+- [Générateur de liens UTM](#générateur-de-liens-utm)
+- [Préparer une annonce](#préparer-une-annonce)
+- [Simuler les commissions](#simuler-les-commissions)
+
+**Compte**
+
+- [Compte et connexion](#compte-et-connexion)
+- [Courriels et délais](#courriels-et-délais)
+
+**Espace membre**
+
+- [Utiliser les outils membres](#utiliser-les-outils-membres)
+- Espace personnel avec [Tableau de bord](#tableau-de-bord), [Mes tâches](#mes-tâches) et [Horaire](#horaire)
+- Marketing avec [Créateur de publicités](#créateur-de-publicités), [Publication hebdomadaire](#publication-hebdomadaire), [Groupes Facebook](#groupes-facebook), [Tags](#tags) et [Liens UTM et QR](#liens-utm-et-qr)
+- Communauté avec [Messages](#messages), [Invitations](#invitations), [Commentaires](#commentaires) et [Entraide](#entraide)
+- Vente et affiliation avec [Mes produits](#mes-produits), [Ventes](#ventes), [Mon réseau](#mon-réseau) et [Plans de rémunération](#plans-de-rémunération)
+
+**Aide**
+
+- [Données et stockage](#données-et-stockage)
+- [Limites actuelles](#limites-actuelles)
+- [Dépannage](#dépannage)
+- [Obtenir de l’aide](#obtenir-de-laide)
+
+---
+
+## Découvrir Jade Studio
+
+### À quoi sert Jade Studio ?
+
+Le site aide à préparer la promotion de produits numériques, à organiser le travail et à simuler des commissions. Il convient par exemple aux webinaires, formations, livres numériques, modèles et balados.
+
+### Faut-il un compte ?
+
+Non pour les trois outils de l’accueil. Un compte est nécessaire pour ouvrir le tableau de bord et enregistrer des éléments sur le serveur.
+
+### Quelle adresse utiliser ?
+
+Utilisez [dev.jade-studio.ca](https://dev.jade-studio.ca). Le site [jade-studio.ca](https://jade-studio.ca) affiche pour l’instant « Bientôt en ligne ».
+
+### Puis-je me fier à la page `/accueil/` ?
+
+Non, c’est un ancien aperçu en français. Il a sa propre présentation et son propre brouillon, que l’espace membre actuel ne peut pas importer.
+
+### Par où commencer ?
+
+Essayez d’abord un [lien UTM](#générateur-de-liens-utm) ou une [annonce](#préparer-une-annonce). Créez ensuite un [compte](#compte-et-connexion) si vous voulez conserver vos produits, vos campagnes et votre planification.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Langues et affichage
+
+### Quelles langues sont offertes ?
+
+Le français, l’anglais et l’espagnol. Le site suit la langue principale du navigateur et passe à l’anglais pour les autres langues.
+
+### Comment changer la langue ?
+
+Placez la langue voulue en premier dans les réglages du navigateur, puis rechargez la page. La version active n’a pas de sélecteur.
+
+### Mes textes sont-ils traduits ?
+
+Non. Seule l’interface change de langue. Vos titres, messages et notes restent tels que vous les avez écrits.
+
+### Le site fonctionne-t-il sur téléphone ?
+
+Oui, l’affichage s’adapte aux petits écrans. Dans l’espace membre, utilisez le bouton de menu en haut de la page pour ouvrir la liste des outils.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Générateur de liens UTM
+
+### À quoi sert un lien UTM ?
+
+Il ajoute des repères à une adresse pour que l’outil d’analyse de votre site distingue les visites. Vous pouvez ainsi séparer celles d’Instagram de celles d’un courriel.
+
+### Comment créer un lien ?
+
+1. Ouvrez « Créer un lien » depuis l’accueil.
+2. Collez l’adresse complète de la page, avec `https://`.
+3. Indiquez la source, le canal et le nom de la campagne.
+4. Cliquez sur « Créer un lien », puis copiez le résultat sélectionné.
+
+| Champ | Exemple |
+| --- | --- |
+| Page du produit | `https://example.com/formation?ref=accueil` |
+| Source | `instagram` |
+| Canal | `social` |
+| Nom de la campagne | `lancement` |
+
+Voici le résultat.
+
+```text
+https://example.com/formation?ref=accueil&utm_source=instagram&utm_medium=social&utm_campaign=lancement
+```
+
+### Les paramètres déjà présents sont-ils conservés ?
+
+Oui, tout comme la partie placée après `#`. Si l’adresse contient déjà une source, un canal ou une campagne UTM, la nouvelle valeur remplace l’ancienne.
+
+### Le lien est-il enregistré ?
+
+Non. Copiez-le avant de quitter la page ou cliquez sur « Ajouter à mon annonce ». Avec un compte, l’outil [Liens UTM et QR](#liens-utm-et-qr) permet de conserver vos liens.
+
+### Où voir les visites ?
+
+Dans l’outil d’analyse installé sur la page de destination. Jade Studio ne compte pas les clics et ce lien ne déclenche aucune commission.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Préparer une annonce
+
+### Comment préparer mon annonce ?
+
+Saisissez un titre d’au plus 90 caractères, un format et un prix en dollars canadiens. Le lien est facultatif. L’aperçu se met à jour pendant la saisie.
+
+Voici un exemple pour une formation.
+
+```text
+Formation · Vendre en ligne · 49,99 $
+https://example.com/formation
+```
+
+Sans lien, l’annonce affiche « Contactez-moi pour en savoir plus ! ».
+
+### Que fait « Enregistrer le brouillon » ?
+
+Ce bouton conserve un seul brouillon dans le navigateur. Le prochain enregistrement le remplace. Rien n’est publié.
+
+### Comment utiliser le texte ?
+
+Cliquez sur « Copier l’annonce », puis collez-la où vous voulez. Si la copie automatique est refusée, le texte est sélectionné pour vous permettre d’utiliser <kbd>Ctrl</kbd> + <kbd>C</kbd> ou <kbd>⌘</kbd> + <kbd>C</kbd>.
+
+### Puis-je retrouver ce brouillon dans mon compte ?
+
+Oui, depuis le même navigateur. Ouvrez le [Créateur de publicités](#créateur-de-publicités) et choisissez « Importer le brouillon local ». Après l’enregistrement dans votre compte, le brouillon est retiré du navigateur.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Simuler les commissions
+
+### Comment lire les niveaux ?
+
+L’affilié direct apporte le client. Les niveaux suivants représentent ses parrains successifs. Chaque taux s’applique au montant de la vente et le recrutement seul ne rapporte rien.
+
+### Peut-on voir un exemple ?
+
+Voici la répartition d’une vente de 100 $ avec les trois taux proposés au départ.
+
+| Part | Taux | Montant |
+| --- | ---: | ---: |
+| Affilié direct | 20 % | 20 $ |
+| Niveau 2 | 5 % | 5 $ |
+| Niveau 3 | 2 % | 2 $ |
+| Vendeur | Solde | 73 $ |
+
+### Que puis-je modifier ?
+
+Le montant, le nombre de niveaux, de un à cinq, et chacun des taux. Le total des commissions ne peut pas dépasser 100 %.
+
+### Pourquoi le montant change-t-il avec mon annonce ?
+
+Modifier le prix de l’annonce met aussi à jour le montant de la simulation. L’inverse n’est pas vrai.
+
+### Est-ce un calcul de paiement réel ?
+
+Non. Les taux sont des exemples et le résultat ne tient compte ni des taxes ni des frais. La simulation publique n’est pas enregistrée. Les [Plans de rémunération](#plans-de-rémunération) permettent d’en conserver dans un compte.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Compte et connexion
+
+### Comment créer un compte ?
+
+1. Cliquez sur « Inscription ».
+2. Indiquez votre prénom, votre adresse courriel et votre mot de passe. Le nom de famille est facultatif.
+3. Confirmez le mot de passe, puis cliquez sur « Créer mon compte ».
+4. Suivez le lien reçu par courriel.
+5. Sur le site, cliquez sur « Confirmer mon adresse », puis connectez-vous.
+
+La confirmation de l’adresse est obligatoire.
+
+### Quel mot de passe choisir ?
+
+Il doit contenir de 12 à 256 caractères, dont au moins une majuscule et un caractère spécial, comme `!`, `@`, `#` ou `$`. Une espace ne compte pas comme caractère spécial. La liste sous le champ indique ce qui manque.
+
+### Puis-je voir ce que je tape ?
+
+Oui, avec le bouton en forme d’œil. Le mot de passe est de nouveau masqué quand vous fermez la fenêtre, changez de formulaire ou quittez l’onglet.
+
+### Comment réinitialiser mon mot de passe ?
+
+1. Ouvrez « Connexion », puis « Mot de passe oublié ? ».
+2. Saisissez votre adresse et cliquez sur « Envoyer le lien ».
+3. Ouvrez le courriel dans les 20 minutes.
+4. Choisissez un nouveau mot de passe et reconnectez-vous.
+
+### Puis-je changer mon mot de passe depuis le tableau de bord ?
+
+Non. Déconnectez-vous et utilisez « Mot de passe oublié ? ».
+
+### Puis-je modifier mon nom ou supprimer mon compte ?
+
+L’interface actuelle ne propose pas ces options.
+
+### Comment me déconnecter ?
+
+Utilisez « Déconnexion » au bas du menu de l’espace membre. Pensez-y sur un appareil partagé.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Courriels et délais
+
+### Combien de temps les liens sont-ils valables ?
+
+| Courriel | Durée de validité |
+| --- | --- |
+| Confirmation de l’adresse | 24 heures |
+| Réinitialisation du mot de passe | 20 minutes |
+
+### Quand vais-je recevoir le courriel ?
+
+Il est annoncé « sous peu », sans délai garanti. Vérifiez l’adresse saisie et le dossier des pourriels. L’expéditeur affiché est « Jade Studio ».
+
+### Dans quelle langue sera-t-il ?
+
+Dans la langue affichée par le site au moment de la demande, soit le français, l’anglais ou l’espagnol.
+
+### Mon lien de réinitialisation a expiré. Que faire ?
+
+Recommencez avec « Mot de passe oublié ? », puis utilisez le courriel le plus récent.
+
+### Mon lien de confirmation a expiré. Que faire ?
+
+L’interface n’a pas de bouton pour renvoyer ce courriel. Écrivez à l’adresse d’aide indiquée au bas du message reçu.
+
+### J’ai reçu un courriel sans avoir rien demandé. Que faire ?
+
+Ignorez-le. Dans le cas d’une réinitialisation, votre mot de passe reste inchangé. Ne transférez jamais le lien, car il est lié au compte.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Utiliser les outils membres
+
+### Comment trouver un outil rapidement ?
+
+Appuyez sur <kbd>Ctrl</kbd> + <kbd>K</kbd>, ou sur <kbd>⌘</kbd> + <kbd>K</kbd> sur Mac, puis tapez son nom. Cette recherche porte sur les outils, pas sur vos données.
+
+### Comment retrouver un élément enregistré ?
+
+Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance. Mes tâches n’a pas de champ de recherche.
+
+### Comment modifier, copier ou supprimer un élément ?
+
+Utilisez les boutons de sa fiche. La suppression demande une confirmation et l’interface ne propose pas de restauration. Les tâches peuvent être modifiées et supprimées, mais n’ont pas de bouton de copie.
+
+### L’enregistrement est-il automatique ?
+
+Non pour les formulaires. Cliquez sur « Enregistrer » et attendez le message « Enregistré ». Cocher une tâche enregistre directement le changement.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Tableau de bord
+
+### Que montrent les quatre compteurs ?
+
+- **Tâches ouvertes** compte les tâches non cochées.
+- **Publications prévues** compte les publications à l’état « Planifiée », à partir d’aujourd’hui.
+- **Publicités enregistrées** compte toutes vos annonces.
+- **Invitations en attente** compte les invitations à l’état « Envoyée ».
+
+### Pourquoi certaines tâches n’apparaissent-elles pas ?
+
+Le tableau de bord en affiche quatre au maximum, en commençant par celles qui restent à faire. Cliquez sur « Voir tout » pour ouvrir la liste complète.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Mes tâches
+
+### Comment gérer une tâche ?
+
+Écrivez-la dans « Ajouter une tâche… », puis validez. Cliquez sur la tâche pour la marquer comme faite et cliquez de nouveau pour la rouvrir. Les tâches terminées passent en bas de la liste.
+
+*Exemple* « Relire la page de vente avant vendredi »
+
+### Puis-je ajouter une échéance ?
+
+Il n’y a pas de champ de date. Inscrivez-la dans le texte ou créez une activité dans l’[Horaire](#horaire).
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Horaire
+
+### Comment planifier une activité ?
+
+Choisissez un jour, puis cliquez sur « Ajouter ». Indiquez la date, l’heure, l’activité et des notes au besoin. Le formulaire propose 9 h par défaut.
+
+*Exemple* « Webinaire de lancement » le mardi à 19 h, avec le lien de la salle dans les notes
+
+### Pourquoi mes publications y figurent-elles ?
+
+L’agenda affiche aussi les fiches datées de la [Publication hebdomadaire](#publication-hebdomadaire), sauf celles à l’état « Ignorée ».
+
+### Vais-je recevoir un rappel ?
+
+Non. L’Horaire ne se synchronise pas non plus avec Google Agenda ou un autre calendrier.
+
+### Que se passe-t-il si je change de fuseau horaire ?
+
+L’heure inscrite reste la même, sans conversion. Une activité notée à 19 h reste affichée à 19 h.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Créateur de publicités
+
+### Comment créer une publicité ?
+
+Indiquez le titre, le format, le prix et le canal. Le lien et le texte sont facultatifs. L’aperçu place votre texte en premier, suivi du produit et du lien.
+
+```text
+Apprenez à préparer votre premier lancement.
+Formation · Vendre en ligne · 49,99 $
+https://example.com/formation
+```
+
+### À quoi sert le canal ?
+
+Il sert à classer l’annonce sous Facebook, Instagram, LinkedIn ou Courriel. Il ne publie rien et ne modifie pas le texte.
+
+### Puis-je réutiliser une publicité ?
+
+Oui. « Dupliquer » ouvre une copie à modifier. « Publication hebdomadaire » reprend son contenu dans une publication à planifier.
+
+### L’outil crée-t-il des images ou des campagnes payantes ?
+
+Non. Il prépare seulement du texte à copier.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Publication hebdomadaire
+
+### Comment planifier une publication ?
+
+Ajoutez un titre, un texte, une date et un état. Les états sont « Brouillon », « Planifiée », « Publiée » et « Ignorée ».
+
+### Que fait « Répéter sur 4 semaines » ?
+
+À la création, cette option ajoute quatre fiches séparées de sept jours. Une publication du 5 janvier est ainsi répétée les 12, 19 et 26 janvier. Chaque fiche se modifie ensuite séparément.
+
+### La publication partira-t-elle toute seule ?
+
+Non. Copiez le texte, publiez-le vous-même, puis changez l’état pour « Publiée ». La copie place aussi la date au début, à retirer avant de publier.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Groupes Facebook
+
+### Comment enregistrer un groupe ?
+
+Indiquez son nom et son sujet. Vous pouvez ajouter des notes et un lien commençant par `https://www.facebook.com/groups/`. Un nom ou un lien déjà enregistré est refusé.
+
+### Comment chercher de nouveaux groupes ?
+
+Tapez un sujet dans le champ de recherche, par exemple `formation en ligne`, puis cliquez sur « Facebook ↗ ». La recherche s’ouvre sur Facebook. Le même champ filtre aussi vos groupes enregistrés.
+
+### Mon compte Facebook est-il connecté ?
+
+Non. Jade Studio n’importe pas vos groupes, n’envoie pas de demande d’adhésion et n’y publie rien.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Tags
+
+### Comment classer mes tags ?
+
+Ajoutez un tag et, si vous le voulez, une collection. Écrivez le `#` vous-même si vous en avez besoin, car il n’est pas ajouté automatiquement.
+
+*Exemple* `#formation` dans la collection « Lancement »
+
+### Comment en copier plusieurs ?
+
+Filtrez la liste par nom ou par collection, puis cliquez sur « Copier · Tags ». Tous les tags affichés sont copiés, séparés par une espace.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Liens UTM et QR
+
+### Quelle différence avec l’outil public ?
+
+Les liens sont enregistrés dans votre compte. Vous pouvez les retrouver, les modifier, les reprendre dans une publicité et en tirer un code QR.
+
+### Comment obtenir un code QR ?
+
+Enregistrez le lien, cliquez sur « QR », puis sur « Télécharger ». Le fichier est une image GIF nommée `jade-qr.gif`. Testez-la avec votre téléphone avant de l’imprimer.
+
+### Le code change-t-il si je modifie le lien ?
+
+Une image déjà téléchargée continue de mener à l’ancienne adresse. Téléchargez un nouveau code après la modification.
+
+### Puis-je voir le nombre de lectures du code ?
+
+Pas dans Jade Studio. Les visites se consultent dans l’outil d’analyse de la page de destination.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Messages
+
+### Comment personnaliser un message ?
+
+Écrivez `{nom}` à l’endroit où le destinataire doit apparaître. L’aperçu et la copie font le remplacement.
+
+| Champ | Exemple |
+| --- | --- |
+| Destinataire | `Camille` |
+| Message | `Bonjour {nom}, la formation est maintenant ouverte.` |
+| Texte copié | `Bonjour Camille, la formation est maintenant ouverte.` |
+
+Gardez exactement `{nom}`, même si l’interface est en anglais ou en espagnol.
+
+### Le message est-il envoyé ?
+
+Non. Copiez-le et envoyez-le avec l’application de votre choix.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Invitations
+
+### Comment suivre une invitation ?
+
+Indiquez la personne et l’objet, puis ajoutez au besoin un texte, un lien et une date. Mettez l’état à jour vous-même parmi « À envoyer », « Envoyée », « Acceptée » et « Refusée ».
+
+### Que contient le texte copié ?
+
+L’objet, le texte, le lien et la date, s’ils sont remplis. Le nom de la personne n’est pas inclus. Le repère `{nom}` n’est pas remplacé dans cet outil.
+
+### L’état « Envoyée » envoie-t-il l’invitation ?
+
+Non, il sert seulement à votre suivi.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Commentaires
+
+### À quoi sert cet outil ?
+
+Il conserve un commentaire avec son contexte ou le nom de la personne. Vous pouvez y ajouter des réponses de 255 caractères au maximum.
+
+*Exemple* Le contexte « Webinaire de mars », le commentaire « Est-ce que la reprise est offerte ? », puis votre réponse
+
+### Mes réponses apparaissent-elles sur les réseaux sociaux ?
+
+Non. Elles restent dans votre compte. Copiez leur texte pour les publier ailleurs.
+
+### Puis-je modifier une réponse déjà ajoutée ?
+
+Non. La modification porte sur le contexte et le commentaire. Pour corriger une réponse, ajoutez-en une autre ou recréez la fiche.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Entraide
+
+### Comment utiliser le carnet ?
+
+Ajoutez un sujet et une demande d’aide. Notez ensuite les réponses et cliquez sur « Résoudre » lorsque c’est réglé. « Rouvrir » annule cet état.
+
+### Les autres membres voient-ils mes demandes ?
+
+Non. C’est un carnet privé et le partage entre membres n’est pas encore offert. Pour joindre l’équipe, consultez [Obtenir de l’aide](#obtenir-de-laide).
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Mes produits
+
+### Que contient une fiche ?
+
+Un titre, un format, un prix, un lien facultatif et une description facultative. Les formats sont Webinaire, Formation, Livre numérique, Modèle et Balado.
+
+### Que puis-je faire à partir d’une fiche ?
+
+- « Créateur de publicités » reprend les renseignements du produit dans une annonce.
+- « Plans de rémunération » ouvre une simulation avec son nom et son prix.
+
+### Ma fiche est-elle une page de vente ?
+
+Non. Elle n’est pas publique et n’encaisse aucun paiement. Le lien doit mener à votre propre page.
+
+### Les annonces changent-elles si je modifie le produit ?
+
+Non. Les renseignements sont recopiés au moment de la création. Modifiez aussi les annonces et les plans concernés.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Ventes
+
+### Comment inscrire une vente ?
+
+Saisissez le produit, le prix, la date et la référence de commande. Le code affilié est facultatif, mais il doit déjà exister dans [Mon réseau](#mon-réseau).
+
+| Champ | Exemple |
+| --- | --- |
+| Produit | Vendre en ligne |
+| Prix | 100 |
+| Référence de commande | `CMD-1` |
+| Code affilié | `AFF1` |
+
+### Pourquoi ma vente est-elle refusée ?
+
+Vérifiez que la date n’est pas dans le futur, que la référence n’a pas déjà servi et que le code affilié existe.
+
+### Pourquoi une ancienne vente n’est-elle pas affichée ?
+
+Les totaux et la liste suivent la période choisie, soit 7, 30 ou 90 jours. L’outil s’ouvre sur 30 jours. Une vente de plus de 90 jours reste enregistrée et comptée à côté du titre, mais elle n’apparaît plus dans la liste.
+
+### Les ventes sont-elles importées automatiquement ?
+
+Non. Aucune plateforme de paiement n’est connectée et l’inscription d’une vente ne déclenche ni paiement ni livraison.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Mon réseau
+
+### Comment ajouter un affilié ?
+
+Indiquez un nom ou un pseudonyme et un code unique. Pour ajouter un parrain, enregistrez-le d’abord, puis inscrivez son code dans la fiche de l’affilié.
+
+*Exemple* Créez `AFF1`, puis `AFF2` avec `AFF1` comme code du parrain
+
+### Que signifie le montant sur la fiche ?
+
+C’est le total des ventes portant ce code pendant la période choisie. Ce n’est pas une commission, et les ventes des autres niveaux n’y sont pas ajoutées.
+
+### Pourquoi ne puis-je pas modifier ou supprimer un code ?
+
+Le code est verrouillé après la création. La suppression est refusée tant qu’il sert de parrain ou figure dans une vente.
+
+### Mes affiliés reçoivent-ils un accès ou un paiement ?
+
+Non. C’est un répertoire privé, sans invitation ni versement automatique.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Plans de rémunération
+
+### Comment créer un plan ?
+
+Donnez-lui un nom, puis choisissez le montant de la vente, de un à cinq niveaux et leurs taux. L’aperçu calcule chaque part et celle du vendeur.
+
+*Exemple* Une vente de 49,99 $ avec des taux de 20 %, 5 % et 2 % donne 10,00 $, 2,50 $ et 1,00 $. Il reste 36,49 $ au vendeur
+
+### Pourquoi y a-t-il parfois un cent d’écart ?
+
+L’arrondi se fait sur le cumul des commissions afin que la somme des parts corresponde exactement au montant de la vente.
+
+### Le plan s’applique-t-il à mes ventes ?
+
+Non. Il reste une simulation avant taxes et frais, sans lien avec les ventes enregistrées.
+
+### Puis-je comparer plusieurs plans ?
+
+Oui. Cliquez sur « Dupliquer », changez le nom et les taux, puis enregistrez la nouvelle version.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Données et stockage
+
+### Où sont mes données ?
+
+| Contenu | Emplacement |
+| --- | --- |
+| Brouillon public enregistré | Dans le navigateur utilisé |
+| Lien UTM et simulation publics | Non conservés |
+| Éléments de l’espace membre | Sur le serveur, dans votre compte |
+
+### Puis-je retrouver mes données sur un autre appareil ?
+
+Oui pour l’espace membre, en vous connectant au même compte. Le brouillon public reste dans le navigateur où il a été enregistré.
+
+### Que se passe-t-il si j’efface les données du navigateur ?
+
+Le brouillon public disparaît. Les éléments déjà enregistrés dans votre compte ne sont pas supprimés.
+
+### Puis-je exporter mes données ?
+
+Il n’y a pas d’exportation globale. Vous pouvez copier les éléments individuellement et télécharger les codes QR.
+
+### Quels renseignements éviter ?
+
+Le site est en développement. N’y inscrivez pas de mots de passe, de numéros de carte ou de renseignements confidentiels sur vos clients. Pour le réseau, un pseudonyme suffit.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Limites actuelles
+
+### Qu’est-ce que Jade Studio ne fait pas ?
+
+- Encaisser des paiements, livrer des produits ou verser des commissions
+- Publier sur les réseaux sociaux ou envoyer vos messages et invitations
+- Mesurer les clics, les visites ou les lectures de codes QR
+- Importer des ventes, des contacts ou des groupes
+- Partager les données entre membres
+- Envoyer des rappels ou synchroniser un calendrier
+
+### Quelles sont les limites de saisie ?
+
+| Élément | Limite |
+| --- | --- |
+| Titre de l’annonce publique | 90 caractères |
+| Nouvelle tâche | 240 caractères |
+| Champ court de l’espace membre | 260 caractères |
+| Texte long de l’espace membre | 1 500 caractères |
+| Réponse dans Commentaires ou Entraide | 255 caractères |
+| Lien de l’espace membre | 2 048 caractères, paramètres UTM compris |
+| Prix ou montant | De 0,01 $ à 1 000 000 $ |
+
+Tous les montants sont en dollars canadiens.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Dépannage
+
+### Je ne reçois pas le courriel
+
+Vérifiez les pourriels et l’adresse saisie. Pour une réinitialisation, le site ne précise pas si le compte existe. Le message affiché ne garantit donc pas qu’un courriel a été envoyé.
+
+### Le site indique « Lien invalide ou expiré »
+
+Ouvrez le lien complet depuis le courriel le plus récent et vérifiez les [délais](#courriels-et-délais). Si vous avez rechargé la page avant de terminer, cliquez de nouveau sur le lien du courriel.
+
+### Je ne peux pas me connecter
+
+Vérifiez que votre adresse est confirmée, puis essayez « Mot de passe oublié ? ». Après le message « Trop de tentatives », attendez avant de réessayer.
+
+### L’inscription est impossible
+
+Essayez de vous connecter ou de réinitialiser votre mot de passe, car un compte existe peut-être déjà. Vérifiez aussi les champs marqués d’un astérisque.
+
+### Le site me ramène à l’accueil
+
+L’espace membre exige une session active. Reconnectez-vous.
+
+### Je vois « Espace indisponible » ou « Service de comptes indisponible »
+
+Vérifiez votre connexion Internet, puis réessayez. Si le message persiste, attendez un peu avant de le signaler.
+
+### Je vois « Échec de l’enregistrement »
+
+Laissez le formulaire ouvert, copiez les textes importants et réessayez. La modification n’a pas été confirmée.
+
+### « Les données ont changé dans un autre onglet »
+
+Votre compte a été modifié dans un autre onglet ou sur un autre appareil. La page se recharge et le changement en cours n’est pas enregistré. Refaites-le en gardant un seul onglet ouvert.
+
+### Mon lien est refusé
+
+Utilisez une adresse complète commençant par `https://` ou `http://`. Dans l’espace membre, elle ne doit pas contenir d’identifiants de connexion. Un groupe Facebook exige une adresse `https://www.facebook.com/groups/…`.
+
+### Les commissions ne s’affichent pas
+
+Remplissez tous les taux visibles avec des valeurs de 0 à 100. Vérifiez que leur total ne dépasse pas 100 %.
+
+### « Stockage du navigateur indisponible » s’affiche
+
+Vérifiez que le navigateur autorise les données du site et évitez la navigation privée. En attendant, copiez votre annonce.
+
+### « Importer le brouillon local » n’apparaît pas
+
+Enregistrez d’abord un brouillon avec un titre depuis l’accueil actif, dans le même navigateur. Un brouillon de l’ancien aperçu `/accueil/` ne convient pas.
+
+### Un élément semble avoir disparu
+
+Videz le champ de recherche. Pour une [vente](#ventes), choisissez aussi une période plus longue. Vérifiez enfin que vous utilisez le bon compte.
+
+[↑ Retour au sommaire](#sommaire)
+
+---
+
+## Obtenir de l’aide
+
+### Comment signaler un problème ?
+
+Consultez les [signalements sur GitHub](https://github.com/Nexgen99/jade-studio/issues) pour voir s’il est déjà connu. Sinon, décrivez l’outil utilisé, les étapes suivies, le message affiché, le navigateur et l’appareil.
+
+### Que faut-il exclure d’un signalement ?
+
+Les signalements sont publics. N’incluez jamais votre mot de passe, votre adresse courriel, un lien de confirmation ou de réinitialisation, ni des données de clients. Masquez aussi ces renseignements dans vos captures d’écran.
+
+### Que faire si le problème concerne mon compte ?
+
+Écrivez à l’adresse d’aide indiquée au bas des courriels de Jade Studio, sans envoyer votre mot de passe.
+
+[↑ Retour au sommaire](#sommaire) · [Retour au README](README.md)

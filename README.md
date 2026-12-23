@@ -1,1 +1,217 @@
-# jade-studio
+<p align="center">
+  <img src="favicon.svg" width="88" height="88" alt="Logo de Jade Studio">
+</p>
+
+<h1 align="center">Jade Studio</h1>
+
+<p align="center">
+  Des outils en ligne pour préparer la promotion de vos produits numériques,<br>
+  organiser vos activités et simuler des commissions d’affiliation.
+</p>
+
+<p align="center">
+  <a href="https://dev.jade-studio.ca"><strong>Essayer la version de développement</strong></a>
+</p>
+
+<h2 align="center"><a href="FAQ.md">📖 Consulter la FAQ</a></h2>
+
+<p align="center">
+  Mode d’emploi de chaque outil, compte, courriels et dépannage.
+</p>
+
+---
+
+![Tableau de bord avec agenda hebdomadaire, tâches et raccourcis](docs/tableau-de-bord.png)
+
+*Aperçu de l’espace membre avec des données fictives.*
+
+## Sommaire
+
+- [État du projet](#état-du-projet)
+- [Démarrage rapide](#démarrage-rapide)
+- [Un parcours concret](#un-parcours-concret)
+- [Outils publics](#outils-publics)
+- [Espace membre](#espace-membre)
+- [Langues](#langues)
+- [Comptes et stockage](#comptes-et-stockage)
+- [Limites actuelles](#limites-actuelles)
+- [Repères techniques](#repères-techniques)
+- [Tests Playwright](#tests-playwright)
+- [Liens utiles](#liens-utiles)
+
+## État du projet
+
+Jade Studio est en développement. L’interface publique affiche la version 0.0.4.
+
+| Adresse | Contenu |
+| --- | --- |
+| [dev.jade-studio.ca](https://dev.jade-studio.ca) | Version active de développement, décrite dans ce document |
+| [jade-studio.ca](https://jade-studio.ca) | Site de production, qui affiche « Bientôt en ligne » |
+
+Le dossier `/accueil/` contient un ancien aperçu en français. Il est indépendant de la version active et ne sert pas de référence pour cette documentation.
+
+## Démarrage rapide
+
+### Sans compte
+
+1. Ouvrez [dev.jade-studio.ca](https://dev.jade-studio.ca).
+2. Choisissez une carte dans la section « Les outils ».
+3. Créez un lien UTM, préparez une annonce ou simulez des commissions.
+
+### Avec un compte
+
+1. Cliquez sur « Inscription », puis remplissez le formulaire.
+2. Ouvrez le courriel de confirmation dans les 24 heures et suivez son lien.
+3. Sur le site, cliquez sur « Confirmer mon adresse ».
+4. Connectez-vous pour accéder au tableau de bord.
+
+En cas de difficulté, consultez les rubriques [Compte et connexion](FAQ.md#compte-et-connexion) et [Dépannage](FAQ.md#dépannage) de la FAQ.
+
+## Un parcours concret
+
+Voici comment préparer la promotion d’une formation à 100 $ depuis l’espace membre.
+
+1. Dans **Mes produits**, ajoutez la formation, son prix et son lien.
+2. Dans **Liens UTM et QR**, créez un lien avec la source `instagram` et le canal `social`.
+3. Depuis ce lien, cliquez sur **Créateur de publicités**. Le lien de campagne est repris dans l’annonce, qu’il reste à compléter.
+4. Depuis l’annonce enregistrée, cliquez sur **Publication hebdomadaire** et choisissez une date.
+5. Le jour venu, copiez le texte et publiez-le vous-même. Passez ensuite la fiche à l’état « Publiée ».
+6. Depuis la fiche produit, ouvrez **Plans de rémunération**. Avec les taux proposés de 20 %, 5 % et 2 %, il reste 73 $ au vendeur avant taxes et frais.
+7. Après une vente, inscrivez-la dans **Ventes** avec sa référence de commande.
+
+## Outils publics
+
+Ces trois outils sont accessibles depuis l’accueil, sans inscription.
+
+| Outil | Utilité | Aide |
+| --- | --- | --- |
+| [Générateur de liens UTM](https://dev.jade-studio.ca/#campagne) | Ajouter la source, le canal et la campagne à l’adresse d’une page | [Voir](FAQ.md#générateur-de-liens-utm) |
+| [Préparer une annonce](https://dev.jade-studio.ca/#offre) | Composer un court texte avec le format, le titre, le prix et le lien du produit | [Voir](FAQ.md#préparer-une-annonce) |
+| [Simuler les commissions](https://dev.jade-studio.ca/#affiliation) | Répartir le montant d’une vente sur un à cinq niveaux d’affiliation | [Voir](FAQ.md#simuler-les-commissions) |
+
+## Espace membre
+
+Le tableau de bord réunit l’agenda, les tâches, quatre compteurs et l’accès aux outils. Le raccourci <kbd>Ctrl</kbd> + <kbd>K</kbd>, ou <kbd>⌘</kbd> + <kbd>K</kbd> sur Mac, ouvre la recherche d’outils.
+
+### Espace personnel
+
+| Outil | Utilité | Aide |
+| --- | --- | --- |
+| Tableau de bord | Voir l’essentiel et accéder rapidement aux outils | [Voir](FAQ.md#tableau-de-bord) |
+| Mes tâches | Ajouter, modifier, cocher et supprimer des tâches | [Voir](FAQ.md#mes-tâches) |
+| Horaire | Noter des activités et les consulter par semaine avec les publications datées | [Voir](FAQ.md#horaire) |
+
+### Marketing
+
+| Outil | Utilité | Aide |
+| --- | --- | --- |
+| Créateur de publicités | Préparer, dupliquer et copier des annonces | [Voir](FAQ.md#créateur-de-publicités) |
+| Publication hebdomadaire | Planifier des textes et suivre leur état, avec répétition possible sur quatre semaines | [Voir](FAQ.md#publication-hebdomadaire) |
+| Groupes Facebook | Conserver un répertoire de groupes ou lancer une recherche sur Facebook | [Voir](FAQ.md#groupes-facebook) |
+| Tags | Classer des mots-clés et copier ceux qui sont affichés | [Voir](FAQ.md#tags) |
+| Liens UTM et QR | Enregistrer des liens de campagne et télécharger leur code QR | [Voir](FAQ.md#liens-utm-et-qr) |
+
+### Communauté
+
+| Outil | Utilité | Aide |
+| --- | --- | --- |
+| Messages | Rédiger des messages personnalisés à copier | [Voir](FAQ.md#messages) |
+| Invitations | Préparer des invitations et noter leur état | [Voir](FAQ.md#invitations) |
+| Commentaires | Conserver des commentaires et des réponses | [Voir](FAQ.md#commentaires) |
+| Entraide | Tenir un carnet privé de demandes, de réponses et de résolutions | [Voir](FAQ.md#entraide) |
+
+### Vente et affiliation
+
+| Outil | Utilité | Aide |
+| --- | --- | --- |
+| Mes produits | Préparer des fiches, puis les reprendre dans une annonce ou une simulation | [Voir](FAQ.md#mes-produits) |
+| Ventes | Inscrire des commandes et consulter les totaux sur 7, 30 ou 90 jours | [Voir](FAQ.md#ventes) |
+| Mon réseau | Tenir un répertoire d’affiliés et associer les ventes à leur code | [Voir](FAQ.md#mon-réseau) |
+| Plans de rémunération | Enregistrer des simulations de commissions sur un à cinq niveaux | [Voir](FAQ.md#plans-de-rémunération) |
+
+## Langues
+
+L’interface est offerte en français, en anglais et en espagnol. Elle suit la langue principale du navigateur et utilise l’anglais pour toute autre langue. La version active n’a pas de sélecteur de langue.
+
+Les courriels de confirmation et de réinitialisation existent aussi dans ces trois langues. Les textes que vous saisissez ne sont pas traduits.
+
+## Comptes et stockage
+
+- **Sans compte**, le brouillon d’annonce enregistré reste dans le navigateur. Les liens UTM et les simulations publiques ne sont pas conservés.
+- **Avec un compte**, les éléments de l’espace membre sont enregistrés sur le serveur et associés à ce compte.
+- Le brouillon public peut être importé dans le Créateur de publicités depuis le même navigateur.
+- Un nouveau mot de passe doit compter au moins 12 caractères, dont une majuscule et un caractère spécial.
+- Le lien de confirmation est valable 24 heures et le lien de réinitialisation 20 minutes.
+
+Pour en savoir plus, consultez la rubrique [Données et stockage](FAQ.md#données-et-stockage).
+
+## Limites actuelles
+
+- Aucun paiement, versement de commission ou envoi de produit n’est effectué.
+- Les outils marketing ne publient et n’envoient aucun contenu automatiquement. Les courriels de confirmation et de réinitialisation de compte sont envoyés par le site.
+- Les données d’un compte ne sont pas partagées entre membres.
+- Les ventes et les affiliés sont saisis à la main. Un clic sur un lien UTM ne crée ni vente ni commission.
+- Jade Studio ne mesure pas les visites. Il faut un outil d’analyse sur la page de destination.
+- L’Horaire n’envoie pas de rappel et ne se synchronise pas avec un agenda externe.
+- L’interface ne propose ni exportation globale des données, ni suppression du compte.
+
+## Repères techniques
+
+L’interface active utilise du HTML, du CSS et du JavaScript sans étape de compilation. Les éléments serveur présents sont écrits en Python pour Django.
+
+| Fichier ou dossier | Rôle |
+| --- | --- |
+| `index.html`, `style.css`, `tools.css` | Structure et présentation de l’accueil |
+| `app-004.js` | Textes de l’accueil en trois langues |
+| `tools.js` | Outils publics |
+| `auth.js` | Inscription, connexion, confirmation et réinitialisation |
+| `language.js` | Détection de la langue du navigateur |
+| `dashboard.html`, `member/` | Interface de l’espace membre |
+| `server/` | Validation des mots de passe et sauvegarde de l’espace membre |
+| `transactional_mail/` | Modèle et textes des courriels de compte |
+| `e2e/` | Tests Playwright |
+| `accueil/` | Ancien aperçu |
+
+Les fichiers `app.js`, `dashboard.js`, `dashboard-004.js` et le dossier `langues/` ne sont pas chargés par les pages actives.
+
+> [!IMPORTANT]
+> Le serveur privé ne figure pas au complet dans ce dépôt. Un clone permet de lire l’interface et de lancer les tests, mais pas d’installer un service autonome avec comptes et courriels.
+
+Le dépôt ne contient pas de licence générale. Les composants tiers conservent leurs propres conditions, dont celles du [générateur de codes QR](member/qr-LICENSE.txt) et de la [police Manrope](accueil/assets/Manrope-LICENSE.txt).
+
+## Tests Playwright
+
+Il faut Node.js 22 ou une version plus récente, ainsi que Google Chrome. Les commandes suivantes s’exécutent dans PowerShell.
+
+```powershell
+git clone --branch dev https://github.com/Nexgen99/jade-studio.git
+Set-Location jade-studio
+npm.cmd ci
+npm.cmd test
+```
+
+Pour lancer un seul fichier avec un seul profil, utilisez cette commande.
+
+```powershell
+npm.cmd test -- e2e/auth.spec.mjs --project=desktop-fr
+```
+
+| Profil | Langue | Largeur d’écran |
+| --- | --- | --- |
+| `desktop-fr` | Français | 1440 px |
+| `mobile-en` | Anglais | 390 px |
+| `mobile-es` | Espagnol | 360 px |
+
+Les tests visent directement le site de développement, sans serveur local. Ils couvrent l’accueil, les liens UTM, les commissions, l’inscription et le parcours membre. Les envois d’inscription et les sauvegardes sont simulés. Les courriels réels et la persistance sur le serveur demandent donc une validation distincte.
+
+Le rapport est généré dans `playwright-report/index.html`. Le [guide des tests](e2e/README.md) donne plus de détails.
+
+## Liens utiles
+
+- [FAQ et mode d’emploi](FAQ.md)
+- [Site de développement](https://dev.jade-studio.ca)
+- [Site de production](https://jade-studio.ca)
+- [Guide des tests](e2e/README.md)
+- [Signalements et suivi sur GitHub](https://github.com/Nexgen99/jade-studio/issues)
+
+Les signalements GitHub sont publics. N’y inscrivez aucun mot de passe, lien reçu par courriel ou renseignement sur vos clients.
