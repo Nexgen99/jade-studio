@@ -1,0 +1,829 @@
+import { icon } from './icons.js'
+import {
+  t,
+  locale,
+  esc,
+  names,
+  sections,
+  keys,
+  dateKey,
+  shift,
+  date,
+  cash,
+  add,
+  save,
+  edit,
+  remove,
+  copy,
+  close,
+  formats,
+  inviteStates,
+  postStates,
+  fields,
+  campaign,
+  split,
+  adText,
+  messageText,
+} from './catalog.js'
+import qrcode from './qr.js'
+const $ = (s) => document.querySelector(s)
+const main = $('#content'),
+  dialog = $('dialog')
+let lists,
+  revision,
+  csrf,
+  member,
+  page,
+  activeDate = new Date(),
+  busy = false,
+  timer
+const rows = (k) => lists[keys.indexOf(k)]
+const tool = (k, label = names[k]) => `<a href="#${k}">${icon(k)}${label}</a>`
+const btn = (action, ic, label = '', cls = '', aria = label) =>
+  `<button type="button" data-do="${action}" class="${cls}" aria-label="${esc(aria)}" title="${esc(aria)}">${icon(ic)}${label}</button>`
+const plus = (k, label = add, cls = 'primary') =>
+  btn('new-' + k, 'plus', label, cls, label || add + ' · ' + names[k])
+const areaTitle = (s, k) =>
+  `<div class="row"><h2>${s}</h2><a class="more" href="#${k}">${t('Voir tout', 'View all', 'Ver todo')} ${icon('arrow')}</a></div>`
+const blank = (ic, txt) => `<div class="blank">${icon(ic)}${txt}</div>`
+const report = (s) => {
+  clearTimeout(timer)
+  $('#toast').textContent = s
+  $('#toast').hidden = false
+  timer = setTimeout(() => ($('#toast').hidden = true), 4000)
+}
+function drawer(open) {
+  $('#sidebar').classList.toggle('open', open)
+  $('#shade').hidden = !open
+  $('#menu').setAttribute('aria-expanded', open)
+}
+function init() {
+  $('nav').innerHTML = sections
+    .map(([s, items]) => `<h3>${s}</h3>` + items.map((k) => tool(k)).join(''))
+    .join('')
+  $('.back').innerHTML = icon('logout') + t('Déconnexion', 'Log out', 'Cerrar sesión')
+  $('#menu').innerHTML = icon('menu')
+  $('#menu').ariaLabel = 'Menu'
+  $('#shade').ariaLabel = close
+  $('#menu').onclick = () => drawer(true)
+  $('#shade').onclick = () => drawer(false)
+  $('aside').onclick = () => drawer(false)
+  $('#search').innerHTML =
+    icon('search') +
+    '<span>' +
+    t('Rechercher un outil', 'Find a tool', 'Buscar herramienta') +
+    '</span><kbd>Ctrl K</kbd>'
+  $('#search').ariaLabel = t('Rechercher', 'Search', 'Buscar')
+  $('#search').onclick = search
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') drawer(false)
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !dialog.open) {
+      e.preventDefault()
+      search()
+    }
+  })
+  $('.demo').textContent = member
+  $('.profile b').textContent = Array.from(member)[0].toUpperCase()
+  window.addEventListener('hashchange', navigate)
+  navigate()
+}
+function navigate() {
+  if (dialog.open) dialog.close()
+  drawer(false)
+  const next = location.hash.slice(1)
+  page = Object.hasOwn(names, next) ? next : 'home'
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
+  }
+  $('h1').textContent = names[page]
+  document.title = names[page] + ' · Jade Studio'
+  render()
+  window.scrollTo(0, 0)
+}
+function popup(heading, body) {
+  dialog.innerHTML = `<div class="row"><h2 id="dialog-title">${heading}</h2>${btn('close', 'close', '', 'square', close)}</div>${body}`
+  if (!dialog.open) dialog.showModal()
+  dialog.scrollTop = 0
+}
+function search() {
+  popup(
+    t('Accès rapide', 'Quick access', 'Acceso rápido'),
+    `<input type="search" autofocus aria-label="${$('#search').ariaLabel}" placeholder="${$('#search').ariaLabel}"><div class="results"></div>`,
+  )
+  const filter = $('dialog input')
+  filter.focus()
+  filter.oninput = () => {
+    const matched = Object.keys(names).filter((k) =>
+      normalize(names[k]).includes(normalize(filter.value)),
+    )
+    $('.results').innerHTML = matched.map((k) => tool(k)).join('') || empty()
+  }
+  filter.oninput()
+  filter.onkeydown = (e) => {
+    if (e.key === 'Enter') $('.results a')?.click()
+  }
+  $('.results').onclick = (e) => {
+    if (e.target.closest('a')) dialog.close()
+  }
+}
+const normalize = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim()
+const empty = () => blank('search', t('Aucun résultat', 'No results', 'Sin resultados'))
+const now = () => new Date()
+const today = () => dateKey(now())
+function agenda() {
+  const monday = shift(activeDate, -((activeDate.getDay() + 6) % 7))
+  const events = [
+    ...rows('calendar').map((r, i) => ['calendar', i, r[0], r[1]]),
+    ...rows('posts').flatMap((r, i) => (r[2] && r[3] !== '3' ? [['posts', i, r[2], r[0]]] : [])),
+  ].sort((a, b) => a[2].localeCompare(b[2]))
+  const selected = events.filter((e) => e[2].slice(0, 10) === dateKey(activeDate))
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = shift(monday, i),
+      id = dateKey(d)
+    return `<button data-do="day-${id}" class="${id === dateKey(activeDate) ? 'picked' : ''} ${events.some((e) => e[2].startsWith(id)) ? 'has' : ''}" aria-label="${date(d)}"><span>${date(d, { weekday: 'short' }).replace('.', '')}</span>${d.getDate()}</button>`
+  }).join('')
+  return `<div class="row month"><strong>${date(activeDate, { month: 'long', year: 'numeric' })}</strong>
+ <div class="actions">${btn('prev', 'prev', '', 'square', t('Semaine précédente', 'Previous week', 'Semana anterior'))}<button data-do="today">${t('Aujourd’hui', 'Today', 'Hoy')}</button>${btn('next', 'next', '', 'square', t('Semaine suivante', 'Next week', 'Semana siguiente'))}</div></div>
+ <div class="week">${week}</div>
+ ${selected.length ? selected.map(([k, i, d, title]) => `<button class="event" data-do="edit-${k}-${i}">${icon(k)}<b>${k === 'posts' ? names.posts : d.slice(11, 16)}</b>${esc(title)}</button>`).join('') : blank('calendar', t('Rien de prévu ce jour-là', 'Nothing planned that day', 'Nada previsto para este día'))}`
+}
+function taskList(limit) {
+  const tasks = rows('tasks')
+  const visible = tasks
+    .map((r, i) => [r, i])
+    .sort(([a], [b]) => Number(a[1] === '1') - Number(b[1] === '1'))
+    .slice(0, limit)
+  return (
+    `<form id="quick"><input maxlength="240" required aria-label="${names.tasks}" placeholder="${t('Ajouter une tâche…', 'Add a task…', 'Añadir tarea…')}"><button aria-label="${add}">${icon('plus')}</button></form>` +
+    (visible.length
+      ? visible
+          .map(
+            ([
+              [name, done],
+              i,
+            ]) => `<div class="task"><button class="${done === '1' ? 'done' : ''}" data-do="check-${i}" aria-pressed="${done === '1'}"><i>${icon('check')}</i>${esc(name)}</button>
+ ${btn('edit-tasks-' + i, 'posts', '', 'square', edit)}${btn('delete-tasks-' + i, 'trash', '', 'square', remove)}</div>`,
+          )
+          .join('')
+      : blank('tasks', t('Aucune tâche pour le moment', 'No tasks yet', 'Aún no hay tareas')))
+  )
+}
+function home() {
+  const intro = t('Bonjour', 'Hello', 'Hola')
+  const stats = [
+    [
+      'tasks',
+      t('Tâches ouvertes', 'Open tasks', 'Tareas pendientes'),
+      rows('tasks').filter((r) => r[1] !== '1').length,
+    ],
+    [
+      'posts',
+      t('Publications prévues', 'Planned posts', 'Publicaciones previstas'),
+      rows('posts').filter((r) => r[2] >= today() && r[3] === '1').length,
+    ],
+    ['ads', t('Publicités enregistrées', 'Saved ads', 'Anuncios guardados'), rows('ads').length],
+    [
+      'invites',
+      t('Invitations en attente', 'Pending invitations', 'Invitaciones pendientes'),
+      rows('invites').filter((r) => r[5] === '1').length,
+    ],
+  ]
+  return `<section class="hero">
+ <div class="date">${date(now(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+ <h2>${intro}, <span>${esc(member)}</span> !</h2>
+ <div class="actions">${plus('calendar', t('Planifier une activité', 'Plan an activity', 'Planificar actividad'))}${btn('new-ads', 'ads', t('Créer une publicité', 'Create an ad', 'Crear anuncio'), 'secondary')}</div>
+ <img src="/jade.svg" alt=""></section>
+ <div class="stats">${stats.map(([k, n, count]) => `<a href="#${k}" class="panel"><span class="symbol">${icon(k)}</span><div><b>${count}</b>${n}</div>${icon('up')}</a>`).join('')}</div>
+ <div class="columns"><section class="panel">${areaTitle(t('Mon agenda', 'My agenda', 'Mi agenda'), 'calendar')}${agenda()}</section>
+ <section class="panel" id="mytasks">${areaTitle(names.tasks, 'tasks')}${taskList(4)}</section></div>
+ <h2 class="tools-title">${t('Mes outils', 'My tools', 'Mis herramientas')}</h2>
+ <div class="tiles">${sections
+   .flatMap(([, items]) => items)
+   .filter((k) => !['home', 'tasks', 'sales', 'network'].includes(k))
+   .map((k) => tool(k))
+   .join('')}</div>`
+}
+const notes = {
+  sales: t(
+    'Enregistre tes commandes manuellement. Aucun paiement ou envoi de produit n’est déclenché.',
+    'Record orders manually. No charge or delivery is triggered.',
+    'Registra pedidos manualmente. No se realiza ningún cobro ni envío.',
+  ),
+  network: t(
+    'Répertoire privé. Associe les ventes par code, sans versement automatique.',
+    'Private directory. Match sales by code, without automatic payouts.',
+    'Directorio privado. Asocia ventas por código sin pagos automáticos.',
+  ),
+  calendar:
+    t('Heure locale', 'Local time', 'Hora local') +
+    ' · ' +
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+  ads: t(
+    'Prépare tes annonces, puis copie le texte pour le publier.',
+    'Prepare your ads, then copy the text to publish it.',
+    'Prepara tus anuncios y copia el texto para publicarlo.',
+  ),
+  posts: t(
+    'Prépare chaque semaine séparément. Aucune publication automatique.',
+    'Plan each week separately. No automatic posting.',
+    'Prepara cada semana por separado. Sin publicación automática.',
+  ),
+  groups: t(
+    'Recherche parmi tes groupes enregistrés ou ouvre Facebook.',
+    'Search your saved groups or open Facebook.',
+    'Busca en tus grupos guardados o abre Facebook.',
+  ),
+  links: t(
+    'Mesure tes campagnes dans ton outil d’analyse. Ces liens ne déclenchent aucune commission.',
+    'Track campaigns in your analytics tool. These links do not trigger commissions.',
+    'Mide campañas en tu herramienta de análisis. Estos enlaces no generan comisiones.',
+  ),
+  plans: t(
+    'Simulations par vente avant frais et taxes, sans versement réel.',
+    'Simulations per sale before fees and taxes. No real payouts.',
+    'Simulaciones por venta antes de gastos e impuestos, sin pagos reales.',
+  ),
+  products: t(
+    'Prépare tes fiches produits. Le paiement et la livraison ne sont pas encore connectés.',
+    'Prepare product pages. Payment and delivery are not connected yet.',
+    'Prepara tus fichas. El pago y la entrega aún no están conectados.',
+  ),
+  help: t(
+    'Carnet privé de demandes et de réponses. Le partage entre membres reste à venir.',
+    'Private log of requests and replies. Member sharing is not connected yet.',
+    'Registro privado de solicitudes y respuestas. Aún no se comparte entre miembros.',
+  ),
+  messages: t(
+    'Utilise {nom} pour insérer le destinataire. Aucun envoi automatique.',
+    'Use {nom} for the recipient. No automatic sending.',
+    'Usa {nom} para el destinatario. Sin envíos automáticos.',
+  ),
+}
+let period = 30
+function periodSales() {
+  return rows('sales').filter((r) => r[2] >= dateKey(shift(now(), 1 - period)) && r[2] <= today())
+}
+const sum = (sales) => cash(sales.reduce((a, r) => a + Math.round(Number(r[1]) * 100), 0) / 100)
+function business() {
+  const sales = page === 'sales'
+  const current = periodSales()
+  const metrics = sales
+    ? [
+        [t('Ventes saisies', 'Recorded sales', 'Ventas registradas'), sum(current)],
+        [t('Commandes', 'Orders', 'Pedidos'), current.length],
+      ]
+    : [
+        [t('Affiliés enregistrés', 'Saved affiliates', 'Afiliados registrados'), rows('network').length],
+        [
+          t('Ventes avec code', 'Sales with a code', 'Ventas con código'),
+          sum(current.filter((r) => r[4])),
+        ],
+      ]
+  return `<section class="panel agenda"><div class="row"><h2>${t('Suivi manuel', 'Manual tracking', 'Registro manual')}</h2>
+ <select id="period" aria-label="${t('Période', 'Period', 'Período')}">${[7, 30, 90].map((n) => `<option value="${n}" ${period === n ? 'selected' : ''}>${t(n + ' derniers jours', 'Last ' + n + ' days', 'Últimos ' + n + ' días')}</option>`).join('')}</select></div>
+ <div class="stats">${metrics.map(([m, v]) => `<div class="panel"><div><b>${v}</b>${m}</div></div>`).join('')}</div></section>`
+}
+function affiliateErrors(k, v, index) {
+  const members = rows('network')
+  const code = (s) => s?.trim().toLowerCase()
+  const exists = (id) => members.some((r) => code(r[1]) === code(id))
+  const missing = t(
+    'Ce code affilié est absent de ton réseau.',
+    'Affiliate code not found in your network.',
+    'El código no está en tu red.',
+  )
+  if (k === 'sales') {
+    if (v[2] > today())
+      return t(
+        'Choisis une date passée ou aujourd’hui.',
+        'Choose today or a past date.',
+        'Elige hoy o una fecha anterior.',
+      )
+    if (v[4] && !exists(v[4])) return missing
+    if (rows(k).some((r, i) => i !== index && code(r[3]) === code(v[3])))
+      return t('Commande déjà enregistrée.', 'Order already recorded.', 'Pedido ya registrado.')
+  }
+  if (k === 'network') {
+    if (members.some((r, i) => i !== index && code(r[1]) === code(v[1])))
+      return t('Ce code est déjà utilisé.', 'This code is taken.', 'Código ya utilizado.')
+    if (v[2] && !exists(v[2])) return missing
+    const seen = new Set([code(v[1])])
+    let parent = code(v[2])
+    while (parent) {
+      if (seen.has(parent))
+        return t('Boucle de parrainage.', 'Circular sponsorship.', 'Patrocinio circular.')
+      seen.add(parent)
+      parent = code(members.find((r) => code(r[1]) === parent)?.[2])
+    }
+  }
+  return ''
+}
+const statusName = (k, r) =>
+  k === 'posts'
+    ? postStates[r[3] || 0]
+    : k === 'invites'
+      ? inviteStates[r[5] || 0]
+      : k === 'help' && r.at(-1) === '[resolved]'
+        ? t('Résolue', 'Resolved', 'Resuelta')
+        : ''
+function description(k, r) {
+  switch (k) {
+    case 'network':
+      return [
+        r[1],
+        r[2] ? '↑ ' + r[2] : '',
+        sum(periodSales().filter((s) => s[4]?.toLowerCase() === r[1].toLowerCase())),
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    case 'sales':
+      return [cash(+r[1]), r[2], r[3], r[4]].filter(Boolean).join(' · ')
+    case 'ads':
+      return adText(r)
+    case 'products':
+      return [formats[r[1]], cash(+r[2]), r[4], r[3]].filter(Boolean).join(' · ')
+    case 'links':
+      return campaign(r)
+    case 'messages':
+      return messageText(r)
+    case 'plans':
+      return (
+        r
+          .slice(3, +r[2] + 3)
+          .map((v) => v + '%')
+          .join(' / ') +
+        ' · ' +
+        cash(+r[1]) +
+        ' → ' +
+        cash(split(r).seller) +
+        ' ' +
+        t('vendeur', 'seller', 'vendedor')
+      )
+    case 'calendar':
+      return [new Date(r[0]).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' }), r[2]]
+        .filter(Boolean)
+        .join(' · ')
+    case 'posts':
+      return [r[2], r[1]].filter(Boolean).join('\n')
+    case 'invites':
+      return r.slice(1, 5).filter(Boolean).join('\n')
+    case 'tags':
+      return r[1] || ''
+    default:
+      return r
+        .slice(1)
+        .filter((s) => s !== '[resolved]')
+        .join('\n')
+  }
+}
+function entries() {
+  const k = page
+  const query = normalize($('#filter').value)
+  const selectedSales = k === 'sales' ? new Set(periodSales()) : null
+  const filtered = rows(k)
+    .map((r, i) => ({ r, i }))
+    .filter(
+      ({ r }) =>
+        (!selectedSales || selectedSales.has(r)) &&
+        normalize(r.join(' ') + ' ' + statusName(k, r)).includes(query),
+    )
+  if (k === 'groups')
+    $('#facebook').href =
+      'https://www.facebook.com/search/groups/?q=' + encodeURIComponent($('#filter').value)
+  if (k === 'tags') $('#copyTags').disabled = !filtered.length
+  const action = (id, i, ic, label) => btn(id + '-' + k + '-' + i, ic, '', 'square', label)
+  $('#entries').innerHTML =
+    filtered
+      .map(({ r, i }) => {
+        const label = k === 'calendar' ? r[1] : r[0]
+        const status = statusName(k, r)
+        const tag =
+          k === 'ads'
+            ? ['Facebook', 'Instagram', 'LinkedIn', t('Courriel', 'Email', 'Correo')][r[5]]
+            : status
+        return `<article class="entry"><div class="row"><h3>${esc(label)}</h3><div class="actions">
+  ${k === 'links' ? `<button data-do="qr-links-${i}">QR</button>` : ''}
+  ${action('copy', i, 'copy', copy)}${action('edit', i, 'posts', edit)}${action('delete', i, 'trash', remove)}</div></div>
+  ${tag ? `<small>${esc(tag)}</small>` : ''}<p>${esc(description(k, r))}</p>
+  ${k === 'groups' && /^https:\/\/(www\.|m\.)?facebook\.com\/groups\//i.test(r[2]) ? `<a class="more" href="${esc(r[2])}" target="_blank" rel="noopener noreferrer">Facebook ↗</a>` : ''}
+  <div class="actions">
+  ${k === 'comments' || k === 'help' ? btn('reply-' + k + '-' + i, 'messages', t('Répondre', 'Reply', 'Responder')) : ''}
+  ${k === 'help' ? btn('resolve-help-' + i, 'check', status ? t('Rouvrir', 'Reopen', 'Reabrir') : t('Résoudre', 'Resolve', 'Resolver')) : ''}
+  ${['products', 'links'].includes(k) ? btn('promote-' + k + '-' + i, 'ads', names.ads) : ''}
+  ${k === 'products' ? btn('simulate-products-' + i, 'plans', names.plans) : ''}
+  ${k === 'ads' ? btn('schedule-ads-' + i, 'calendar', names.posts) : ''}
+  ${['ads', 'plans'].includes(k) ? btn('duplicate-' + k + '-' + i, 'copy', t('Dupliquer', 'Duplicate', 'Duplicar')) : ''}
+  </div></article>`
+      })
+      .join('') ||
+    (query
+      ? empty()
+      : blank(k, t('Aucun élément enregistré', 'No saved entries', 'Sin elementos guardados')))
+}
+function readDraft() {
+  try {
+    return JSON.parse(localStorage.getItem('jade-studio.seller-draft'))
+  } catch {
+    return null
+  }
+}
+function library(k) {
+  const filter = t('Rechercher…', 'Search…', 'Buscar…')
+  return `${k === 'calendar' ? `<section class="panel agenda">${agenda()}</section>` : ''}
+ <section class="panel"><div class="row"><h2>${names[k]} <span class="count">${rows(k).length}</span></h2>${plus(k)}</div>
+ <p>${notes[k] || t('Ces éléments restent dans ton compte. Aucun envoi externe.', 'Saved in your account. No external messages sent.', 'Guardado en tu cuenta. Sin envíos externos.')}</p>
+ ${k === 'invites' ? `<div class="summary">${inviteStates.map((s, i) => `<span>${s} <b>${rows(k).filter((r) => Number(r[5] || 0) === i).length}</b></span>`).join('')}</div>` : ''}
+ <div class="actions filters"><input type="search" id="filter" placeholder="${filter}" aria-label="${filter}">
+ ${k === 'groups' ? '<a id="facebook" class="secondary" target="_blank" rel="noopener noreferrer">Facebook ↗</a>' : ''}
+ ${k === 'tags' ? `<button class="secondary" id="copyTags" data-do="copyTags">${copy} · ${names.tags}</button>` : ''}
+ ${k === 'ads' && readDraft()?.title ? btn('import', 'plus', t('Importer le brouillon local', 'Import local draft', 'Importar borrador local'), 'secondary') : ''}</div>
+ <div id="entries"></div></section>`
+}
+function render() {
+  main.innerHTML =
+    page === 'home'
+      ? home()
+      : page === 'tasks'
+        ? `<section id="mytasks" class="panel"><h2>${names.tasks}</h2>${taskList()}</section>`
+        : (page === 'sales' || page === 'network' ? business() : '') + library(page)
+  if ($('#period'))
+    $('#period').onchange = (e) => {
+      period = +e.target.value
+      render()
+    }
+  if ($('#filter')) {
+    $('#filter').oninput = entries
+    entries()
+  }
+  if ($('#quick'))
+    $('#quick').onsubmit = (e) => {
+      e.preventDefault()
+      const value = $('#quick input').value.trim()
+      if (value)
+        commit('tasks', (a) => a.unshift([value, '0'])).then((ok) => {
+          if (ok) $('#quick input')?.focus()
+        })
+    }
+}
+function controls(k, r) {
+  return fields[k]
+    .map(([name, kind, optional], i) => {
+      const attr = `name="f${i}" ${optional ? '' : 'required'}`
+      const value = esc(r[i])
+      const input = Array.isArray(kind)
+        ? `<select ${attr}>${kind.map((s, j) => `<option value="${k === 'plans' ? s : j}" ${String(r[i]) === String(k === 'plans' ? s : j) ? 'selected' : ''}>${s}</option>`).join('')}</select>`
+        : kind === 'area'
+          ? `<textarea ${attr} maxlength="1500" rows="3">${value}</textarea>`
+          : `<input ${attr} maxlength="${kind === 'url' ? 2048 : 260}" type="${kind === 'rate' ? 'number' : kind || 'text'}" value="${value}" ${kind === 'number' ? 'min="0.01" max="1000000" step=".01"' : kind === 'rate' ? 'min="0" max="100" step=".01"' : ''}>`
+      return `<label class="${kind === 'rate' ? 'rate' : ''}">${name}${optional ? '' : ' *'}${input}</label>`
+    })
+    .join('')
+}
+function editor(k, index = -1, initial = [], imported = false) {
+  const original = rows(k)[index]
+  const r = original || initial
+  if (!r.length && k === 'sales') r.push('', '', today())
+  if (!r.length && k === 'calendar') r.push(dateKey(activeDate) + 'T09:00')
+  if (!r.length && k === 'posts') r.push('', '', today(), '0')
+  if (!r.length && k === 'plans') r.push('', '100', '3', '20', '5', '2', '1', '1')
+  const repeated = k === 'posts' && !original
+  popup(
+    names[k],
+    `<form id="editor">
+ ${controls(k, r)}
+ ${repeated ? `<label class="repeat"><input type="checkbox" id="repeat">${t('Répéter sur 4 semaines', 'Repeat for 4 weeks', 'Repetir 4 semanas')}</label>` : ''}
+ <div id="preview"></div><p role="alert"></p><button class="primary">${icon('check')}${save}</button></form>`,
+  )
+  if (k === 'network' && original) $('#editor [name=f1]').readOnly = true
+  const form = $('#editor'),
+    preview = $('#preview'),
+    error = $('dialog [role=alert]')
+  const values = () => fields[k].map((_, i) => form.elements['f' + i].value.trim())
+  function refresh() {
+    const v = values()
+    error.textContent = ''
+    if (k === 'plans') {
+      document.querySelectorAll('.rate').forEach((el, i) => {
+        el.hidden = i >= +v[2]
+        el.querySelector('input').disabled = el.hidden
+      })
+      const { total, seller, shares } = split(v)
+      if (total > 10000) {
+        error.textContent = t(
+          'Le total dépasse 100 %.',
+          'Total exceeds 100%.',
+          'El total supera el 100 %.',
+        )
+        preview.textContent = ''
+        return
+      }
+      preview.textContent =
+        shares.map((n, i) => 'N' + (i + 1) + ' · ' + cash(n)).join('   ') +
+        '\n' +
+        t('Part du vendeur', 'Seller’s share', 'Parte del vendedor') +
+        ' · ' +
+        cash(seller)
+    }
+    if (k === 'messages') preview.textContent = messageText(v)
+    if (k === 'ads') preview.textContent = adText(v)
+    if (k === 'posts' && v[2])
+      preview.textContent = Array.from({ length: $('#repeat')?.checked ? 4 : 1 }, (_, i) =>
+        date(shift(new Date(v[2] + 'T12:00'), 7 * i)),
+      ).join(' · ')
+    if (k === 'links') {
+      try {
+        preview.textContent = campaign(v)
+      } catch {
+        preview.textContent = ''
+      }
+    }
+  }
+  form.oninput = refresh
+  refresh()
+  form.onsubmit = async (e) => {
+    e.preventDefault()
+    refresh()
+    if (error.textContent) return
+    const v = values()
+    if (
+      fields[k].some(([, kind, optional], i) => !optional && !v[i] && !form.elements['f' + i].disabled)
+    ) {
+      error.textContent = t(
+        'Complète les champs obligatoires.',
+        'Complete all required fields.',
+        'Completa los campos obligatorios.',
+      )
+      return
+    }
+    for (const [i, [, kind]] of fields[k].entries()) {
+      if (kind !== 'url' || !v[i]) continue
+      try {
+        const url = new URL(v[i])
+        if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw Error()
+        if (k === 'groups' && !/^https:\/\/(www\.|m\.)?facebook\.com\/groups\/[^/?#]+/i.test(url.href))
+          throw Error()
+        v[i] = url.href
+        if (v[i].length > 2048 || (k === 'links' && campaign(v).length > 2048)) throw Error()
+      } catch {
+        error.textContent =
+          k === 'groups'
+            ? 'https://www.facebook.com/groups/…'
+            : t('Lien invalide ou trop long', 'Invalid or too long URL', 'Enlace no válido o muy largo')
+        return
+      }
+    }
+    if (
+      ['groups', 'tags'].includes(k) &&
+      rows(k).some(
+        (a, i) =>
+          index !== i &&
+          (a[0].toLowerCase() === v[0].toLowerCase() || (k === 'groups' && v[2] && v[2] === a[2])),
+      )
+    ) {
+      error.textContent = t('Élément déjà enregistré.', 'Already saved.', 'Ya existe.')
+      return
+    }
+    error.textContent = affiliateErrors(k, v, index)
+    if (error.textContent) return
+    if (original) v.push(...original.slice(fields[k].length))
+    const repeat = $('#repeat')?.checked
+    const ok = await commit(k, (list) => {
+      if (original) list[index] = v
+      else list.unshift(v)
+      if (repeat)
+        for (let i = 1; i < 4; i++)
+          list.push([v[0], v[1], dateKey(shift(new Date(v[2] + 'T12:00'), i * 7)), v[3]])
+      if (k === 'calendar' || k === 'posts') {
+        const field = k === 'calendar' ? 0 : 2
+        list.sort((a, b) => (a[field] || '').localeCompare(b[field] || ''))
+      }
+    })
+    if (ok && imported) {
+      localStorage.removeItem('jade-studio.seller-draft')
+      render()
+    }
+  }
+}
+
+async function commit(k, mutate) {
+  if (busy) return false
+  busy = true
+  const updated = structuredClone(lists)
+  mutate(updated[keys.indexOf(k)])
+  const target = dialog.open ? dialog : main
+  target.inert = true
+  try {
+    const res = await fetch('/api/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
+      body: JSON.stringify({ lists: updated, revision }),
+    })
+    if (res.status === 401) {
+      location.replace('/')
+      return false
+    }
+    if (res.status === 409) {
+      alert(
+        t(
+          'Les données ont changé dans un autre onglet. La page va être actualisée.',
+          'Data changed in another tab. The page will reload.',
+          'Los datos cambiaron en otra pestaña. Se recargará la página.',
+        ),
+      )
+      location.reload()
+      return false
+    }
+    if (!res.ok) throw Error()
+    revision = (await res.json()).revision
+    lists = updated
+    dialog.close()
+    render()
+    report(t('Enregistré', 'Saved', 'Guardado'))
+    return true
+  } catch {
+    const s = t(
+      'Échec de l’enregistrement. Réessaie.',
+      'Could not save. Try again.',
+      'Error al guardar. Inténtalo de nuevo.',
+    )
+    if ($('dialog[open] [role=alert]')) $('dialog [role=alert]').textContent = s
+    else alert(s)
+    return false
+  } finally {
+    target.inert = false
+    busy = false
+  }
+}
+async function clipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+    report(t('Copié', 'Copied', 'Copiado'))
+  } catch {
+    popup(copy, '<textarea readonly>' + esc(text) + '</textarea>')
+    $('dialog textarea').select()
+  }
+}
+function qr(row) {
+  const url = campaign(row)
+  const code = qrcode(0, 'M')
+  code.addData(url)
+  code.make()
+  const src = code.createDataURL(5)
+  popup(
+    esc(row[0]),
+    `<div class="qr"><img alt="QR" src="${src}"><p>${esc(url)}</p><a class="primary" href="${src}" download="jade-qr.gif">${t('Télécharger', 'Download', 'Descargar')}</a></div>`,
+  )
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]')
+  if (!b || busy) return
+  const [action, k, id] = b.dataset.do.split('-')
+  const i = Number(id),
+    r = keys.includes(k) ? rows(k)[i] : null
+  switch (action) {
+    case 'close':
+      dialog.close()
+      break
+    case 'new':
+      editor(k)
+      break
+    case 'edit':
+      editor(k, i)
+      break
+    case 'duplicate':
+      editor(k, -1, r.slice())
+      break
+    case 'check':
+      commit('tasks', (a) => {
+        a[+k][1] = a[+k][1] === '1' ? '0' : '1'
+      })
+      break
+    case 'delete':
+      if (
+        k === 'network' &&
+        [...rows('network').map((m) => m[2]), ...rows('sales').map((s) => s[4])].some(
+          (code) => code?.toLowerCase() === r[1].toLowerCase(),
+        )
+      ) {
+        report(t('Ce code est encore utilisé.', 'This code is still in use.', 'El código está en uso.'))
+        return
+      }
+      popup(
+        remove + ' ?',
+        `<p>${esc(k === 'calendar' ? r[1] : r[0])}</p><button class="danger" id="erase">${remove}</button>`,
+      )
+      $('#erase').onclick = () => commit(k, (a) => a.splice(i, 1))
+      break
+    case 'copy':
+      clipboard(
+        k === 'tags'
+          ? r[0]
+          : k === 'invites'
+            ? r.slice(1, 5).filter(Boolean).join('\n')
+            : description(k, r),
+      )
+      break
+    case 'qr':
+      qr(r)
+      break
+    case 'copyTags':
+      clipboard(
+        rows('tags')
+          .filter((r) => normalize(r.join(' ')).includes(normalize($('#filter').value)))
+          .map((r) => r[0])
+          .join(' '),
+      )
+      break
+    case 'next':
+    case 'prev':
+    case 'today':
+    case 'day':
+      activeDate =
+        action === 'day'
+          ? new Date(b.dataset.do.slice(4) + 'T12:00')
+          : action === 'today'
+            ? now()
+            : shift(activeDate, action === 'next' ? 7 : -7)
+      render()
+      break
+    case 'import': {
+      const d = readDraft()
+      editor(
+        'ads',
+        -1,
+        [
+          d.title,
+          Math.max(0, ['webinar', 'course', 'ebook', 'template', 'podcast'].indexOf(d.format)),
+          d.price,
+          d.product,
+        ],
+        true,
+      )
+      break
+    }
+    case 'promote':
+      editor('ads', -1, k === 'links' ? ['', 0, '', campaign(r)] : r.slice(0, 5))
+      break
+    case 'simulate':
+      editor('plans', -1, [r[0], r[2], '3', '20', '5', '2', '1', '1'])
+      break
+    case 'schedule':
+      editor('posts', -1, [r[0], adText(r), today(), '1'])
+      break
+    case 'resolve':
+      commit(k, (a) => {
+        if (a[i].at(-1) === '[resolved]') a[i].pop()
+        else a[i].push('[resolved]')
+      })
+      break
+    case 'reply':
+      popup(
+        t('Répondre', 'Reply', 'Responder'),
+        `<p>${esc(r[1])}</p><form><textarea required maxlength="255" autofocus></textarea><button class="primary">${save}</button></form>`,
+      )
+      $('dialog form').onsubmit = (event) => {
+        event.preventDefault()
+        const value = $('dialog textarea').value.trim()
+        if (value)
+          commit(k, (a) =>
+            a[i].splice(a[i].length - (r.at(-1) === '[resolved]' ? 1 : 0), 0, '↳ ' + value),
+          )
+      }
+      break
+  }
+})
+$('.back').onclick = async () => {
+  try {
+    const res = await fetch('/api/logout', {
+      method: 'POST',
+      headers: { 'X-CSRFToken': csrf, 'Content-Type': 'application/json' },
+      body: '{}',
+    })
+    if (!res.ok) throw Error()
+    location.replace('/')
+  } catch {
+    report(t('Déconnexion impossible', 'Could not log out', 'Error al cerrar sesión'))
+  }
+}
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) location.reload()
+})
+async function start() {
+  try {
+    const response = await fetch('/api/session?workspace=2', { cache: 'no-store' })
+    if (!response.ok) throw Error()
+    const data = await response.json()
+    if (!data.first) {
+      location.replace('/')
+      return
+    }
+    if (!Array.isArray(data.lists) || data.lists.length !== keys.length) throw Error()
+    ;({ lists, revision, csrf, first: member } = data)
+    init()
+  } catch {
+    main.innerHTML = `<p>${t('Espace indisponible', 'Workspace unavailable', 'Espacio no disponible')}</p><button class="primary">${t('Réessayer', 'Retry', 'Reintentar')}</button>`
+    $('main button').onclick = () => location.reload()
+  }
+}
+start()
