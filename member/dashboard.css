@@ -1,3 +1,45 @@
+.directory .stats button {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+}
+.directory .stats button[aria-pressed=true] {
+  background: #183b32;
+  border-color: var(--jade);
+}
+.directory form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  margin: 20px 0;
+}
+.directory article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.directory small, .directory [role=status] {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.directory .enabled { color: var(--jade); }
+.directory .inactive { color: var(--gold); }
+.directory [data-list] { margin-bottom: 16px; }
+@media (max-width: 1000px) {
+  .directory article { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .directory form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .directory .stats button { display: block; }
+  .directory .stats .symbol { display: none; }
+  .directory article { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+}
 .tracking { margin-bottom: 22px; }
 .track-tools {
   display: grid;
@@ -248,12 +290,12 @@ kbd {
   border-radius: 14px;
   box-shadow: 0 14px 36px #0006;
 }
-#account-panel button {
+#account-panel :is(button, a) {
   width: 100%;
   padding: 12px;
   justify-content: flex-start;
 }
-#account-panel button:hover {
+#account-panel :is(button, a):hover {
   background: #234a3e;
 }
 #sign-out {

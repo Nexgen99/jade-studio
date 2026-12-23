@@ -121,7 +121,7 @@ Non. Copiez-le avant de quitter la page ou cliquez sur « Ajouter à mon annonce
 
 ### Où voir les visites ?
 
-Dans l’outil d’analyse installé sur la page de destination. Jade Studio ne compte pas les clics et ce lien ne déclenche aucune commission.
+Dans l’outil d’analyse installé sur la page de destination. Seuls les liens courts créés dans l’espace membre comptent les clics dans Jade Studio. Un clic ne déclenche aucune commission.
 
 [↑ Retour au sommaire](#sommaire)
 
@@ -442,7 +442,7 @@ Une image déjà téléchargée continue de mener à l’ancienne adresse. Tél�
 
 ### Puis-je voir le nombre de lectures du code ?
 
-Pas dans Jade Studio. Les visites se consultent dans l’outil d’analyse de la page de destination.
+Le code QR d’un lien court permet de compter les redirections dans « Suivi des publications ». Les ouvertures du même lien par un autre moyen sont comptées aussi. Pour isoler un support imprimé, réservez-lui un lien court distinct. Le code QR d’une campagne directe ne déclenche aucun suivi dans Jade Studio.
 
 [↑ Retour au sommaire](#sommaire)
 
@@ -658,7 +658,7 @@ Le site est en développement. N’y inscrivez pas de mots de passe, de numéros
 
 - Encaisser des paiements, livrer des produits ou verser des commissions
 - Publier sur les réseaux sociaux ou envoyer vos messages et invitations
-- Mesurer les clics, les visites ou les lectures de codes QR
+- Distinguer les visiteurs uniques ou identifier automatiquement les lectures de codes QR
 - Importer des ventes, des contacts ou des groupes
 - Partager les données entre membres
 - Envoyer des rappels ou synchroniser un calendrier

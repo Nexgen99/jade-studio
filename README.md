@@ -5,21 +5,29 @@
 <h1 align="center">Jade Studio</h1>
 
 <p align="center">
-  Des outils en ligne pour préparer la promotion de vos produits numériques,<br>
-  organiser vos activités et simuler des commissions d’affiliation.
+  Préparez le lancement d’un webinaire ou d’une formation,<br>
+  organisez vos campagnes et simulez les commissions de votre réseau d’affiliés.
 </p>
 
 <p align="center">
-  <a href="https://dev.jade-studio.ca"><strong>Essayer la version de développement</strong></a>
+  <a href="https://dev.jade-studio.ca"><strong>Essayer sur le site de développement</strong></a> ·
+  <a href="https://github.com/Nexgen99/jade-studio/wiki">Guides du wiki</a> ·
+  <a href="FAQ.md">Questions fréquentes</a>
 </p>
 
-<h2 align="center"><a href="FAQ.md">📖 Consulter la FAQ</a></h2>
+## Que pouvez-vous faire avec Jade Studio ?
 
-<p align="center">
-  Mode d’emploi de chaque outil, compte, courriels et dépannage.
-</p>
+| Votre objectif | Ce que vous pouvez faire aujourd’hui |
+| --- | --- |
+| [Préparer une offre](#vente-et-affiliation) | Créer une fiche de produit numérique et reprendre ses informations dans une publicité. |
+| [Organiser une campagne](#marketing) | Planifier les publications de la semaine, classer les groupes Facebook et les tags, créer un lien UTM et télécharger son code QR. |
+| [Animer une communauté](#communauté) | Préparer des messages, des invitations et des réponses à copier, puis tenir un carnet privé d’entraide. |
+| [Suivre un réseau d’affiliés](#vente-et-affiliation) | Associer manuellement une vente à un code d’affilié et comparer des plans de rémunération sur un à cinq niveaux. |
+| [Organiser sa journée](#espace-personnel) | Consulter l’horaire, cocher les tâches et choisir l’outil à ouvrir après la connexion. |
 
----
+**Sans compte**, vous pouvez [rédiger une annonce](https://dev.jade-studio.ca/#offre), [créer un lien de campagne](https://dev.jade-studio.ca/#campagne) ou [simuler des commissions](https://dev.jade-studio.ca/#affiliation).
+
+**Avec un compte**, retrouvez vos fiches et vos campagnes dans votre espace membre. La diffusion sur les réseaux sociaux reste manuelle. Jade Studio ne traite pas les paiements et ne verse pas les commissions.
 
 ![Tableau de bord avec agenda hebdomadaire, tâches et raccourcis](docs/tableau-de-bord.png)
 
@@ -36,7 +44,6 @@
 - [Comptes et stockage](#comptes-et-stockage)
 - [Limites actuelles](#limites-actuelles)
 - [Repères techniques](#repères-techniques)
-- [Tests Playwright](#tests-playwright)
 - [Liens utiles](#liens-utiles)
 
 ## État du projet
@@ -95,6 +102,10 @@ Le tableau de bord réunit l’agenda, les tâches, quatre compteurs et l’acc�
 
 ### Espace personnel
 
+Le menu du compte affiche **Administration** uniquement pour les administrateurs. Le répertoire en lecture seule permet de rechercher un compte par prénom ou courriel, de filtrer les rôles et les états, puis de consulter les dates d’inscription et de dernière connexion.
+
+Cliquez sur votre prénom ou votre initiale en haut à droite. **Profil** affiche votre prénom et le nombre de tâches, de publications et de produits enregistrés. **Paramètres** permet de choisir la page de démarrage sur ce navigateur. **Déconnexion** ferme votre session.
+
 | Outil | Utilité | Aide |
 | --- | --- | --- |
 | Tableau de bord | Voir l’essentiel et accéder rapidement aux outils | [Voir](FAQ.md#tableau-de-bord) |
@@ -102,6 +113,12 @@ Le tableau de bord réunit l’agenda, les tâches, quatre compteurs et l’acc�
 | Horaire | Noter des activités et les consulter par semaine avec les publications datées | [Voir](FAQ.md#horaire) |
 
 ### Marketing
+
+Dans **Liens UTM et QR**, enregistrez une campagne puis sélectionnez **Créer un lien court**. Donnez un nom à la publication et, si nécessaire, choisissez un produit, un affilié, un code personnalisé et une date d’expiration. Conservez le code affilié du vendeur dans l’adresse de destination. Le choix d’un affilié sert au classement interne.
+
+Partagez le lien ou le QR de la section **Suivi des publications**. Créez un lien par diffusion pour comparer les clics par source, campagne, publication, produit ou affilié. Cliquez sur une barre pour afficher le détail. Un repartage reste attribué au lien d’origine. Les clics peuvent inclure des robots et ne confirment ni une visite unique ni une vente.
+
+Un lien court conserve la destination choisie à sa création. Pour arrêter les redirections, désactivez-le dans la liste des liens courts.
 
 | Outil | Utilité | Aide |
 | --- | --- | --- |
@@ -151,7 +168,7 @@ Pour en savoir plus, consultez la rubrique [Données et stockage](FAQ.md#donnée
 - Les outils marketing ne publient et n’envoient aucun contenu automatiquement. Les courriels de confirmation et de réinitialisation de compte sont envoyés par le site.
 - Les données d’un compte ne sont pas partagées entre membres.
 - Les ventes et les affiliés sont saisis à la main. Un clic sur un lien UTM ne crée ni vente ni commission.
-- Jade Studio ne mesure pas les visites. Il faut un outil d’analyse sur la page de destination.
+- Les visiteurs uniques et les ventes issues des liens courts ne sont pas mesurés.
 - L’Horaire n’envoie pas de rappel et ne se synchronise pas avec un agenda externe.
 - L’interface ne propose ni exportation globale des données, ni suppression du compte.
 
@@ -169,49 +186,20 @@ L’interface active utilise du HTML, du CSS et du JavaScript sans étape de com
 | `dashboard.html`, `member/` | Interface de l’espace membre |
 | `server/` | Validation des mots de passe et sauvegarde de l’espace membre |
 | `transactional_mail/` | Modèle et textes des courriels de compte |
-| `e2e/` | Tests Playwright |
 | `accueil/` | Ancien aperçu |
 
 Les fichiers `app.js`, `dashboard.js`, `dashboard-004.js` et le dossier `langues/` ne sont pas chargés par les pages actives.
 
 > [!IMPORTANT]
-> Le serveur privé ne figure pas au complet dans ce dépôt. Un clone permet de lire l’interface et de lancer les tests, mais pas d’installer un service autonome avec comptes et courriels.
+> Le serveur privé ne figure pas au complet dans ce dépôt. Un clone permet de lire l’interface, mais pas d’installer un service autonome avec comptes et courriels.
 
 Le dépôt ne contient pas de licence générale. Les composants tiers conservent leurs propres conditions, dont celles du [générateur de codes QR](member/qr-LICENSE.txt) et de la [police Manrope](accueil/assets/Manrope-LICENSE.txt).
-
-## Tests Playwright
-
-Il faut Node.js 22 ou une version plus récente, ainsi que Google Chrome. Les commandes suivantes s’exécutent dans PowerShell.
-
-```powershell
-git clone --branch dev https://github.com/Nexgen99/jade-studio.git
-Set-Location jade-studio
-npm.cmd ci
-npm.cmd test
-```
-
-Pour lancer un seul fichier avec un seul profil, utilisez cette commande.
-
-```powershell
-npm.cmd test -- e2e/auth.spec.mjs --project=desktop-fr
-```
-
-| Profil | Langue | Largeur d’écran |
-| --- | --- | --- |
-| `desktop-fr` | Français | 1440 px |
-| `mobile-en` | Anglais | 390 px |
-| `mobile-es` | Espagnol | 360 px |
-
-Les tests visent directement le site de développement, sans serveur local. Ils couvrent l’accueil, les liens UTM, les commissions, l’inscription et le parcours membre. Les envois d’inscription et les sauvegardes sont simulés. Les courriels réels et la persistance sur le serveur demandent donc une validation distincte.
-
-Le rapport est généré dans `playwright-report/index.html`. Le [guide des tests](e2e/README.md) donne plus de détails.
 
 ## Liens utiles
 
 - [FAQ et mode d’emploi](FAQ.md)
 - [Site de développement](https://dev.jade-studio.ca)
 - [Site de production](https://jade-studio.ca)
-- [Guide des tests](e2e/README.md)
 - [Signalements et suivi sur GitHub](https://github.com/Nexgen99/jade-studio/issues)
 
 Les signalements GitHub sont publics. N’y inscrivez aucun mot de passe, lien reçu par courriel ou renseignement sur vos clients.

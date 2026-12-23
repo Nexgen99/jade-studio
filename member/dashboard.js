@@ -28,7 +28,8 @@ import {
 import qrcode from './qr.js'
 import { tracking } from './tracking.js'
 let startTracking
-
+import { adminTitle, showDirectory } from './administration.js?v=1'
+let administrator = false
 const $ = (s) => document.querySelector(s)
 const main = $('#content'),
   dialog = $('dialog')
@@ -76,6 +77,13 @@ function accountMenu() {
   $('#view-profile').innerHTML = icon('person') + profile
   $('#preferences').innerHTML = icon('settings') + settings
   $('#sign-out').innerHTML = $('.back').innerHTML
+  if (administrator) {
+    const link = document.createElement('a')
+    link.href = '#administration'
+    link.innerHTML = icon('groups') + adminTitle
+    link.onclick = () => toggle(false)
+    $('#sign-out').before(link)
+  }
   function toggle(open) {
     panel.hidden = !open
     trigger.setAttribute('aria-expanded', String(open))
@@ -167,13 +175,14 @@ function navigate() {
   if (dialog.open) dialog.close()
   drawer(false)
   const next = location.hash.slice(1)
-  page = Object.hasOwn(names, next) ? next : 'home'
+  page = (next === 'administration' && administrator) || Object.hasOwn(names, next) ? next : 'home'
+  if (next === 'administration' && !administrator) history.replaceState(null, '', '#home')
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')
   }
-  $('h1').textContent = names[page]
-  document.title = names[page] + ' · Jade Studio'
+  $('h1').textContent = page === 'administration' ? adminTitle : names[page]
+  document.title = $('h1').textContent + ' · Jade Studio'
   render()
   window.scrollTo(0, 0)
 }
@@ -518,6 +527,15 @@ function library(k) {
  <div id="entries"></div></section>`
 }
 function render() {
+  if (page === 'administration') {
+    showDirectory(main, csrf, () => {
+      administrator = false
+      $('#account-panel a')?.remove()
+      location.replace('#home')
+      report(t('Accès refusé', 'Access denied', 'Acceso denegado'))
+    })
+    return
+  }
   main.innerHTML =
     page === 'home'
       ? home()
@@ -918,6 +936,7 @@ async function start() {
     }
     if (!Array.isArray(data.lists) || data.lists.length !== keys.length) throw Error()
     ;({ lists, revision, csrf, first: member } = data)
+    administrator = data.administrator === true
     init()
   } catch {
     main.innerHTML = `<p>${t('Espace indisponible', 'Workspace unavailable', 'Espacio no disponible')}</p><button class="primary">${t('Réessayer', 'Retry', 'Reintentar')}</button>`
