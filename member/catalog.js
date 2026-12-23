@@ -14,7 +14,11 @@ export const names = {
   network: t('Mon réseau', 'My network', 'Mi red'),
   calendar: t('Horaire', 'Schedule', 'Horario'),
   ads: t('Créateur de publicités', 'Ad creator', 'Creador de anuncios'),
-  posts: t('Publication hebdomadaire', 'Weekly posts', 'Publicación semanal'),
+  posts: t(
+    'Gestionnaire de publications multiréseaux',
+    'Multi-platform post manager',
+    'Gestor de publicaciones en múltiples redes',
+  ),
   groups: t('Groupes Facebook', 'Facebook groups', 'Grupos de Facebook'),
   tags: t('Tags', 'Tags', 'Etiquetas'),
   messages: t('Messages', 'Messages', 'Mensajes'),
