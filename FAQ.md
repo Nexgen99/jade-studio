@@ -283,7 +283,7 @@ Cliquez sur le titre d’une section pour la réduire ou l’ouvrir. Ces choix r
 
 ### Comment retrouver un élément enregistré ?
 
-Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance. Mes tâches n’a pas de champ de recherche.
+Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance, sauf dans Mes tâches, où les accents comptent.
 
 ### Comment modifier, copier ou supprimer un élément ?
 
@@ -291,7 +291,7 @@ Utilisez les boutons de sa fiche. La suppression demande une confirmation et l�
 
 ### L’enregistrement est-il automatique ?
 
-Non pour les formulaires. Cliquez sur « Enregistrer » et attendez le message « Enregistré ». Cocher une tâche enregistre directement le changement.
+Non pour les formulaires. Cliquez sur « Enregistrer » et attendez le message « Enregistré ». Cocher une tâche, changer son statut ou utiliser son chronomètre enregistre directement le changement.
 
 [↑ Retour au sommaire](#sommaire)
 
@@ -301,7 +301,7 @@ Non pour les formulaires. Cliquez sur « Enregistrer » et attendez le message �
 
 ### Où sont mon profil et mes paramètres ?
 
-Cliquez sur votre prénom ou votre initiale en haut à droite. Dans **Paramètres**, choisissez la page à ouvrir après la connexion et enregistrez votre choix. **Déconnexion** ferme votre session. Les administrateurs disposent aussi du lien **Administration**.
+Cliquez sur votre prénom ou votre initiale en haut à droite. Dans **Paramètres**, choisissez la page à ouvrir après la connexion et réglez l’objectif, les rappels et les [automatisations des tâches](#mes-tâches), puis enregistrez. La page de démarrage reste dans ce navigateur. Les réglages des tâches suivent votre compte. **Déconnexion** ferme votre session. Les administrateurs disposent aussi du lien **Administration**.
 
 ![Menu de Léa ouvert avec Profil, Paramètres et Déconnexion](docs/faq-compte.png)
 
@@ -314,7 +314,7 @@ Cliquez sur votre prénom ou votre initiale en haut à droite. Dans **Paramètre
 
 ### Pourquoi certaines tâches n’apparaissent-elles pas ?
 
-Le tableau de bord en affiche quatre au maximum, en commençant par celles qui restent à faire. Cliquez sur « Voir tout » pour ouvrir la liste complète.
+Le tableau de bord en affiche quatre au maximum, en commençant par celles en retard, puis selon la priorité et l’échéance. Cliquez sur « Voir tout » pour ouvrir la liste complète.
 
 [↑ Retour au sommaire](#sommaire)
 
@@ -324,13 +324,84 @@ Le tableau de bord en affiche quatre au maximum, en commençant par celles qui r
 
 ### Comment gérer une tâche ?
 
-Écrivez-la dans « Ajouter une tâche… », puis validez. Cliquez sur la tâche pour la marquer comme faite et cliquez de nouveau pour la rouvrir. Les tâches terminées passent en bas de la liste.
+Cliquez sur **Nouvelle tâche**. Seul le titre est obligatoire. Vous pouvez ajouter un statut, une priorité, une échéance, une récurrence, un rappel, une catégorie, une couleur, un outil associé, une description, des sous-tâches, des notes et le temps consacré.
 
-*Exemple* « Relire la page de vente avant vendredi »
+Cliquez sur le titre pour modifier la tâche et sur la case pour la terminer ou la rouvrir. Depuis le tableau de bord, « Ajouter une tâche… » crée rapidement une tâche avec un titre seulement.
 
-### Puis-je ajouter une échéance ?
+*Exemple* « Relire la page de vente », priorité élevée, échéance vendredi à 16 h
 
-Il n’y a pas de champ de date. Inscrivez-la dans le texte ou créez une activité dans l’[Horaire](#horaire).
+### Quelle vue choisir ?
+
+![Schéma de la vue Kanban avec les compteurs, l’objectif quotidien et quatre colonnes de tâches fictives](docs/faq-taches.svg)
+
+| Vue | Utilité |
+| --- | --- |
+| **Liste** | Voir les tâches en retard d’abord, puis par priorité et par échéance |
+| **Kanban** | Glisser les cartes entre À faire, En cours, En attente et Terminées |
+| **Calendrier** | Voir par semaine les tâches datées non terminées, avec les activités de l’[Horaire](#horaire) et les publications |
+
+Sur un écran tactile ou au clavier, changez le statut avec le menu de la carte. Dans Liste et Kanban, vous pouvez chercher un texte et filtrer par statut, priorité ou catégorie. Cliquez sur un compteur pour afficher seulement ses tâches et sur **Tout** pour retirer les filtres.
+
+### Comment fonctionne une tâche récurrente ?
+
+Choisissez une échéance, puis « Chaque jour », « Chaque semaine » ou « Chaque mois ». La tâche suivante est créée **quand vous terminez la tâche actuelle**. Son échéance est toujours après aujourd’hui, ses sous-tâches sont décochées et son temps repart à zéro.
+
+*Exemple* Une tâche hebdomadaire due le 5 janvier et terminée le 14 janvier revient le 19 janvier.
+
+### Comment mesurer mon temps ?
+
+Cliquez sur l’horloge de la carte pour démarrer et de nouveau pour arrêter. Un seul chronomètre fonctionne à la fois. Le démarrage place la tâche « En cours ». Vous pouvez aussi corriger les minutes dans la fiche.
+
+### Comment fonctionne l’objectif quotidien ?
+
+Il est de 3 tâches terminées par jour au départ. Changez-le dans **Profil → Paramètres**, de 1 à 100. La **série** compte les jours consécutifs où l’objectif est atteint. Les totaux de la semaine et du mois comptent les tâches terminées.
+
+### Comment recevoir un rappel ?
+
+1. Dans **Profil → Paramètres**, activez **Rappels dans le tableau de bord**.
+2. Dans la tâche, choisissez une échéance et un rappel : à l’échéance, ou 15 min, 30 min, 1 h ou 24 h avant.
+
+> [!NOTE]
+> Le rappel s’affiche quelques secondes dans Jade Studio, seulement si l’espace membre est ouvert. Aucun courriel et aucune notification du téléphone ou du navigateur ne sont envoyés. Un rappel déjà vu peut revenir après un rechargement de la page.
+
+### Quelles automatisations puis-je activer ?
+
+Elles sont toutes **désactivées par défaut**. Cliquez sur **Automatisations** ou ouvrez **Profil → Paramètres**.
+
+| Réglage | Effet |
+| --- | --- |
+| Résumé quotidien à l’ouverture | Affiche le nombre de tâches du jour et en retard |
+| Reporter les tâches des jours passés | Ramène à aujourd’hui les tâches non terminées des jours passés |
+| Signaler les tâches ouvertes depuis 7 jours | Crée une tâche de suivi qui les énumère |
+| Planifier les tâches sans échéance | Leur attribue un créneau libre de 30 min selon vos jours et vos heures de disponibilité |
+| Suggestions selon les clics et les ventes | Propose de revoir l’offre d’un groupe qui a au moins 20 clics et aucune vente enregistrée |
+
+Si le report et la planification sont activés ensemble, les tâches des jours passés reçoivent un nouveau créneau. Les tâches « En attente » ne sont pas planifiées.
+
+### Quelles tâches les outils peuvent-ils créer ?
+
+Ouvrez **Tâches automatiques par outil** dans les paramètres et cochez les outils voulus.
+
+| Outil | La tâche est créée quand il y a… |
+| --- | --- |
+| Groupes Facebook | un groupe à l’état « En attente » |
+| Gestionnaire de publications multiréseaux | une publication « Brouillon » ou « Planifiée » pour demain |
+| Créateur de publicités | une publicité enregistrée |
+| Messages | un message enregistré depuis 48 h |
+| Invitations | une invitation « Envoyée » dont la date est absente, passée ou aujourd’hui |
+| Commentaires | un commentaire enregistré |
+| Entraide | une demande enregistrée |
+| Ventes | une vente avec un code affilié |
+| Liens UTM et QR | un lien court actif sans clic depuis 48 h |
+| Mes produits | un webinaire enregistré |
+
+Chaque règle crée une seule tâche à la fois, au plus une fois par jour.
+
+### Quand les automatisations s’appliquent-elles ?
+
+À chaque enregistrement, puis toutes les 5 minutes sur le serveur, même si l’espace membre est fermé. Elles utilisent uniquement les données enregistrées dans votre compte. Elles n’envoient rien, ne publient rien et ne consultent ni Facebook ni vos messageries.
+
+*Un message enregistré avant l’ajout de cette fonction n’a pas de date. Modifiez-le et enregistrez-le pour démarrer le délai de 48 h.*
 
 [↑ Retour au sommaire](#sommaire)
 
@@ -346,11 +417,11 @@ Choisissez un jour, puis cliquez sur « Ajouter ». Indiquez la date, l’heure,
 
 ### Pourquoi mes publications y figurent-elles ?
 
-L’agenda affiche aussi les fiches datées du [Gestionnaire de publications multiréseaux](#gestionnaire-de-publications-multiréseaux), sauf celles à l’état « Ignorée ».
+L’agenda affiche aussi les fiches datées du [Gestionnaire de publications multiréseaux](#gestionnaire-de-publications-multiréseaux), sauf celles à l’état « Ignorée », et les [tâches](#mes-tâches) non terminées qui ont une échéance.
 
 ### Vais-je recevoir un rappel ?
 
-Non. L’Horaire ne se synchronise pas non plus avec Google Agenda ou un autre calendrier.
+Pas pour une activité de l’Horaire. Pour un rappel affiché dans Jade Studio, créez plutôt une [tâche](#mes-tâches) avec une échéance. L’Horaire ne se synchronise pas non plus avec Google Agenda ou un autre calendrier.
 
 ### Que se passe-t-il si je change de fuseau horaire ?
 
@@ -832,14 +903,14 @@ Le site est en développement. N’y inscrivez pas de mots de passe, de numéros
 - Importer des ventes ou des contacts
 - Adhérer à un groupe Facebook ou y publier à votre place
 - Partager les données entre membres
-- Envoyer des rappels ou synchroniser un calendrier
+- Envoyer des rappels hors du site ou synchroniser un calendrier
 
 ### Quelles sont les limites de saisie ?
 
 | Élément | Limite |
 | --- | --- |
 | Titre de l’annonce publique | 90 caractères |
-| Nouvelle tâche | 240 caractères |
+| Titre de tâche ou sous-tâche | 240 caractères |
 | Champ court de l’espace membre | 260 caractères |
 | Texte long de l’espace membre | 1 500 caractères |
 | Réponse dans Commentaires ou Entraide | 255 caractères |
