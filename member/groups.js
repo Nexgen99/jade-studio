@@ -1,7 +1,25 @@
 import { t, locale, esc, edit, remove, copy } from './catalog.js'
 import { icon } from './icons.js?v=account1'
+import { dimensions, rating, breakdown } from './group-rating.js'
 
 const capacity = 39 * 7
+const postStates = new Map([
+  ['untreated',[t('Non traité','Not processed','Sin tratar'),'M3.25 10h13.5']],
+  ['accepted',[t('Publication acceptée','Post approved','Publicación aceptada'),'M4.7 10.1l3.5 3.6 7.1-7.4']],
+  ['one',['1','M7.2 7.1 10.3 5v10M7.4 15h5.8']],
+  ['two',['2','M6.6 7.5C7 4 13.3 3.8 13.3 7.5c0 2.6-4.8 4.5-6.7 7.5h7']],
+  ['pending',[t('En attente','Pending','Pendiente'),'M5.9 4.6h8.2M5.9 15.4h8.2M6.6 4.8c0 3.2 1.6 4 3.4 5.2-1.8 1.2-3.4 2-3.4 5.2M13.4 4.8c0 3.2-1.6 4-3.4 5.2 1.8 1.2 3.4 2 3.4 5.2M8.7 13.5h2.6']]
+])
+function statusIcon(state) {
+  const [,path]=postStates.get(state)
+  return `<svg class="jg-mark" data-mark="${state}" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><rect x=".8" y=".8" width="18.4" height="18.4" rx="4"/><path d="${path}"/></svg>`
+}
+const stateOf=row=>postStates.has(row[9]) ? row[9] : 'untreated'
+function statusControl(row,i) {
+  const state=stateOf(row)
+  const text=esc(postStates.get(state)[0])
+  return `<button class="jg-mark-button" data-status="${i}" type="button" aria-haspopup="dialog" title="${text}" aria-label="${text} · ${esc(row[0])}">${statusIcon(state)}</button>`
+}
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim()
 function slug(url) {
   const key = /^https:\/\/(?:(?:www|m)\.)?facebook\.com\/groups\/([a-z0-9_.-]{1,160})\/?(?:[?#].*)?$/i.exec(url)?.[1]
@@ -12,26 +30,53 @@ export function selection(saved, keyword, exclusions) {
   const blocked = exclusions.split(',').map(fold).filter(Boolean)
   const seen = new Set(saved.map(r => slug(r[2]).toLowerCase()))
   const list = []
-  return { list, accept(batch) {
+  const stats = { scanned:0, excluded:0, duplicates:0, accepted:0 }
+  return { list, stats, accept(batch) {
     for (const item of batch) {
       if (list.length >= 500) break
       if (!Array.isArray(item) || typeof item[0] !== 'string' || typeof item[1] !== 'string') continue
       const name = item[0].replace(/\s+/g,' ').trim()
       const key = slug(item[1])
-      if (!name || name.length > 300 || !key || seen.has(key.toLowerCase())) continue
+      if (!name || name.length > 300 || !key) continue
+      stats.scanned++
+      if (seen.has(key.toLowerCase())) { stats.duplicates++; continue }
       const normalized = fold(name)
-      if (blocked.some(term => normalized.includes(term))) continue
+      if (blocked.some(term => normalized.includes(term))) { stats.excluded++; continue }
       seen.add(key.toLowerCase())
-      list.push([name, keyword, 'https://www.facebook.com/groups/' + key + '/', ''])
+      const metric = n => Number.isFinite(n) && n>=0 && n<=1e9 ? String(n) : ''
+      list.push([name, keyword, 'https://www.facebook.com/groups/' + key + '/', '',metric(item[2]),metric(item[3])])
+      stats.accepted++
     }
   }}
 }
 
 export function groupBoard({ main, rows, commit, popup, btn, report }) {
   let page = 0, keyword = '', exclusions = '', job, timer, message = ''
+  let dimension=0, clicks=null
+  function paintRatings() {
+    for(const badge of main.querySelectorAll('[data-group] .jg-score')) {
+      const row=rows('groups')[Number(badge.parentElement.dataset.group)]
+      const result=stateOf(row)==='untreated'
+        ? {badge:'0',label:'0 · '+postStates.get('untreated')[0]}
+        : rating(row,clicks)[dimension]
+      badge.textContent=result.badge
+      badge.title=dimensions[dimension]+' · '+result.label
+      badge.setAttribute('aria-label',badge.title)
+    }
+  }
+  async function loadClicks(root) {
+    if(!rows('groups').some(row=>row[6])) return
+    let data=null
+    try {
+      const response=await fetch('/api/tracking?days=0',{cache:'no-store'})
+      if(response.ok) data=new Map((await response.json()).links.map(link=>[link.code,link.clicks]))
+    } catch {}
+    if(root.isConnected) { clicks=data; paintRatings() }
+  }
   const get = selector => main.querySelector(selector)
   const search = t('Rechercher','Search','Buscar')
   const stop = t('Arrêter et importer','Stop and import','Detener e importar')
+  const stopped = t('Recherche arrêtée','Search stopped','Búsqueda detenida')
   const missing = t('Active l’extension Jade Studio dans Chrome puis recharge cette page.', 'Enable the Jade Studio extension in Chrome and reload this page.', 'Activa la extensión Jade Studio en Chrome y recarga esta página.')
   const interrupted = t('Recherche interrompue. Vérifie ta session Facebook.', 'Search interrupted. Check your Facebook session.', 'Búsqueda interrumpida. Comprueba tu sesión de Facebook.')
   const send = detail => window.dispatchEvent(new CustomEvent('jade:groups:request',{detail}))
@@ -50,7 +95,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!link) return
     link.dataset.state = state
     link.textContent = connectionLabels[state]
-    link.href = state === 'missing' ? '/Jade-Studio-0.0.2.zip' : 'https://www.facebook.com/'
+    link.href = state === 'missing' ? '/Jade-Studio-0.0.3.zip' : 'https://www.facebook.com/'
   }
   window.addEventListener('jade:connection:state', e => updateConnection(e.detail))
   function cancel() {
@@ -65,6 +110,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!el) return
     el.textContent = text
     const form = get('.jg-search')
+    get('.jg-reset').disabled = !!job || !rows('groups').length
     form.querySelectorAll('input').forEach(input => input.disabled = !!job)
     form.querySelector('button').innerHTML = icon(job ? 'check' : 'search') + (job ? stop : search)
   }
@@ -82,10 +128,14 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!job || detail?.id !== job.id) return
     clearTimeout(timer)
     if (detail.type === 'error') return finish(interrupted)
+    if (detail.type === 'stopped') return finish(stopped)
     if (detail.type === 'done') return finish()
-    if (detail.type === 'batch' && Array.isArray(detail.items)) job.result.accept(detail.items)
+    if (detail.type === 'batch' && Array.isArray(detail.items)) {
+      job.result.accept(detail.items)
+      send({type:'progress',id:job.id,stats:{...job.result.stats}})
+    }
     const count = job.result.list.length
-    if (count === 500) return finish()
+    if (count === 500) return finish(t('Limite atteinte','Limit reached','Límite alcanzado'))
     status(t('Recherche en cours','Searching','Buscando') + ' · ' + count + ' / 500')
     timer = setTimeout(() => finish(interrupted), 90000)
   }
@@ -93,7 +143,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
   window.addEventListener('pagehide', cancel)
   function submit(event) {
     event.preventDefault()
-    if (job) return finish()
+    if (job) return finish(stopped)
     keyword = get('#jg-query').value.trim()
     exclusions = get('#jg-exclude').value.trim()
     if (!keyword) return get('#jg-query').focus()
@@ -102,14 +152,59 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     timer = setTimeout(() => finish(missing), 4500)
     send({type:'start',id:job.id,keyword})
   }
+  function chooseStatus(i) {
+    if(job) return report(stop)
+    const row=rows('groups')[i], current=stateOf(row)
+    popup(t('État de la publication','Post status','Estado de la publicación'),
+      `<p style="overflow-wrap:anywhere">${esc(row[0])}</p>
+      <div class="jg-choices">${Array.from(postStates,([state,[label]])=>
+        `<button type="button" data-choice="${state}" aria-pressed="${state===current}">${statusIcon(state)}${esc(label)}${state===current?icon('check'):''}</button>`
+      ).join('')}</div>`)
+    const choices=document.querySelector('dialog .jg-choices')
+    choices.onclick=async e=>{
+      const choice=e.target.closest('[data-choice]')?.dataset.choice
+      if(!postStates.has(choice)) return
+      if(choice===current) return choices.closest('dialog').close()
+      const scroll=get('.jg-scroll').scrollLeft
+      const ok=await commit('groups',list=>{
+        while(list[i].length<9) list[i].push('')
+        list[i][9]=choice
+      })
+      if(ok && get('.jg-scroll')) {
+        get('.jg-scroll').scrollLeft=scroll
+        get(`[data-status="${i}"]`)?.focus({preventScroll:true})
+      }
+    }
+  }
   function details(i) {
     if (job) return report(stop)
     const [name,topic,url,note] = rows('groups')[i]
     popup(esc(name), `<p style="overflow-wrap:anywhere">${esc(topic)}<br>${esc(note)}</p>
+      ${breakdown(rows('groups')[i],clicks)}
       <div class="actions">${slug(url) ? `<a class="primary" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Facebook ↗</a>` : ''}
       ${btn('copy-groups-'+i,'copy','', 'square',copy)}
       ${btn('edit-groups-'+i,'posts','', 'square',edit)}
       ${btn('delete-groups-'+i,'trash','', 'square',remove)}</div>`)
+  }
+  const resetLabel=t('Réinitialiser','Reset','Restablecer')
+  function resetBoard() {
+    if(job || !rows('groups').length) return
+    const count=rows('groups').length
+    popup(t('Réinitialiser le tableau ?','Reset the board?','¿Restablecer la tabla?'),
+      `<p>${t(
+        `Les groupes de toutes les pages (${count}), leurs notes et leurs états seront supprimés de Jade Studio. Cette action est irréversible.`,
+        `All groups on every page (${count}), their notes and statuses will be deleted from Jade Studio. This cannot be undone.`,
+        `Se eliminarán de Jade Studio todos los grupos de todas las páginas (${count}), sus notas y sus estados. Esta acción no se puede deshacer.`
+      )}</p><div class="actions jg-confirm">
+        <button class="secondary" data-do="close" autofocus>${t('Annuler','Cancel','Cancelar')}</button>
+        <button class="danger" id="jg-confirm-reset">${resetLabel}</button>
+      </div>`)
+    document.querySelector('#jg-confirm-reset').onclick=async()=>{
+      if(await commit('groups',list=>{list.length=0},false)) {
+        clicks=null
+        status(t('Tableau réinitialisé','Board reset','Tabla restablecida'))
+      }
+    }
   }
   function show() {
     const groups = rows('groups')
@@ -135,6 +230,9 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
         <a class="jg-connection" target="_blank" rel="noopener noreferrer"></a>
         <div class="jg-pages"><button aria-label="${t('Page précédente','Previous page','Página anterior')}" ${page ? '' : 'disabled'}>${icon('prev')}</button>
         ${page+1} / ${pages}<button aria-label="${t('Page suivante','Next page','Página siguiente')}" ${page+1 < pages ? '' : 'disabled'}>${icon('next')}</button></div></div>
+        <div class="jg-rank"><select aria-label="${t('Note sur 100','Score out of 100','Puntuación sobre 100')}">${dimensions.map((d,i)=>`<option value="${i}" ${dimension===i?'selected':''}>${d} / 100</option>`).join('')}</select>
+        ${t('* Estimation partielle · — Non mesuré','* Partial estimate · — Not measured','* Estimación parcial · — Sin medir')}
+        <button type="button" class="secondary jg-reset">${icon('trash')}${resetLabel}</button></div>
         <div class="jg-scroll" tabindex="0" role="region" aria-label="${t('Groupes par jour','Groups by day','Grupos por día')}">
         <table><thead><tr>${days.map((d,i)=>`<th scope="col" class="${i===today?'jg-today':''}">${d}<small>${Math.max(0,Math.min(39,Math.ceil((groups.length-start-i)/7)))} ${t("sur","of","de")} 39</small></th>`).join('')}</tr></thead>
         <tbody>${Array.from({length:39},(_,r)=>`<tr>${days.map((_,c)=>{
@@ -142,10 +240,17 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
           const name = groups[i]?.[0]
           const tier = Math.floor((r+1)/10)+1
           const level = t('Palier','Tier','Nivel') + ' ' + tier
-          return `<td data-tier="${tier}"><div class="jg-cell"><small title="${level}" aria-label="${level}, ${r+1}">${r+1}</small>${name ? `<button type="button" data-group="${i}" title="${esc(name)}"><span>${esc(name)}</span></button>` : ''}</div></td>`
+          const content=name
+            ? `<button type="button" data-group="${i}" title="${esc(name)}"><b class="jg-score"></b><span>${esc(name)}</span></button>${statusControl(groups[i],i)}`
+            : `<div class="jg-empty"><b class="jg-score">0</b></div><span class="jg-empty-mark" role="img" aria-label="${postStates.get('untreated')[0]}">${statusIcon('untreated')}</span>`
+          return `<td data-tier="${tier}"><div class="jg-cell"><small title="${level}" aria-label="${level}, ${r+1}">${r+1}</small>${content}</div></td>`
         }).join('')}</tr>`).join('')}</tbody></table></div>
       </div></section>`
     status(message)
+    get('.jg-reset').onclick=resetBoard
+    get('.jg-rank select').onchange=e=>{dimension=Number(e.target.value);paintRatings()}
+    paintRatings()
+    loadClicks(get('.jg'))
     updateConnection(connection)
     window.dispatchEvent(new Event('jade:connection:check'))
     get('.jg-search').onsubmit = submit
@@ -153,9 +258,11 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     get('.jg-pages').firstElementChild.onclick = () => {page--; show()}
     get('.jg-pages').lastElementChild.onclick = () => {page++; show()}
     get('.jg-scroll').onclick = e => {
+      const mark=e.target.closest('[data-status]')
+      if(mark) return chooseStatus(+mark.dataset.status)
       const b = e.target.closest('[data-group]')
       if (b) details(+b.dataset.group)
     }
   }
-  return {show,cancel}
+  return {show,leave:()=>finish(stopped)}
 }

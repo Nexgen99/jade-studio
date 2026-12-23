@@ -1,3 +1,4 @@
+import { setupMenu } from './sidebar.js'
 import { icon } from './icons.js?v=account1'
 import {
   t,
@@ -140,17 +141,22 @@ function accountMenu() {
     }
   }
 }
+function markCurrent() {
+  for (const a of document.querySelectorAll('aside nav a, .menu-pinned a')) {
+    if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
+  }
+}
 function init() {
-  $('nav').innerHTML = sections
-    .map(([s, items]) => `<h3>${s}</h3>` + items.map((k) => tool(k)).join(''))
-    .join('')
-  $('.back').innerHTML = icon('logout') + t('Déconnexion', 'Log out', 'Cerrar sesión')
+  setupMenu({nav:$('nav'),report,tool,current:markCurrent})
   $('#menu').innerHTML = icon('menu')
   $('#menu').ariaLabel = 'Menu'
   $('#shade').ariaLabel = close
   $('#menu').onclick = () => drawer(true)
   $('#shade').onclick = () => drawer(false)
-  $('aside').onclick = () => drawer(false)
+  $('aside').onclick = e => {
+    if (e.target.closest('a, .back')) drawer(false)
+  }
   $('#search').innerHTML =
     icon('search') +
     '<span>' +
@@ -178,10 +184,7 @@ function navigate() {
   const next = location.hash.slice(1)
   page = (next === 'administration' && administrator) || Object.hasOwn(names, next) ? next : 'home'
   if (next === 'administration' && !administrator) history.replaceState(null, '', '#home')
-  for (const a of document.querySelectorAll('nav a')) {
-    if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
-    else a.removeAttribute('aria-current')
-  }
+  markCurrent()
   $('h1').textContent = page === 'administration' ? adminTitle : names[page]
   document.title = $('h1').textContent + ' · Jade Studio'
   render()
@@ -521,7 +524,7 @@ function library(k) {
 const board = groupBoard({ main, commit, rows, popup, btn, report })
 function render() {
   if (page === 'groups') return board.show()
-  board.cancel()
+  board.leave()
   if (page === 'administration') {
     showDirectory(main, csrf, () => {
       administrator = false
@@ -569,6 +572,8 @@ function controls(k, r) {
       const value = esc(r[i])
       const input = Array.isArray(kind)
         ? `<select ${attr}>${kind.map((s, j) => `<option value="${k === 'plans' ? s : j}" ${String(r[i]) === String(k === 'plans' ? s : j) ? 'selected' : ''}>${s}</option>`).join('')}</select>`
+        : kind === 'count' || kind === 'metric'
+          ? `<input ${attr} type="number" min="0" max="1000000000" step="${kind==='count'?1:0.01}" value="${value}">`
         : kind === 'area'
           ? `<textarea ${attr} maxlength="1500" rows="3">${value}</textarea>`
           : `<input ${attr} maxlength="${kind === 'url' ? 2048 : 260}" type="${kind === 'rate' ? 'number' : kind || 'text'}" value="${value}" ${kind === 'number' ? 'min="0.01" max="1000000" step=".01"' : kind === 'rate' ? 'min="0" max="100" step=".01"' : ''}>`
@@ -679,6 +684,18 @@ function editor(k, index = -1, initial = [], imported = false) {
     ) {
       error.textContent = t('Élément déjà enregistré.', 'Already saved.', 'Ya existe.')
       return
+    }
+    if (k === 'groups' && v[6]) {
+      const codes = [...new Set(v[6].split(',').map(code=>code.trim()).filter(Boolean))]
+      if (!codes.length || codes.some(code=>! /^[a-zA-Z0-9_-]{4,40}$/.test(code))) {
+        error.textContent=t('Indique les codes seuls, par exemple Ab3X9.','Enter just the codes, e.g. Ab3X9.','Indica solo los códigos, por ejemplo Ab3X9.')
+        return
+      }
+      if (rows(k).some((row,i)=>i!==index && row[6]?.split(',').some(code=>codes.includes(code.trim())))) {
+        error.textContent=t('Un lien est déjà associé à un autre groupe.','A link is already assigned to another group.','Un enlace ya está asignado a otro grupo.')
+        return
+      }
+      v[6]=codes.join(',')
     }
     error.textContent = affiliateErrors(k, v, index)
     if (error.textContent) return

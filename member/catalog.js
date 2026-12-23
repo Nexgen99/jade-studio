@@ -160,6 +160,11 @@ export const fields = {
     [t('Sujet', 'Topic', 'Tema')],
     [url, 'url', true],
     [note, 'area', true],
+    [t('Membres','Members','Miembros'), 'count', true],
+    [t('Publications par jour','Posts per day','Publicaciones al día'), 'metric', true],
+    [t('Codes des liens courts dédiés, séparés par des virgules','Dedicated short link codes, comma-separated','Códigos de enlaces exclusivos separados por comas'), '', true],
+    [t('Ventes cumulées du groupe','Total group sales','Ventas acumuladas del grupo'), 'count', true],
+    [t('Commissions cumulées ($ CA)','Total commissions (CAD)','Comisiones acumuladas (CAD)'), 'metric', true],
   ],
   posts: [
     [title],
