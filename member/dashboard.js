@@ -26,6 +26,7 @@ import {
   messageText,
 } from './catalog.js'
 import qrcode from './qr.js'
+import { groupBoard } from './groups.js'
 import { tracking } from './tracking.js'
 let startTracking
 import { adminTitle, showDirectory } from './administration.js?v=1'
@@ -314,11 +315,6 @@ const notes = {
     'Plan each week separately. No automatic posting.',
     'Prepara cada semana por separado. Sin publicación automática.',
   ),
-  groups: t(
-    'Recherche parmi tes groupes enregistrés ou ouvre Facebook.',
-    'Search your saved groups or open Facebook.',
-    'Busca en tus grupos guardados o abre Facebook.',
-  ),
   links: t(
     'Partage un lien court distinct par publication pour mesurer les clics. Un clic ne déclenche aucune commission.',
     'Share one short link per post to count clicks. Clicks do not trigger commissions.',
@@ -473,9 +469,6 @@ function entries() {
         (!selectedSales || selectedSales.has(r)) &&
         normalize(r.join(' ') + ' ' + statusName(k, r)).includes(query),
     )
-  if (k === 'groups')
-    $('#facebook').href =
-      'https://www.facebook.com/search/groups/?q=' + encodeURIComponent($('#filter').value)
   if (k === 'tags') $('#copyTags').disabled = !filtered.length
   const action = (id, i, ic, label) => btn(id + '-' + k + '-' + i, ic, '', 'square', label)
   $('#entries').innerHTML =
@@ -521,12 +514,14 @@ function library(k) {
  <p>${notes[k] || t('Ces éléments restent dans ton compte. Aucun envoi externe.', 'Saved in your account. No external messages sent.', 'Guardado en tu cuenta. Sin envíos externos.')}</p>
  ${k === 'invites' ? `<div class="summary">${inviteStates.map((s, i) => `<span>${s} <b>${rows(k).filter((r) => Number(r[5] || 0) === i).length}</b></span>`).join('')}</div>` : ''}
  <div class="actions filters"><input type="search" id="filter" placeholder="${filter}" aria-label="${filter}">
- ${k === 'groups' ? '<a id="facebook" class="secondary" target="_blank" rel="noopener noreferrer">Facebook ↗</a>' : ''}
  ${k === 'tags' ? `<button class="secondary" id="copyTags" data-do="copyTags">${copy} · ${names.tags}</button>` : ''}
  ${k === 'ads' && readDraft()?.title ? btn('import', 'plus', t('Importer le brouillon local', 'Import local draft', 'Importar borrador local'), 'secondary') : ''}</div>
  <div id="entries"></div></section>`
 }
+const board = groupBoard({ main, commit, rows, popup, btn, report })
 function render() {
+  if (page === 'groups') return board.show()
+  board.cancel()
   if (page === 'administration') {
     showDirectory(main, csrf, () => {
       administrator = false
@@ -707,7 +702,7 @@ function editor(k, index = -1, initial = [], imported = false) {
   }
 }
 
-async function commit(k, mutate) {
+async function commit(k, mutate, announce = true) {
   if (busy) return false
   busy = true
   const updated = structuredClone(lists)
@@ -740,7 +735,7 @@ async function commit(k, mutate) {
     lists = updated
     dialog.close()
     render()
-    report(t('Enregistré', 'Saved', 'Guardado'))
+    if (announce) report(t('Enregistré', 'Saved', 'Guardado'))
     return true
   } catch {
     const s = t(
