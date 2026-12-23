@@ -192,6 +192,44 @@ kbd {
   margin-left: auto;
   padding: 1px 5px;
 }
+.account {
+  position: relative;
+}
+.profile::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid var(--jade);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.profile[aria-expanded=true]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#account-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 10;
+  width: 215px;
+  padding: 7px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px #0006;
+}
+#account-panel button {
+  width: 100%;
+  padding: 12px;
+  justify-content: flex-start;
+}
+#account-panel button:hover {
+  background: #234a3e;
+}
+#sign-out {
+  color: #ffb7ab;
+  border-top: 1px solid var(--line);
+}
 .profile {
   font-size: 14px;
   font-weight: 600;

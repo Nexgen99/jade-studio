@@ -7,9 +7,9 @@
     <meta name="referrer" content="same-origin" />
     <title>Jade Studio</title>
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/member/dashboard.css" />
+    <link rel="stylesheet" href="/member/dashboard.css?v=account1" />
     <script src="/language.js?v=005"></script>
-    <script type="module" src="/member/dashboard.js"></script>
+    <script type="module" src="/member/dashboard.js?v=account1"></script>
   </head>
   <body>
     <aside id="sidebar">
@@ -25,7 +25,16 @@
         <button id="menu" aria-controls="sidebar" aria-expanded="false"></button>
         <h1>Jade Studio</h1>
         <button id="search"></button>
-        <span class="profile"><b></b><span class="demo"></span></span>
+        <div class="account">
+          <button class="profile" aria-controls="account-panel" aria-expanded="false" disabled>
+            <b aria-hidden="true"></b><span class="demo"></span>
+          </button>
+          <div id="account-panel" hidden>
+            <button id="view-profile"></button>
+            <button id="preferences"></button>
+            <button id="sign-out"></button>
+          </div>
+        </div>
       </header>
       <main id="content" tabindex="-1"></main>
     </div>

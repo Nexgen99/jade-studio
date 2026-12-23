@@ -1,4 +1,4 @@
-import { icon } from './icons.js'
+import { icon } from './icons.js?v=account1'
 import {
   t,
   locale,
@@ -57,6 +57,77 @@ function drawer(open) {
   $('#shade').hidden = !open
   $('#menu').setAttribute('aria-expanded', open)
 }
+function landing() {
+  try {
+    const key = localStorage.getItem('jade.landing')
+    if (Object.hasOwn(names, key)) return key
+  } catch {}
+  return 'home'
+}
+function accountMenu() {
+  const trigger = $('.profile'), panel = $('#account-panel')
+  const profile = t('Profil', 'Profile', 'Perfil')
+  const settings = t('Paramètres', 'Settings', 'Configuración')
+  trigger.disabled = false
+  trigger.ariaLabel = t('Mon compte', 'My account', 'Mi cuenta') + ' · ' + member
+  $('#view-profile').innerHTML = icon('person') + profile
+  $('#preferences').innerHTML = icon('settings') + settings
+  $('#sign-out').innerHTML = $('.back').innerHTML
+  function toggle(open) {
+    panel.hidden = !open
+    trigger.setAttribute('aria-expanded', String(open))
+  }
+  trigger.onclick = () => toggle(panel.hidden)
+  for (const event of ['click', 'focusin']) {
+    document.addEventListener(event, e => {
+      if (!e.target.closest('.account')) toggle(false)
+    })
+  }
+  function dismiss() {
+    toggle(false)
+    trigger.focus()
+  }
+  $('.account').onkeydown = e => {
+    if (e.key === 'Escape') dismiss()
+    if (e.key === 'ArrowDown' && e.target === trigger) {
+      e.preventDefault()
+      toggle(true)
+      $('#view-profile').focus()
+    }
+  }
+  $('#sign-out').onclick = () => {
+    dismiss()
+    $('.back').click()
+  }
+  $('#view-profile').onclick = () => {
+    dismiss()
+    popup(profile, '<h2>' + esc(member) + '</h2><dl>' +
+      ['tasks','posts','products'].map(k =>
+        '<div class="row"><dt>' + names[k] + '</dt><dd>' + rows(k).length + '</dd></div>'
+      ).join('') + '</dl>')
+  }
+  $('#preferences').onclick = () => {
+    dismiss()
+    popup(settings, '<form><label>' +
+      t('Page de démarrage sur ce navigateur', 'Start page in this browser', 'Página de inicio en este navegador') +
+      '<select>' + Object.entries(names).map(([k,v]) =>
+        '<option value="' + k + '">' + v + '</option>').join('') +
+      '</select></label><p role="alert"></p><button class="primary">' + save + '</button></form>')
+    const select = $('dialog select')
+    select.value = landing()
+    $('dialog form').onsubmit = e => {
+      e.preventDefault()
+      try {
+        localStorage.setItem('jade.landing', select.value)
+      } catch {
+        $('dialog [role=alert]').textContent = t('Stockage indisponible', 'Storage unavailable', 'Almacenamiento no disponible')
+        return
+      }
+      dialog.close()
+      report(t('Enregistré', 'Saved', 'Guardado'))
+    }
+  }
+}
 function init() {
   $('nav').innerHTML = sections
     .map(([s, items]) => `<h3>${s}</h3>` + items.map((k) => tool(k)).join(''))
@@ -84,6 +155,8 @@ function init() {
   })
   $('.demo').textContent = member
   $('.profile b').textContent = Array.from(member)[0].toUpperCase()
+  accountMenu()
+  if (!location.hash && landing() !== 'home') history.replaceState(null, '', '#' + landing())
   window.addEventListener('hashchange', navigate)
   navigate()
 }
@@ -793,16 +866,29 @@ document.addEventListener('click', (e) => {
       break
   }
 })
+async function requestLogout(token) {
+  return fetch('/api/logout', {
+    method: 'POST',
+    headers: { 'X-CSRFToken': token, 'Content-Type': 'application/json' },
+    body: '{}',
+  })
+}
 $('.back').onclick = async () => {
+  $('.back').disabled = $('#sign-out').disabled = true
   try {
-    const res = await fetch('/api/logout', {
-      method: 'POST',
-      headers: { 'X-CSRFToken': csrf, 'Content-Type': 'application/json' },
-      body: '{}',
-    })
-    if (!res.ok) throw Error()
+    let res = await requestLogout(csrf)
+    if (res.status === 403) {
+      const response = await fetch('/api/session?workspace=2', { cache: 'no-store' })
+      if (!response.ok) throw Error()
+      const session = await response.json()
+      if (session.first === null) return location.replace('/')
+      if (!session.csrf) throw Error()
+      res = await requestLogout(session.csrf)
+    }
+    if (!res.ok || res.redirected) throw Error()
     location.replace('/')
   } catch {
+    $('.back').disabled = $('#sign-out').disabled = false
     report(t('Déconnexion impossible', 'Could not log out', 'Error al cerrar sesión'))
   }
 }
