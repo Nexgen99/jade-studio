@@ -39,6 +39,8 @@ Cette FAQ décrit la version active sur [dev.jade-studio.ca](https://dev.jade-st
 
 ## Découvrir Jade Studio
 
+Les captures montrent des données fictives pour un atelier photo.
+
 ### À quoi sert Jade Studio ?
 
 Le site aide à préparer la promotion de produits numériques, à organiser le travail et à simuler des commissions. Il convient par exemple aux webinaires, formations, livres numériques, modèles et balados.
@@ -291,6 +293,12 @@ Non pour les formulaires. Cliquez sur « Enregistrer » et attendez le message �
 
 ## Tableau de bord
 
+### Où sont mon profil et mes paramètres ?
+
+Cliquez sur votre prénom ou votre initiale en haut à droite. Dans **Paramètres**, choisissez la page à ouvrir après la connexion et enregistrez votre choix. **Déconnexion** ferme votre session. Les administrateurs disposent aussi du lien **Administration**.
+
+![Menu de Léa ouvert avec Profil, Paramètres et Déconnexion](docs/faq-compte.png)
+
 ### Que montrent les quatre compteurs ?
 
 - **Tâches ouvertes** compte les tâches non cochées.
@@ -376,6 +384,12 @@ Non. Il prépare seulement du texte à copier.
 
 ## Publication hebdomadaire
 
+### Une publication planifiée est-elle envoyée automatiquement ?
+
+Le statut **Planifiée** vous rappelle la date prévue. Cliquez sur l’icône de copie à droite du titre, puis collez le texte dans le réseau social et publiez-le vous-même.
+
+![Publication Atelier photo planifiée avec les commandes pour copier, modifier et supprimer](docs/faq-publication.png)
+
 ### Comment planifier une publication ?
 
 Ajoutez un titre, un texte, une date et un état. Les états sont « Brouillon », « Planifiée », « Publiée » et « Ignorée ».
@@ -427,6 +441,24 @@ Filtrez la liste par nom ou par collection, puis cliquez sur « Copier · Tags �
 ---
 
 ## Liens UTM et QR
+
+### Où créer un lien court ?
+
+Dans **Liens UTM et QR**, cliquez sur **Ajouter** et enregistrez la campagne. Sous le lien complet, cliquez sur **Créer un lien court**. Dans cet exemple, le paramètre affilié `ref=Lea` reste dans l’adresse.
+
+![Campagne atelier avec le bouton Créer un lien court sous son adresse UTM](docs/faq-campagne.png)
+
+### Quel nom donner à ma publication ?
+
+Choisissez un nom qui identifie le lieu de diffusion. Utilisez un lien distinct pour chaque groupe. Le produit et l’affilié servent au classement. Vérifiez que le lien de destination contient déjà le code demandé par le vendeur. Le code personnalisé et la date d’expiration sont facultatifs.
+
+![Formulaire de lien court pour un groupe Facebook avec le produit Atelier photo et le code atelier-photo](docs/faq-court.png)
+
+### Quelle source génère le plus de clics ?
+
+Dans **Suivi des publications**, choisissez une période, puis **Source** sous « Regrouper par ». Cliquez sur une barre pour voir les liens correspondants. Dans cet exemple, Facebook représente 68 des 135 clics. Ces chiffres ne mesurent ni les visiteurs uniques ni les ventes.
+
+![Graphique des clics par source. Facebook 68, infolettre 42 et Instagram 25](docs/faq-clics.png)
 
 ### Quelle différence avec l’outil public ?
 
@@ -524,6 +556,12 @@ Non. C’est un carnet privé et le partage entre membres n’est pas encore off
 
 ## Mes produits
 
+### Comment réutiliser un produit ?
+
+Enregistrez votre produit, puis ouvrez **Créateur de publicités** ou **Plans de rémunération** au bas de sa fiche pour reprendre ses renseignements.
+
+![Fiche du webinaire Atelier photo à 100 $ et ses deux raccourcis](docs/faq-produit.png)
+
 ### Que contient une fiche ?
 
 Un titre, un format, un prix, un lien facultatif et une description facultative. Les formats sont Webinaire, Formation, Livre numérique, Modèle et Balado.
@@ -599,6 +637,12 @@ Non. C’est un répertoire privé, sans invitation ni versement automatique.
 ---
 
 ## Plans de rémunération
+
+### Comment lire le résultat d’un plan ?
+
+Pour une vente de 100 $ et une commission de 20 % sur un niveau, la simulation réserve 20 $ à l’affilié. Il reste 80 $ au vendeur avant frais et taxes. Aucun versement ne sera effectué.
+
+![Simulation Atelier photo avec une commission de 20 % et un solde vendeur de 80 $](docs/faq-plan.png)
 
 ### Comment créer un plan ?
 
