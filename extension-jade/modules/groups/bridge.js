@@ -3,6 +3,11 @@
   let active, stats
   function reply(detail) {
     if (detail.id !== active) return
+    if(detail.diagnostic?.error) {
+      detail.diagnostic.error=String(detail.diagnostic.error)
+        .replace(/(?:https?|chrome-extension):\/\/\S+|\S+@\S+|(?:token|password|cookie|authorization)\s*[:=].*|[\w-]{32,}/gi,'[…]')
+        .slice(0,180)
+    }
     window.dispatchEvent(new CustomEvent('jade:groups:response', {detail}))
   }
   chrome.runtime.onMessage.addListener((message, sender, respond) => {
@@ -21,10 +26,10 @@
     if (type === 'start') {
       if (active || !navigator.userActivation.isActive || !document.querySelector('#content .jg-search')) return
       active = id
-      stats = null
-      // Preserve the display aspect ratio while using one tenth of its work area.
-      const width = Math.round(screen.availWidth / Math.sqrt(10))
-      const height = Math.round(screen.availHeight / Math.sqrt(10))
+      stats = {scanned:0,excluded:0,duplicates:0,accepted:0,limit:detail.limit}
+      // Initial bounds until the Facebook popup measures the rendered panel.
+      const width = Math.min(620,screen.availWidth)
+      const height = Math.min(220,screen.availHeight)
       bounds = {
         width,height,
         left:Math.round((screen.availLeft || 0) + (screen.availWidth-width)/2),
@@ -33,7 +38,7 @@
     } else if (type === 'cancel' && active === id) active = null
     else return
     chrome.runtime.sendMessage({type,id,keyword,bounds}).then(result => {
-      if (type === 'start') reply({type:result?.ok ? 'ready' : 'error',id})
-    }).catch(() => reply({type:'error',id}))
+      if (type === 'start') reply({type:result?.ok ? 'ready' : 'error',id,diagnostic:result?.diagnostic})
+    }).catch(error => reply({type:'error',id,diagnostic:{stage:'connect',error:String(error)}}))
   })
 })()

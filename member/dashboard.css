@@ -1077,7 +1077,7 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
 .jg-search input { width:100%; min-width:0; font-size:15px; font-weight:400; background:#0d1c19; color:white; padding:0 16px; border:1px solid #38574d }
 .jg-search input,.jg-search button { height:50px; border-radius:10px }
 .jg-search button { padding:0 26px; gap:10px; white-space:nowrap; font-size:15px }
-.jg-status { font-size:14px; color:var(--jade); padding:0 4px }
+.jg-status { overflow-wrap:anywhere; line-height:1.5; font-size:14px; color:var(--jade); padding:0 4px }
 .jg-status:empty { display:none }
 .jg-board { min-width:0 }
 .jg-top,.jg-top h2,.jg-pages { display:flex; align-items:center; gap:14px }
@@ -1101,10 +1101,17 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
 .jg td { height:41px; padding:0 4px; border-top:1px solid #263934 }
 .jg tr:nth-child(even) td { background:#152521 }
 .jg-cell { display:flex; align-items:center; gap:4px; height:36px }
-.jg tbody tr:nth-child(n+10) td { background:#222729; border-color:#363d3f }
-.jg tbody tr:nth-child(n+10):nth-child(even) td { background:#262c2e }
-.jg tbody tr:nth-child(n+10) button { color:#d0d6d6 }
-.jg tbody tr:is(:nth-child(10),:nth-child(20),:nth-child(30)) td { border-top:3px solid #738880 }
+.jg tbody td[data-locked] { background:#222729; border-color:#363d3f }
+.jg tbody tr:nth-child(even) td[data-locked] { background:#262c2e }
+.jg td[data-locked] .jg-cell button:disabled { cursor:not-allowed; background:transparent; color:#bdc7c5 }
+.jg-divider {
+  display:flex; align-items:center; gap:5px; margin:3px 0; padding:6px;
+  border-top:3px solid currentColor; border-radius:5px; color:var(--jade);
+  background:#1a4035; font:600 11px system-ui; font-variant-numeric:tabular-nums;
+}
+.jg-divider svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8 }
+.jg-divider b { margin-left:auto; white-space:nowrap }
+.jg td[data-locked] .jg-divider { color:#b0bfbb; border-color:#738880; background:#303a39 }
 .jg-connection { margin-left:auto; font-size:13px; color:var(--muted); gap:7px; min-height:32px }
 .jg-connection::before { content:''; background:var(--gold); width:7px; height:7px; border-radius:50% }
 .jg-connection[data-state=ready]::before { background:var(--jade) }
@@ -1135,8 +1142,10 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
   .jg th { padding:16px 2px }
   .jg table { width:350%; min-width:980px }
 }
-.jg-rank { display:flex; align-items:center; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--muted); margin-bottom:16px }
-.jg-rank select { width:auto; font-size:13px; color:var(--jade); padding:8px 10px }
+.jg-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; font-weight:600 }
+.jg-controls input { width:90px; color:var(--jade); border:1px solid #38574d; background:#0d1c19; border-radius:8px; padding:8px; font:600 16px system-ui }
+.jg-reserve { display:inline-flex; gap:8px; align-items:center; white-space:nowrap }
+.jg-reserve b { color:var(--jade); background:#1a4035; border-radius:7px; padding:5px 9px; font-variant-numeric:tabular-nums }
 .jg-score { flex:0 0 28px; text-align:left; color:var(--jade); font:600 11px system-ui; font-variant-numeric:tabular-nums }
 .jg td button { gap:5px }
 .jg-ratings { display:grid; gap:12px; margin:16px 0 }

@@ -15,10 +15,33 @@ function statusIcon(state) {
   return `<svg class="jg-mark" data-mark="${state}" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><rect x=".8" y=".8" width="18.4" height="18.4" rx="4"/><path d="${path}"/></svg>`
 }
 const stateOf=row=>postStates.has(row[9]) ? row[9] : 'untreated'
-function statusControl(row,i) {
+function statusControl(row,i,locked) {
   const state=stateOf(row)
   const text=esc(postStates.get(state)[0])
-  return `<button class="jg-mark-button" data-status="${i}" type="button" aria-haspopup="dialog" title="${text}" aria-label="${text} · ${esc(row[0])}">${statusIcon(state)}</button>`
+  return `<button class="jg-mark-button" data-status="${i}" ${locked?'disabled':''} type="button" aria-haspopup="dialog" title="${text}" aria-label="${text} · ${esc(row[0])}">${statusIcon(state)}</button>`
+}
+const tierStarts=[0,9,19,29]
+function dailyTiers(groups,offset) {
+  const tiers=[{open:true}]
+  for(let n=1;n<tierStarts.length;n++) {
+    let total=0, accepted=0
+    for(let r=tierStarts[n-1];r<tierStarts[n];r++) {
+      const group=groups[offset+r*7]
+      if(!group?.[0]) continue
+      total++
+      if(stateOf(group)==='accepted') accepted++
+    }
+    const needed=Math.ceil(total/2)
+    tiers.push({open:tiers[n-1].open && total>0 && accepted>=needed,accepted,needed})
+  }
+  return tiers
+}
+function tierDivider(day,level,{open,accepted,needed}) {
+  const state=open?t('Déverrouillé','Unlocked','Desbloqueado'):t('Verrouillé','Locked','Bloqueado')
+  const progress=needed ? accepted+' / '+needed : '—'
+  const label=day+' · '+level+' · '+state+' · '+t('Crochets verts requis au palier précédent','Green checks required in previous tier','Marcas verdes necesarias en el nivel anterior')+' (50 %) · '+progress
+  const shackle=open?'M7 10V7a5 5 0 0 1 10 0':'M7 10V7a5 5 0 0 1 10 0v3'
+  return `<div class="jg-divider" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="${shackle} M12 14v3"/></svg>${level}<b>✓ ${progress}</b></div>`
 }
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim()
 function slug(url) {
@@ -26,14 +49,14 @@ function slug(url) {
   return key && !/^(?:\.+|feed|discover|joins|create|search|notifications|yourgroups|categories|activity|suggestions|membership)$/i.test(key) ? key : ''
 }
 
-export function selection(saved, keyword, exclusions) {
+export function selection(saved, keyword, exclusions, limit=500) {
   const blocked = exclusions.split(',').map(fold).filter(Boolean)
   const seen = new Set(saved.map(r => slug(r[2]).toLowerCase()))
   const list = []
   const stats = { scanned:0, excluded:0, duplicates:0, accepted:0 }
   return { list, stats, accept(batch) {
     for (const item of batch) {
-      if (list.length >= 500) break
+      if (list.length >= limit) break
       if (!Array.isArray(item) || typeof item[0] !== 'string' || typeof item[1] !== 'string') continue
       const name = item[0].replace(/\s+/g,' ').trim()
       const key = slug(item[1])
@@ -52,17 +75,17 @@ export function selection(saved, keyword, exclusions) {
 
 export function groupBoard({ main, rows, commit, popup, btn, report }) {
   let page = 0, keyword = '', exclusions = '', job, timer, message = ''
-  let dimension=0, clicks=null
+  let limit=500, clicks=null
   function paintRatings() {
     for(const badge of main.querySelectorAll('[data-group] .jg-score')) {
       const row=rows('groups')[Number(badge.parentElement.dataset.group)]
-      const result=rating(row,clicks)[dimension]
+      const result=rating(row,clicks)[0]
       badge.textContent=result.badge
       badge.toggleAttribute('data-rated',result.score!==null)
       badge.toggleAttribute('data-perfect',result.score===100)
       if(result.score===null) badge.style.removeProperty('--score-hue')
       else badge.style.setProperty('--score-hue',String(result.score*1.2))
-      badge.title=dimensions[dimension]+' · '+result.label
+      badge.title=dimensions[0]+' · '+result.label
       badge.setAttribute('aria-label',badge.title)
     }
   }
@@ -129,7 +152,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!link) return
     link.dataset.state = state
     link.textContent = connectionLabels[state]
-    link.href = state === 'missing' ? '/Jade-Studio-0.0.8.zip' : 'https://www.facebook.com/'
+    link.href = state === 'missing' ? '/Jade-Studio-0.0.9.zip' : 'https://www.facebook.com/'
   }
   window.addEventListener('jade:connection:state', e => updateConnection(e.detail))
   function cancel() {
@@ -144,6 +167,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!el) return
     el.textContent = text
     const form = get('.jg-search')
+    get('#jg-limit').disabled=!!job
     get('.jg-reset').disabled = !!job || !rows('groups').length
     form.querySelectorAll('input').forEach(input => input.disabled = !!job)
     form.querySelector('button').innerHTML = icon(job ? 'check' : 'search') + (job ? stop : search)
@@ -162,6 +186,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     const ok = await commit('groups', data => data.splice(0,data.length,...ranked), false)
     if(!ok && get('.jg')) show()
     if(ok && !list.length) return status(t('Aucun groupe trouvé.', 'No groups found.', 'No se encontraron grupos.'))
+    if(ok && !reason) return status('')
     status(ok ? [reason, t('Groupes importés','Groups imported','Grupos importados') + ' · ' + list.length].filter(Boolean).join(' — ')
       : t('Import non enregistré. Réessaie.', 'Import not saved. Try again.', 'Importación no guardada. Vuelve a intentarlo.'))
   }
@@ -174,14 +199,14 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (detail.type === 'batch' && Array.isArray(detail.items)) {
       try { job.result.accept(detail.items) }
       catch(error) { return scanIssue({stage:'read',error:String(error)}) }
-      send({type:'progress',id:job.id,stats:{...job.result.stats}})
+      send({type:'progress',id:job.id,stats:{...job.result.stats,limit}})
     }
     const count = job.result.list.length
-    if (count === 500) return finish(t('Limite atteinte','Limit reached','Límite alcanzado'))
+    if (count >= limit) return finish()
     const pause=detail.diagnostic?.stage
     status((pause==='modal'||pause==='login'
       ? t('Pause (2 min max.)','Paused (2 min max.)','Pausa (máx. 2 min)')+' · '+stages.get(pause)
-      : t('Recherche en cours','Searching','Buscando')) + ' · ' + count + ' / 500')
+      : t('Recherche en cours','Searching','Buscando')) + ' · ' + count + ' / ' + limit)
     timer = setTimeout(() => scanIssue({stage:'timeout'}), 90000)
   }
   window.addEventListener('jade:groups:response', receive)
@@ -192,14 +217,18 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     keyword = get('#jg-query').value.trim()
     exclusions = get('#jg-exclude').value.trim()
     if (!keyword) return get('#jg-query').focus()
-    job = {id:crypto.randomUUID(), result:selection([],keyword,exclusions)}
+    const field=get('#jg-limit')
+    const requested=Number(field.value)
+    if(!Number.isInteger(requested) || requested<1 || requested>1000) return field.reportValidity()
+    limit=requested
+    job = {id:crypto.randomUUID(), result:selection([],keyword,exclusions,limit)}
     page=0
-    dimension=0
+
     clicks=null
     show()
     status(t('Connexion à l’extension…','Connecting to the extension…','Conectando con la extensión…'))
     timer = setTimeout(() => finish(missing), 4500)
-    send({type:'start',id:job.id,keyword})
+    send({type:'start',id:job.id,keyword,limit})
   }
   function chooseStatus(i) {
     if(job) return report(stop)
@@ -263,24 +292,27 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     const day = new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'})
     const today = (new Date().getDay()+6)%7
     const days = Array.from({length:7},(_,i) => day.format(Date.UTC(2024,0,i+1)))
+    const tiers=days.map((_,c)=>dailyTiers(groups,start+c))
     const label = t('Mot-clé','Keyword','Palabra clave')
     const exclude = t('Mots ou expressions à exclure','Words or phrases to exclude','Palabras o frases que excluir')
     const hint = t('Sépare les exclusions par une virgule','Separate exclusions with commas','Separa las exclusiones con comas')
     main.innerHTML = `<section class="jg">
-      <form class="jg-search">
+      <form id="jg-scan" class="jg-search">
         <label>${label}<input id="jg-query" type="search" required maxlength="100" placeholder="${t('Ex. marketing numérique','E.g. digital marketing','Ej. marketing digital')}" value="${esc(keyword)}"></label>
         <label>${exclude}<input id="jg-exclude" maxlength="1000" placeholder="${hint}" value="${esc(exclusions)}"></label>
         <button class="primary" type="submit"><span></span></button>
       </form>
       <div role="status" class="jg-status"></div>
       <div class="jg-board">
-        <div class="jg-top"><h2>${icon('calendar')}${t('Répartition par jour','Groups by day','Distribución por día')}</h2>
-        <span>${groups.length} ${groups.length === 1 ? t('groupe','group','grupo') : t('groupes','groups','grupos')}</span>
+        <div class="jg-top">
+        <div class="jg-controls">
+          <label for="jg-limit">${t('Limite du scan','Scan limit','Límite de búsqueda')}</label>
+          <input id="jg-limit" form="jg-scan" type="number" min="1" max="1000" step="1" value="${limit}" required ${job?'disabled':''}>
+          <span class="jg-reserve">${t('En réserve','In reserve','En reserva')} <b>${Math.max(0,groups.length-capacity)}</b></span>
+        </div>
         <a class="jg-connection" target="_blank" rel="noopener noreferrer"></a>
         <div class="jg-pages"><button aria-label="${t('Page précédente','Previous page','Página anterior')}" ${page ? '' : 'disabled'}>${icon('prev')}</button>
-        ${page+1} / ${pages}<button aria-label="${t('Page suivante','Next page','Página siguiente')}" ${page+1 < pages ? '' : 'disabled'}>${icon('next')}</button></div></div>
-        <div class="jg-rank"><select aria-label="${t('Note sur 100','Score out of 100','Puntuación sobre 100')}">${dimensions.map((d,i)=>`<option value="${i}" ${dimension===i?'selected':''}>${d} / 100</option>`).join('')}</select>
-        ${t('* Estimation partielle · — Non mesuré','* Partial estimate · — Not measured','* Estimación parcial · — Sin medir')}
+        ${page ? t('Réserve','Reserve','Reserva')+' '+page+' / '+(pages-1) : t('Semaine','Week','Semana')}<button aria-label="${t('Page suivante','Next page','Página siguiente')}" ${page+1 < pages ? '' : 'disabled'}>${icon('next')}</button></div>
         <button type="button" class="secondary jg-reset">${icon('trash')}${resetLabel}</button></div>
         <div class="jg-scroll" tabindex="0" role="region" aria-label="${t('Groupes par jour','Groups by day','Grupos por día')}">
         <table><thead><tr>${days.map((d,i)=>`<th scope="col" class="${i===today?'jg-today':''}">${d}<small>${Math.max(0,Math.min(39,Math.ceil((groups.length-start-i)/7)))} ${t("sur","of","de")} 39</small></th>`).join('')}</tr></thead>
@@ -288,16 +320,18 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
           const i = start+r*7+c
           const name = groups[i]?.[0]
           const tier = Math.floor((r+1)/10)+1
+          const gate=tiers[c][tier-1]
           const level = t('Palier','Tier','Nivel') + ' ' + tier
+          const divider=tier>1 && r===tierStarts[tier-1] ? tierDivider(days[c],level,gate) : ''
           const content=name
-            ? `<button type="button" data-group="${i}" title="${esc(name)}"><b class="jg-score"></b><span>${esc(name)}</span></button>${statusControl(groups[i],i)}`
+            ? `<button type="button" data-group="${i}" ${gate.open?'':'disabled'} title="${esc(name)}"><b class="jg-score"></b><span>${esc(name)}</span></button>${statusControl(groups[i],i,!gate.open)}`
             : `<div class="jg-empty"><b class="jg-score">0</b></div><span class="jg-empty-mark" role="img" aria-label="${postStates.get('untreated')[0]}">${statusIcon('untreated')}</span>`
-          return `<td data-tier="${tier}" title="${level}"><div class="jg-cell">${content}</div></td>`
+          return `<td data-tier="${tier}" ${gate.open?'':'data-locked'} title="${level}">${divider}<div class="jg-cell">${content}</div></td>`
         }).join('')}</tr>`).join('')}</tbody></table></div>
       </div></section>`
     status(message)
     get('.jg-reset').onclick=resetBoard
-    get('.jg-rank select').onchange=e=>{dimension=Number(e.target.value);paintRatings()}
+    get('#jg-limit').oninput=e=>{if(!job && e.target.validity.valid) limit=e.target.valueAsNumber}
     paintRatings()
     if(!job) loadClicks(get('.jg'))
     updateConnection(connection)

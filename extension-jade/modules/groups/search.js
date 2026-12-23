@@ -29,6 +29,10 @@ function visibleMetrics(link,main) {
 
 function searchPanel(stop) {
   const lang = navigator.language.toLowerCase().split('-')[0]
+  const warning = ({
+    fr:'Gardez cette fenêtre au premier plan pendant toute la recherche de groupes.',
+    es:'Mantén esta ventana en primer plano durante toda la búsqueda de grupos.'
+  })[lang] || 'Keep this window in the foreground throughout the group search.'
   const text = ({
     fr:['Examinés','Exclus','Déjà enregistrés','Retenus','Arrêter et importer','Recherche de groupes'],
     es:['Revisados','Excluidos','Ya guardados','Seleccionados','Detener e importar','Búsqueda de grupos'],
@@ -51,6 +55,8 @@ function searchPanel(stop) {
     header span{font-size:12px;color:#bcd1c9;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
     button{margin-left:auto;cursor:pointer;background:#62eabb;border:0;color:#09291e;font:600 12px system-ui;padding:9px 12px;border-radius:8px}
     button:hover{background:#9cf5da}
+    aside{display:flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border-radius:7px;background:#ffca6414;color:#ffda91;font-weight:600}
+    aside svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     section{margin:12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
     div{color:#bcd1c9;font-size:12px} b{display:block;color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
     div:last-child b{color:#62eabb} small{color:#bcd1c9;font-weight:400;font-size:12px}
@@ -60,6 +66,7 @@ function searchPanel(stop) {
   </style><form><article>
     <header><strong><svg viewBox="0 0 40 40"><path d="M4 5h19C23 15 14 20 4 18zM26 5h10v15c0 12-9 18-19 18C9 38 4 33 3 24h11q1 5 5 4c5 0 7-4 7-9z"/></svg>Jade Studio</strong>
       <span></span><button type="button">${text[4]}</button></header>
+    <aside role="note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3ZM12 10v4m0 3v.2"/></svg>${warning}</aside>
     <section aria-live="polite">${text.slice(0,4).map((label,i)=>`<div>${label}<b><output>0</output>${i===3?'<small> / 500</small>':''}</b></div>`).join('')}</section>
     <progress max="500" value="0" aria-label="${text[3]}"></progress>
   </article></form>`
@@ -85,7 +92,11 @@ function searchPanel(stop) {
     update(stats) {
       if (!stats) return
       ;['scanned','excluded','duplicates','accepted'].forEach((key,i)=>outputs[i].textContent=String(stats[key]))
-      root.querySelector('progress').value=stats.accepted
+      const limit=Number.isInteger(stats.limit) && stats.limit>=1 && stats.limit<=1000 ? stats.limit : 500
+      root.querySelector('small').textContent=' / '+limit
+      const progress=root.querySelector('progress')
+      progress.max=limit
+      progress.value=stats.accepted
     },
     pause(value){
       bars.disabled=value

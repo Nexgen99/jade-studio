@@ -1,7 +1,7 @@
 const lang = navigator.language.toLowerCase().split('-')[0]
 const labels = jadeCatalog[lang] || jadeCatalog.en
 document.documentElement.lang = jadeCatalog[lang] ? lang : 'en'
-const modules = [{key:'groups', version:'0.0.7'}]
+const modules = [{key:'groups', version:'0.0.8'}]
 const el = id => document.getElementById(id)
 const link = (key, a = document.createElement('a')) => {
   a.href = 'https://dev.jade-studio.ca/dashboard.html#' + key
