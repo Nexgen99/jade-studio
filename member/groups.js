@@ -3,6 +3,26 @@ import { icon } from './icons.js?v=account1'
 import { rating, breakdown } from './group-rating.js'
 
 const capacity = 39 * 7
+export function groupCount(groups) {
+  return groups.reduce((count,row)=>count+Number(Boolean(row[0])),0)
+}
+
+export function replaceFromReserve(groups,index,clicks) {
+  if(!Number.isInteger(index) || index<0 || !groups[index]?.[0]) return
+  if(index>=capacity) {
+    groups.splice(index,1)
+    return
+  }
+  let best=-1, highest=-1
+  for(let i=capacity;i<groups.length;i++) {
+    if(!groups[i][0]) continue
+    const {score}=rating(groups[i],clicks)
+    if(score>highest) { best=i; highest=score }
+  }
+  // Empty slots must remain valid string rows in the saved workspace.
+  groups[index]=best<0 ? ['','','',''] : groups.splice(best,1)[0]
+  while(groups.length && !groups.at(-1)[0]) groups.pop()
+}
 const postStates = new Map([
   ['untreated',[t('Non traité','Not processed','Sin tratar'),'M3.25 10h13.5']],
   ['accepted',[t('Publication acceptée','Post approved','Publicación aceptada'),'M4.7 10.1l3.5 3.6 7.1-7.4']],
@@ -211,7 +231,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     el.textContent = text
     const form = get('.jg-search')
     get('#jg-limit').disabled=!!job
-    get('.jg-reset').disabled = !!job || !rows('groups').length
+    get('.jg-reset').disabled = !!job || !groupCount(rows('groups'))
     form.querySelectorAll('input').forEach(input => input.disabled = !!job)
     form.querySelector('button').innerHTML = icon(job ? 'check' : 'search') + (job ? stop : search)
   }
@@ -308,7 +328,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
   const resetLabel=t('Réinitialiser','Reset','Restablecer')
   function resetBoard() {
     if(job || !rows('groups').length) return
-    const count=rows('groups').length
+    const count=groupCount(rows('groups'))
     popup(t('Réinitialiser le tableau ?','Reset the board?','¿Restablecer la tabla?'),
       `<p>${t(
         `Tous les groupes, réserve comprise (${count}), leurs notes et leurs états seront supprimés de Jade Studio. Cette action est irréversible.`,
@@ -329,6 +349,8 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     hideTip()
     clearTimeout(refreshTimer)
     const groups = job ? [] : rows('groups')
+    const counts=Array(7).fill(0)
+    groups.slice(0,capacity).forEach((row,i)=>{if(row[0]) counts[i%7]++})
     const start = 0
     const day = new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'})
     const today = (new Date().getDay()+6)%7
@@ -354,7 +376,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
         <button type="button" class="secondary jg-reset">${icon('trash')}${resetLabel}</button>
         <a class="jg-connection" target="_blank" rel="noopener noreferrer"></a></div>
         <div class="jg-scroll" tabindex="0" role="region" aria-label="${t('Groupes par jour','Groups by day','Grupos por día')}">
-        <table><thead><tr>${days.map((d,i)=>`<th scope="col" class="${i===today?'jg-today':''}">${d}<small>${Math.max(0,Math.min(39,Math.ceil((groups.length-start-i)/7)))} ${t("sur","of","de")} 39</small></th>`).join('')}</tr></thead>
+        <table><thead><tr>${days.map((d,i)=>`<th scope="col" class="${i===today?'jg-today':''}">${d}<small>${counts[i]} ${t("sur","of","de")} 39</small></th>`).join('')}</tr></thead>
         <tbody>${Array.from({length:39},(_,r)=>`<tr>${days.map((_,c)=>{
           const i = start+r*7+c
           const name = groups[i]?.[0]
@@ -396,5 +418,9 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
       if (b) details(+b.dataset.group)
     }
   }
-  return {show,leave:()=>{hideTip();clearTimeout(refreshTimer);if(job){cancel();message=stopped}}}
+  function deleteGroup(index) {
+    if(job) return report(stop)
+    return commit('groups',groups=>replaceFromReserve(groups,index,clicks))
+  }
+  return {show,deleteGroup,leave:()=>{hideTip();clearTimeout(refreshTimer);if(job){cancel();message=stopped}}}
 }

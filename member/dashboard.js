@@ -27,7 +27,7 @@ import {
   messageText,
 } from './catalog.js'
 import qrcode from './qr.js'
-import { groupBoard } from './groups.js'
+import { groupBoard, groupCount } from './groups.js'
 import { easeLabel } from './group-rating.js'
 import { tracking } from './tracking.js'
 let startTracking
@@ -117,7 +117,7 @@ function accountMenu() {
     dismiss()
     popup(profile, '<h2>' + esc(member) + '</h2><dl>' +
       ['tasks','posts','products'].map(k =>
-        '<div class="row"><dt>' + names[k] + '</dt><dd>' + rows(k).length + '</dd></div>'
+        '<div class="row"><dt>' + names[k] + '</dt><dd>' + (k==='groups'?groupCount(rows(k)):rows(k).length) + '</dd></div>'
       ).join('') + '</dl>')
   }
   $('#preferences').onclick = () => {
@@ -834,7 +834,7 @@ document.addEventListener('click', (e) => {
         remove + ' ?',
         `<p>${esc(k === 'calendar' ? r[1] : r[0])}</p><button class="danger" id="erase">${remove}</button>`,
       )
-      $('#erase').onclick = () => commit(k, (a) => a.splice(i, 1))
+      $('#erase').onclick = () => k==='groups' ? board.deleteGroup(i) : commit(k, (a) => a.splice(i, 1))
       break
     case 'copy':
       clipboard(
