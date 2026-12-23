@@ -80,7 +80,39 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
   const stop = t('Arrêter et importer','Stop and import','Detener e importar')
   const stopped = t('Recherche arrêtée','Search stopped','Búsqueda detenida')
   const missing = t('Active l’extension Jade Studio dans Chrome puis recharge cette page.', 'Enable the Jade Studio extension in Chrome and reload this page.', 'Activa la extensión Jade Studio en Chrome y recarga esta página.')
-  const interrupted = t('Recherche interrompue. Vérifie ta session Facebook.', 'Search interrupted. Check your Facebook session.', 'Búsqueda interrumpida. Comprueba tu sesión de Facebook.')
+  const stages=new Map([
+    ['connect',t('Connexion à l’extension','Extension connection','Conexión con la extensión')],
+    ['panel',t('Affichage du scan','Scan display','Panel del escaneo')],
+    ['read',t('Lecture des groupes','Reading groups','Lectura de grupos')],
+    ['transfer',t('Transfert des groupes','Group transfer','Transferencia de grupos')],
+    ['worker',t('Service de l’extension','Extension service','Servicio de la extensión')],
+    ['scroll',t('Défilement','Scrolling','Desplazamiento')],
+    ['navigation',t('Adresse Facebook modifiée','Facebook URL changed','Cambió la dirección de Facebook')],
+    ['dialog',t('Formulaire ou dialogue Facebook détecté','Facebook form or dialog detected','Formulario o diálogo de Facebook detectado')],
+    ['login',t('Connexion ou vérification requise sur Facebook','Facebook login or verification required','Facebook requiere iniciar sesión o verificar la cuenta')],
+    ['modal',t('Une fenêtre Facebook attend votre réponse','A Facebook dialog needs your attention','Un diálogo de Facebook espera tu respuesta')],
+    ['idle',t('Défilement bloqué','Scrolling stalled','Desplazamiento detenido')],
+    ['missingList',t('Liste Facebook introuvable','Facebook list not found','Lista de Facebook no encontrada')],
+    ['passes',t('Limite de 2 400 passages','2,400 passes reached','Límite de 2400 ciclos')],
+    ['duration',t('Limite de 30 minutes','30-minute limit','Límite de 30 minutos')],
+    ['timeout',t('Extension sans réponse depuis 90 s','No extension response for 90 s','Extensión sin respuesta durante 90 s')]
+  ])
+  function scanIssue(info,partial=false) {
+    const {scanned,excluded,duplicates,accepted}=job.result.stats
+    const label=partial?t('Scan incomplet','Incomplete scan','Escaneo incompleto'):t('Erreur de scan','Scan error','Error de escaneo')
+    const reason=[label,stages.get(info?.stage),info?.error,
+      Number.isFinite(info?.seconds) && info.seconds+' s',
+      Number.isFinite(info?.position) && Number.isFinite(info?.max) && info.position+' / '+info.max+' px',
+      t('Examinés','Scanned','Revisados')+' '+scanned,
+      t('Exclus','Excluded','Excluidos')+' '+excluded,
+      t('Doublons','Duplicates','Duplicados')+' '+duplicates,
+      t('Retenus','Selected','Seleccionados')+' '+accepted
+    ].filter(Boolean).join(' · ')
+    if(partial && accepted) return finish(reason)
+    cancel()
+    if(get('.jg')) show()
+    status(reason+' · '+t('Tableau précédent conservé','Previous board retained','Tabla anterior conservada'))
+  }
   const send = detail => window.dispatchEvent(new CustomEvent('jade:groups:request',{detail}))
   const connectionLabels = {
     ready: t('Facebook détecté','Facebook detected','Facebook detectado'),
@@ -97,7 +129,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!link) return
     link.dataset.state = state
     link.textContent = connectionLabels[state]
-    link.href = state === 'missing' ? '/Jade-Studio-0.0.5.zip' : 'https://www.facebook.com/'
+    link.href = state === 'missing' ? '/Jade-Studio-0.0.8.zip' : 'https://www.facebook.com/'
   }
   window.addEventListener('jade:connection:state', e => updateConnection(e.detail))
   function cancel() {
@@ -120,7 +152,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!job) return
     const list = job.result.list
     cancel()
-    if (reason===missing || reason===interrupted || (reason===stopped && !list.length)) {
+    if (reason===missing || (reason===stopped && !list.length)) {
       if(get('.jg')) show()
       return status(reason)
     }
@@ -136,26 +168,21 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
   function receive({detail}) {
     if (!job || detail?.id !== job.id) return
     clearTimeout(timer)
-    if (detail.type === 'error') return finish(interrupted)
-    if (detail.type === 'stalled') {
-      const reason=t('Scan incomplet : le chargement ne progresse plus.', 'Incomplete scan: loading stalled.', 'Escaneo incompleto: la carga se detuvo.')
-      if(!job.result.list.length) {
-        cancel()
-        show()
-        return status(reason)
-      }
-      return finish(reason)
-    }
+    if (detail.type === 'error' || detail.type === 'stalled') return scanIssue(detail.diagnostic,detail.type==='stalled')
     if (detail.type === 'stopped') return finish(stopped)
     if (detail.type === 'done') return finish()
     if (detail.type === 'batch' && Array.isArray(detail.items)) {
-      job.result.accept(detail.items)
+      try { job.result.accept(detail.items) }
+      catch(error) { return scanIssue({stage:'read',error:String(error)}) }
       send({type:'progress',id:job.id,stats:{...job.result.stats}})
     }
     const count = job.result.list.length
     if (count === 500) return finish(t('Limite atteinte','Limit reached','Límite alcanzado'))
-    status(t('Recherche en cours','Searching','Buscando') + ' · ' + count + ' / 500')
-    timer = setTimeout(() => finish(interrupted), 90000)
+    const pause=detail.diagnostic?.stage
+    status((pause==='modal'||pause==='login'
+      ? t('Pause (2 min max.)','Paused (2 min max.)','Pausa (máx. 2 min)')+' · '+stages.get(pause)
+      : t('Recherche en cours','Searching','Buscando')) + ' · ' + count + ' / 500')
+    timer = setTimeout(() => scanIssue({stage:'timeout'}), 90000)
   }
   window.addEventListener('jade:groups:response', receive)
   window.addEventListener('pagehide', cancel)

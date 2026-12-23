@@ -37,11 +37,16 @@ function searchPanel(stop) {
   const host = document.createElement('div')
   host.style.cssText='all:initial!important;position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;z-index:2147483647!important;pointer-events:none!important'
   const root = host.attachShadow({mode:'closed'})
+  // Only the dedicated scan document gets this style. Keep native scrolling enabled.
+  const bars=document.createElement('style')
+  bars.textContent='html,body,body *{scrollbar-width:none!important;scrollbar-gutter:auto!important}html::-webkit-scrollbar,body::-webkit-scrollbar,body *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}'
   root.innerHTML=`<style>
-    form{pointer-events:auto;box-sizing:border-box;width:min(720px,96vw);max-height:96vh;overflow:auto;margin:auto;padding:13px 18px;
+    form{pointer-events:auto;box-sizing:border-box;width:100%;min-width:0;height:100vh;overflow:auto;scrollbar-width:none;margin:auto;padding:13px 18px;
       background:linear-gradient(120deg,#10221e,#15362c);color:#f0faf6;border:1px solid #417564;
-      border-radius:15px;box-shadow:0 7px 24px #001c1740;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+      font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+    form::-webkit-scrollbar{display:none;width:0;height:0}
     header,section,strong{display:flex;align-items:center;gap:10px}
+    @media(max-width:390px){header{flex-wrap:wrap}form section{grid-template-columns:repeat(2,minmax(0,1fr))}}
     strong{font-size:16px;letter-spacing:-.4px} svg{width:23px;height:23px;fill:#62eabb}
     header span{font-size:12px;color:#bcd1c9;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
     button{margin-left:auto;cursor:pointer;background:#62eabb;border:0;color:#09291e;font:600 12px system-ui;padding:9px 12px;border-radius:8px}
@@ -52,23 +57,41 @@ function searchPanel(stop) {
     progress{width:100%;height:6px;display:block;appearance:none;border:none;border-radius:6px;overflow:hidden}
     progress::-webkit-progress-bar{background:#365449}progress::-webkit-progress-value{background:#62eabb}
     @media(max-width:520px){header span{display:none}form{padding:10px}div{font-size:10px}button{padding:8px}strong{font-size:14px}section{margin:8px 0}}
-  </style><form>
+  </style><form><article>
     <header><strong><svg viewBox="0 0 40 40"><path d="M4 5h19C23 15 14 20 4 18zM26 5h10v15c0 12-9 18-19 18C9 38 4 33 3 24h11q1 5 5 4c5 0 7-4 7-9z"/></svg>Jade Studio</strong>
       <span></span><button type="button">${text[4]}</button></header>
     <section aria-live="polite">${text.slice(0,4).map((label,i)=>`<div>${label}<b><output>0</output>${i===3?'<small> / 500</small>':''}</b></div>`).join('')}</section>
     <progress max="500" value="0" aria-label="${text[3]}"></progress>
-  </form>`
+  </article></form>`
   root.querySelector('header span').textContent=text[5]+' · '+new URL(location.href).searchParams.get('q')
   root.querySelector('button').onclick=stop
-  document.documentElement.append(host)
+  document.documentElement.append(bars,host)
   const outputs=root.querySelectorAll('output')
+  const form=root.querySelector('form')
+  const content=root.querySelector('article')
+  let lastHeight
+  const observer=new ResizeObserver(()=>{
+    if(!content.offsetHeight) return
+    const style=getComputedStyle(form)
+    const height=Math.ceil(content.getBoundingClientRect().height+
+      parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+
+      parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth))
+    if(height===lastHeight) return
+    lastHeight=height
+    chrome.runtime.sendMessage({type:'fitPanel',delta:height-innerHeight}).catch(()=>{})
+  })
+  observer.observe(content)
   return {
     update(stats) {
       if (!stats) return
       ;['scanned','excluded','duplicates','accepted'].forEach((key,i)=>outputs[i].textContent=String(stats[key]))
       root.querySelector('progress').value=stats.accepted
     },
-    close(){host.remove()}
+    pause(value){
+      bars.disabled=value
+      host.style.setProperty('display',value?'none':'grid','important')
+    },
+    close(){observer.disconnect();bars.remove();host.remove()}
   }
 }
 
@@ -80,45 +103,120 @@ function resultsScroller(link,main) {
   return document.scrollingElement || document.documentElement
 }
 
+function blockingPrompt() {
+  const visible=el=>{
+    if(el.closest('[hidden],[inert],[aria-hidden="true"]') ||
+       !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) return false
+    const r=el.getBoundingClientRect()
+    return r.width>0 && r.height>0 && r.right>0 && r.bottom>0 &&
+      r.left<innerWidth && r.top<innerHeight
+  }
+  const shown=selector=>Array.from(document.querySelectorAll(selector)).some(visible)
+  if(shown('input[type=password],form[action*="checkpoint"]')) return 'login'
+  if(shown('dialog:modal,[aria-modal="true"][role="dialog"],[role="alertdialog"]')) return 'modal'
+}
+
+// Yield to Chrome while the viewport moves. At the bottom, wake on new results.
+function waitForResults(main,moved,signal) {
+  return new Promise(resolve=>{
+    let observer,frame,timer
+    function resume() {
+      observer?.disconnect()
+      if(frame!=null) cancelAnimationFrame(frame)
+      if(timer!=null) clearTimeout(timer)
+      signal.removeEventListener('abort',resume)
+      resolve()
+    }
+    if(signal.aborted) return resume()
+    signal.addEventListener('abort',resume,{once:true})
+    if(moved) {
+      frame=requestAnimationFrame(resume)
+    } else {
+      observer=new MutationObserver(records=>{
+        if(records.some(r=>r.type==='attributes' || [...r.addedNodes].some(n=>
+          n.matches?.('a[href*="/groups/"]') || n.querySelector?.('a[href*="/groups/"]')))) resume()
+      })
+      observer.observe(main || document.documentElement,{
+        subtree:true,childList:true,attributes:true,attributeFilter:['href']
+      })
+    }
+    timer=setTimeout(resume,moved ? 120 : 900)
+  })
+}
+
 ;(async function collect() {
   const original = location.href
-  const send = (type,items) => chrome.runtime.sendMessage({type,items})
-  const initial = await send('batch',[])
-  if (!initial?.running) return
+  const send = (type,items,diagnostic) => chrome.runtime.sendMessage({type,items,diagnostic})
+  let stage='connect'
   let stopped=false, panel
-  async function finish(type) {
+  const controller=new AbortController()
+  async function finish(type,diagnostic) {
     if(stopped) return
     stopped=true
+    controller.abort()
     panel?.close()
-    await send(type).catch(()=>{})
+    await send(type,undefined,diagnostic).catch(()=>{})
   }
   try {
+    const initial = await send('batch',[])
+    if (!initial?.running) return
+    stage='panel'
     panel=searchPanel(()=>finish('stopped'))
     panel.update(initial.stats)
     const seen = new Set()
-    let lastProgress=Date.now(), nextRetry=lastProgress+6000, highWater=-1, previous
-    for (let pass=0; pass<2400 && !stopped; pass++) {
-      if (location.href !== original || document.querySelector('input[type=password],[role=dialog],form[action*="checkpoint"]')) {
-        await finish('error')
+    let lastProgress=Date.now(), nextRetry=lastProgress+6000, highWater=-1, previous, pausedAt
+    while (!stopped) {
+      stage='read'
+      if (location.href !== original) {
+        await finish('error',{stage:'navigation'})
         return
+      }
+      const prompt=blockingPrompt()
+      if(prompt) {
+        pausedAt ??= Date.now()
+        panel.pause(true)
+        if(Date.now()-pausedAt>=120000) return await finish('error',{stage:prompt})
+        const ack=await send('batch',[],{stage:prompt})
+        if(!ack?.running) return
+        await new Promise(resolve=>setTimeout(resolve,1000))
+        continue
+      }
+      if(pausedAt!==undefined) {
+        panel.pause(false)
+        pausedAt=undefined
+        lastProgress=Date.now()
+        nextRetry=lastProgress+6000
       }
       const main = document.querySelector('[role=main],main')
       const items = []
       let anchor
+      let sliceStart=Date.now()
       for (const link of main?.querySelectorAll('a[href*="/groups/"]') || []) {
+        if(Date.now()-sliceStart>=8) {
+          await new Promise(resolve=>setTimeout(resolve,0))
+          if(stopped) return
+          sliceStart=Date.now()
+        }
+        const match = /^https:\/\/(?:(?:www|m)\.)?facebook\.com\/groups\/([\w.-]+)\/?(?:[?#].*)?$/i.exec(link.href)
+        if (!match) continue
+        const key=match[1].toLowerCase()
+        if(seen.has(key)) {
+          if(!anchor && link.getClientRects().length) anchor=link
+          continue
+        }
         if (!link.getClientRects().length) continue
         const name = link.innerText.replace(/\s+/g,' ').trim()
         if (!name || name.length > 300) continue
-        const match = /^https:\/\/(?:(?:www|m)\.)?facebook\.com\/groups\/([\w.-]+)\/?(?:[?#].*)?$/i.exec(link.href)
-        if (!match) continue
         anchor=link
-        if (seen.has(match[1].toLowerCase())) continue
-        seen.add(match[1].toLowerCase())
+        seen.add(key)
         items.push([name,'https://www.facebook.com/groups/'+match[1]+'/',...visibleMetrics(link,main)])
       }
+      stage='transfer'
       const result=await send('batch',items)
       if (!result?.running || stopped) return
+      stage='panel'
       panel.update(result.stats)
+      stage='scroll'
       const scroller=resultsScroller(anchor,main)
       const now=Date.now()
       if(scroller!==previous) highWater=-1
@@ -130,17 +228,20 @@ function resultsScroller(link,main) {
       }
       highWater=Math.max(highWater,scroller.scrollTop)
       if (now-lastProgress >= 75000) {
-        await finish(seen.size ? 'stalled' : 'error')
+        await finish(seen.size ? 'stalled' : 'error',{
+          stage:main?'idle':'missingList', seconds:Math.floor((now-lastProgress)/1000),
+          position:Math.round(scroller.scrollTop),max:Math.max(0,scroller.scrollHeight-scroller.clientHeight)
+        })
         return
       }
       const retry=now>=nextRetry && scroller.scrollTop>0
       if(retry) nextRetry=now+12000
+      const before=scroller.scrollTop
       scroller.scrollBy(0,Math.round(scroller.clientHeight*(retry ? -.5 : .65)))
-      await new Promise(resolve => setTimeout(resolve,now-lastProgress>2500 ? 1500 : 1100))
+      await waitForResults(main,scroller.scrollTop!==before,controller.signal)
     }
-    await finish('stalled')
-  } catch {
-    await finish('error')
+  } catch (error) {
+    await finish('error',{stage,error:String(error)})
   } finally {
     panel?.close()
   }
