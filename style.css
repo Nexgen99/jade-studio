@@ -167,6 +167,14 @@ dialog p { color:var(--muted); margin:12px 0 24px }
 #auth [aria-selected=true] {color:var(--gold);box-shadow:0 2px var(--gold)}
 #auth label {display:block;min-width:0;font-size:14px;font-weight:600;margin-bottom:16px}
 #auth input {display:block;margin-top:7px;width:100%;min-width:0;padding:12px;border:1px solid #506960;border-radius:9px;background:#0e1a19;color:white;font:16px system-ui;color-scheme:dark}
+#auth .password-field {position:relative;margin-bottom:16px}
+#auth .password-field label {margin:0}
+#auth .password-field input {padding-right:48px}
+#auth .password-field input::-ms-reveal {display:none}
+#auth .eye {position:absolute;bottom:1px;right:2px;width:44px;height:44px;display:grid;place-items:center;color:#b5cac4;border:0}
+#auth .eye svg {width:20px;height:20px}
+#auth .eye:hover,#auth .eye:focus-visible,#auth input[type=text]+.eye {color:var(--mint)}
+#auth input[type=password]+.eye .slash {display:none}
 #password-rules {margin:-5px 0 17px;padding:12px 14px;border-radius:10px;background:#0d1e1a;border:1px solid #354f47}
 #password-rules li {display:flex;align-items:center;gap:9px;border:0;padding:3px 0;font:500 13px/18px system-ui;color:#d0ded9}
 #password-rules li::before {content:"";width:14px;height:14px;box-sizing:border-box;border:1px solid #97aaa4;border-radius:50%;flex:none;margin:0}

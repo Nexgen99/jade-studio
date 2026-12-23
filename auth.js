@@ -17,6 +17,33 @@ const ruleStates={
  fr:['Manquant','Respecté'],en:['Missing','Met'],es:['Falta','Cumplido']
 };
 const langCode=document.documentElement.lang;
+const eyeLabels={
+ fr:[['Afficher le mot de passe','Masquer le mot de passe'],['Afficher le mot de passe de confirmation','Masquer le mot de passe de confirmation']],
+ en:[['Show password','Hide password'],['Show confirmation password','Hide confirmation password']],
+ es:[['Mostrar contraseña','Ocultar contraseña'],['Mostrar contraseña de confirmación','Ocultar contraseña de confirmación']]
+};
+const eyes=[...form.querySelectorAll('.eye')].map(button=>{
+ const field=document.getElementById(button.getAttribute('aria-controls'));
+ const actions=eyeLabels[langCode][field===password?0:1];
+ button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/>
+  <circle cx="12" cy="12" r="3"/>
+  <path class="slash" d="M3 3L21 21"/>
+ </svg>`;
+ function toggle(visible){
+  field.type=visible?'text':'password';
+  button.title=actions[Number(visible)];
+  button.setAttribute('aria-label',button.title);
+ }
+ button.addEventListener('click',()=>toggle(field.type==='password'));
+ return toggle;
+});
+function maskPasswords(){
+ eyes.forEach(toggle=>toggle(false));
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)maskPasswords();
+});
 const indicators=requirements.map((rule,index)=>{
  const item=document.createElement('li');
  const state=document.createElement('span');
@@ -56,6 +83,7 @@ es:['En breve recibirás un correo de Jade Studio. Haz clic en el enlace en un p
 };
 const verify=location.hash.match(/^#verify=([A-Za-z0-9_:.~-]+)$/)?.[1];
 function show(next){
+ maskPasswords();
  mode=next;
  q('[type=submit]').before(status);
  status.classList.remove('notice');
@@ -95,7 +123,7 @@ tabs.forEach((tab,i)=>{
  tab.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(tabs[1-i].id);tabs[1-i].focus()}};
 });
 q('#dismiss').onclick=()=>modal.close();
-modal.onclose=()=>form.reset();
+modal.onclose=()=>{maskPasswords();form.reset()};
 q('#forgot').onclick=()=>show('forgot');
 form.onsubmit=async e=>{
  e.preventDefault();
