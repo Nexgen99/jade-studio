@@ -167,12 +167,20 @@ dialog p { color:var(--muted); margin:12px 0 24px }
 #auth [aria-selected=true] {color:var(--gold);box-shadow:0 2px var(--gold)}
 #auth label {display:block;min-width:0;font-size:14px;font-weight:600;margin-bottom:16px}
 #auth input {display:block;margin-top:7px;width:100%;min-width:0;padding:12px;border:1px solid #506960;border-radius:9px;background:#0e1a19;color:white;font:16px system-ui;color-scheme:dark}
-#auth small {display:block;margin:0 0 14px;color:#c3d2ce}
+#password-rules {margin:-5px 0 17px;padding:12px 14px;border-radius:10px;background:#0d1e1a;border:1px solid #354f47}
+#password-rules li {display:flex;align-items:center;gap:9px;border:0;padding:3px 0;font:500 13px/18px system-ui;color:#d0ded9}
+#password-rules li::before {content:"";width:14px;height:14px;box-sizing:border-box;border:1px solid #97aaa4;border-radius:50%;flex:none;margin:0}
+#password-rules li[data-met=true] {color:var(--mint)}
+#password-rules li[data-met=true]::before {content:"✓";background:var(--mint);color:#092920;border:0;text-align:center;font:bold 11px/14px system-ui}
+.rule-state {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rule-examples {font:600 12px monospace;color:var(--gold);white-space:nowrap}
 #auth #forgot {display:block;margin:-12px 0 6px auto;color:var(--mint);text-decoration:underline;text-underline-offset:4px}
 #auth [type=submit] {width:100%;background:linear-gradient(110deg,#f8de9e,#eab95f);color:#101a19;font-size:16px;min-height:48px}
 #auth button:hover {filter:brightness(1.15)}
 #auth [role=status]:not(:empty) {margin:8px 0 16px;font-size:14px;color:#ffdbab}
 #auth #dashboard {justify-content:center;margin:10px 0 0}
 @media(max-width:420px){#auth label{font-size:13px}#auth .names{gap:8px}}
-#auth small{background:transparent;padding:0;font-weight:400}
 #auth #forgot[hidden]{display:none}
+#auth [role=status].notice:not(:empty) {background:#0c2821;border:1px solid #387661;border-radius:12px;padding:15px 16px;line-height:1.55;color:#e4f4ee}
+#auth .notice strong {color:var(--mint);margin-bottom:5px;font-size:16px}
+#auth .notice strong::before {content:"✓";font-weight:800}

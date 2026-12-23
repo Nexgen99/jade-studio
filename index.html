@@ -7,12 +7,12 @@
   <title data-text="title">Jade Studio · Vente et MLM</title>
   <meta name="description" content="Utilisez les outils SaaS de Jade Studio pour promouvoir vos webinaires, formations et autres produits numériques avec un réseau d’affiliés sur plusieurs niveaux.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=003">
+  <link rel="stylesheet" href="style.css?v=007">
   <link rel="stylesheet" href="tools.css?v=004">
   <script src="language.js?v=005" defer></script>
   <script src="app-004.js" defer></script>
   <script src="tools.js?v=004" defer></script>
-  <script src="auth.js" defer></script>
+  <script src="auth.js?v=007" defer></script>
 </head>
 <body>
   <header id="top" tabindex="-1">
@@ -36,8 +36,8 @@
         </div>
         <label><span></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
         <label><span></span><input name="password" type="password" maxlength="256" required></label>
+        <ul id="password-rules" aria-live="polite" hidden></ul>
         <label><span></span><input name="confirm" type="password" autocomplete="new-password" maxlength="256" required></label>
-        <small id="hint"></small>
         <button type="button" id="forgot"></button>
         <div role="status"></div>
         <button type="submit"></button>
