@@ -28,6 +28,7 @@ import {
 } from './catalog.js'
 import qrcode from './qr.js'
 import { groupBoard } from './groups.js'
+import { easeLabel } from './group-rating.js'
 import { tracking } from './tracking.js'
 let startTracking
 import { adminTitle, showDirectory } from './administration.js?v=1'
@@ -593,6 +594,7 @@ function editor(k, index = -1, initial = [], imported = false) {
     names[k],
     `<form id="editor">
  ${controls(k, r)}
+ ${k==='groups' ? `<label>${easeLabel} (%)<input name="ease" type="number" min="0" max="100" step="1" value="${esc(r[10]??'')}"></label>` : ''}
  ${repeated ? `<label class="repeat"><input type="checkbox" id="repeat">${t('Répéter sur 4 semaines', 'Repeat for 4 weeks', 'Repetir 4 semanas')}</label>` : ''}
  <div id="preview"></div><p role="alert"></p><button class="primary">${icon('check')}${save}</button></form>`,
   )
@@ -700,6 +702,10 @@ function editor(k, index = -1, initial = [], imported = false) {
     error.textContent = affiliateErrors(k, v, index)
     if (error.textContent) return
     if (original) v.push(...original.slice(fields[k].length))
+    if(k==='groups'){
+      v[9] ??= 'untreated'
+      v[10]=form.elements.ease.value
+    }
     const repeat = $('#repeat')?.checked
     const ok = await commit(k, (list) => {
       if (original) list[index] = v

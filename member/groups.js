@@ -1,6 +1,6 @@
 import { t, locale, esc, edit, remove, copy } from './catalog.js'
 import { icon } from './icons.js?v=account1'
-import { dimensions, rating, breakdown } from './group-rating.js'
+import { rating, breakdown } from './group-rating.js'
 
 const capacity = 39 * 7
 const postStates = new Map([
@@ -74,19 +74,53 @@ export function selection(saved, keyword, exclusions, limit=500) {
 }
 
 export function groupBoard({ main, rows, commit, popup, btn, report }) {
-  let page = 0, keyword = '', exclusions = '', job, timer, message = ''
-  let limit=500, clicks=null
+  let keyword = '', exclusions = '', job, timer, message = ''
+  let limit=500, clicks=null, refreshTimer
+  let activeTip
+  function hideTip(){
+    activeTip?.abort()
+    activeTip=null
+  }
+  function showTip(badge,row){
+    hideTip()
+    const tip=document.createElement('div')
+    tip.id='jg-score-tip'
+    tip.setAttribute('role','tooltip')
+    tip.innerHTML=`<header>${esc(row[0])}</header>${breakdown(row,clicks)}`
+    document.body.append(tip)
+    const button=badge.parentElement
+    button.setAttribute('aria-describedby',tip.id)
+    const rect=badge.getBoundingClientRect()
+    const x=rect.right+8+tip.offsetWidth<=innerWidth-8 ? rect.right+8 : rect.left-tip.offsetWidth-8
+    tip.style.left=Math.max(8,x)+'px'
+    tip.style.top=Math.max(8,Math.min(rect.top-tip.offsetHeight/2,innerHeight-tip.offsetHeight-8))+'px'
+    activeTip=new AbortController()
+    const {signal}=activeTip
+    let delay
+    const leave=()=>{delay=setTimeout(hideTip,160)}
+    tip.onpointerenter=()=>clearTimeout(delay)
+    tip.onpointerleave=hideTip
+    badge.addEventListener('pointerleave',leave,{signal})
+    button.addEventListener('blur',hideTip,{signal})
+    button.addEventListener('click',hideTip,{signal})
+    window.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()},{signal})
+    window.addEventListener('resize',hideTip,{signal})
+    window.addEventListener('scroll',e=>{if(e.target!==tip)hideTip()},{signal,capture:true})
+    signal.onabort=()=>{clearTimeout(delay);button.removeAttribute('aria-describedby');tip.remove()}
+  }
   function paintRatings() {
     for(const badge of main.querySelectorAll('[data-group] .jg-score')) {
       const row=rows('groups')[Number(badge.parentElement.dataset.group)]
-      const result=rating(row,clicks)[0]
+      const result=rating(row,clicks)
       badge.textContent=result.badge
       badge.toggleAttribute('data-rated',result.score!==null)
       badge.toggleAttribute('data-perfect',result.score===100)
       if(result.score===null) badge.style.removeProperty('--score-hue')
       else badge.style.setProperty('--score-hue',String(result.score*1.2))
-      badge.title=dimensions[0]+' · '+result.label
-      badge.setAttribute('aria-label',badge.title)
+      badge.title=''
+      badge.setAttribute('aria-label',result.label)
+      badge.onpointerenter=e=>{if(e.pointerType!=='touch')showTip(badge,row)}
+      badge.parentElement.onfocus=()=>{if(badge.parentElement.matches(':focus-visible'))showTip(badge,row)}
     }
   }
   async function loadClicks(root) {
@@ -96,7 +130,16 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
       const response=await fetch('/api/tracking?days=0',{cache:'no-store'})
       if(response.ok) data=new Map((await response.json()).links.map(link=>[link.code,link.clicks]))
     } catch {}
-    if(root.isConnected) { clicks=data; paintRatings() }
+    if(root.isConnected && !job) {
+      if(data) clicks=data
+      paintRatings()
+      const detail=document.querySelector('dialog[open] [data-rating-index]')
+      if(detail) detail.innerHTML=breakdown(rows('groups')[Number(detail.dataset.ratingIndex)],clicks)
+      for(const item of document.querySelectorAll('dialog[open] [data-reserve] b')) {
+        item.textContent=rating(rows('groups')[Number(item.parentElement.dataset.reserve)],clicks).badge
+      }
+      refreshTimer=setTimeout(()=>loadClicks(root),60000)
+    }
   }
   const get = selector => main.querySelector(selector)
   const search = t('Rechercher','Search','Buscar')
@@ -180,8 +223,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
       if(get('.jg')) show()
       return status(reason)
     }
-    page = 0
-    const ranked = list.map(row=>({row, score:rating(row,null)[0].score ?? -1}))
+    const ranked = list.map(row=>({row, score:rating(row,null).score}))
       .sort((a,b)=>b.score-a.score).map(item=>item.row)
     const ok = await commit('groups', data => data.splice(0,data.length,...ranked), false)
     if(!ok && get('.jg')) show()
@@ -222,7 +264,6 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if(!Number.isInteger(requested) || requested<1 || requested>1000) return field.reportValidity()
     limit=requested
     job = {id:crypto.randomUUID(), result:selection([],keyword,exclusions,limit)}
-    page=0
 
     clicks=null
     show()
@@ -258,7 +299,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (job) return report(stop)
     const [name,topic,url,note] = rows('groups')[i]
     popup(esc(name), `<p style="overflow-wrap:anywhere">${esc(topic)}<br>${esc(note)}</p>
-      ${breakdown(rows('groups')[i],clicks)}
+      <div data-rating-index="${i}">${breakdown(rows('groups')[i],clicks)}</div>
       <div class="actions">${slug(url) ? `<a class="primary" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Facebook ↗</a>` : ''}
       ${btn('copy-groups-'+i,'copy','', 'square',copy)}
       ${btn('edit-groups-'+i,'posts','', 'square',edit)}
@@ -270,8 +311,8 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     const count=rows('groups').length
     popup(t('Réinitialiser le tableau ?','Reset the board?','¿Restablecer la tabla?'),
       `<p>${t(
-        `Les groupes de toutes les pages (${count}), leurs notes et leurs états seront supprimés de Jade Studio. Cette action est irréversible.`,
-        `All groups on every page (${count}), their notes and statuses will be deleted from Jade Studio. This cannot be undone.`,
+        `Tous les groupes, réserve comprise (${count}), leurs notes et leurs états seront supprimés de Jade Studio. Cette action est irréversible.`,
+        `All groups, including reserves (${count}), their notes and statuses will be deleted from Jade Studio. This cannot be undone.`,
         `Se eliminarán de Jade Studio todos los grupos de todas las páginas (${count}), sus notas y sus estados. Esta acción no se puede deshacer.`
       )}</p><div class="actions jg-confirm">
         <button class="secondary" data-do="close" autofocus>${t('Annuler','Cancel','Cancelar')}</button>
@@ -285,10 +326,10 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     }
   }
   function show() {
+    hideTip()
+    clearTimeout(refreshTimer)
     const groups = job ? [] : rows('groups')
-    const pages = Math.max(1,Math.ceil(groups.length / capacity))
-    page = Math.min(page,pages-1)
-    const start = page * capacity
+    const start = 0
     const day = new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'})
     const today = (new Date().getDay()+6)%7
     const days = Array.from({length:7},(_,i) => day.format(Date.UTC(2024,0,i+1)))
@@ -308,12 +349,10 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
         <div class="jg-controls">
           <label for="jg-limit">${t('Limite du scan','Scan limit','Límite de búsqueda')}</label>
           <input id="jg-limit" form="jg-scan" type="number" min="1" max="1000" step="1" value="${limit}" required ${job?'disabled':''}>
-          <span class="jg-reserve">${t('En réserve','In reserve','En reserva')} <b>${Math.max(0,groups.length-capacity)}</b></span>
+          <button type="button" class="jg-reserve" aria-haspopup="dialog" ${groups.length<=capacity?"disabled":""}>${t('En réserve','In reserve','En reserva')} <b>${Math.max(0,groups.length-capacity)}</b></button>
         </div>
-        <a class="jg-connection" target="_blank" rel="noopener noreferrer"></a>
-        <div class="jg-pages"><button aria-label="${t('Page précédente','Previous page','Página anterior')}" ${page ? '' : 'disabled'}>${icon('prev')}</button>
-        ${page ? t('Réserve','Reserve','Reserva')+' '+page+' / '+(pages-1) : t('Semaine','Week','Semana')}<button aria-label="${t('Page suivante','Next page','Página siguiente')}" ${page+1 < pages ? '' : 'disabled'}>${icon('next')}</button></div>
-        <button type="button" class="secondary jg-reset">${icon('trash')}${resetLabel}</button></div>
+        <button type="button" class="secondary jg-reset">${icon('trash')}${resetLabel}</button>
+        <a class="jg-connection" target="_blank" rel="noopener noreferrer"></a></div>
         <div class="jg-scroll" tabindex="0" role="region" aria-label="${t('Groupes par jour','Groups by day','Grupos por día')}">
         <table><thead><tr>${days.map((d,i)=>`<th scope="col" class="${i===today?'jg-today':''}">${d}<small>${Math.max(0,Math.min(39,Math.ceil((groups.length-start-i)/7)))} ${t("sur","of","de")} 39</small></th>`).join('')}</tr></thead>
         <tbody>${Array.from({length:39},(_,r)=>`<tr>${days.map((_,c)=>{
@@ -338,8 +377,18 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     window.dispatchEvent(new Event('jade:connection:check'))
     get('.jg-search').onsubmit = submit
     get('.jg-search').oninput = () => {keyword=get('#jg-query').value; exclusions=get('#jg-exclude').value}
-    get('.jg-pages').firstElementChild.onclick = () => {page--; show()}
-    get('.jg-pages').lastElementChild.onclick = () => {page++; show()}
+    get('.jg-reserve').onclick=()=>{
+      const reserve=groups.slice(capacity)
+      if(!reserve.length || job) return
+      popup(t('Groupes en réserve','Groups in reserve','Grupos en reserva'),
+        `<div class="jg-reserve-list">${reserve.map((row,i)=>
+          `<button type="button" data-reserve="${i+capacity}"><b>${rating(row,clicks).badge}</b> ${esc(row[0])}</button>`
+        ).join('')}</div>`)
+      document.querySelector('dialog .jg-reserve-list').onclick=e=>{
+        const item=e.target.closest('[data-reserve]')
+        if(item) details(Number(item.dataset.reserve))
+      }
+    }
     get('.jg-scroll').onclick = e => {
       const mark=e.target.closest('[data-status]')
       if(mark) return chooseStatus(+mark.dataset.status)
@@ -347,5 +396,5 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
       if (b) details(+b.dataset.group)
     }
   }
-  return {show,leave:()=>{if(job){cancel();message=stopped}}}
+  return {show,leave:()=>{hideTip();clearTimeout(refreshTimer);if(job){cancel();message=stopped}}}
 }
