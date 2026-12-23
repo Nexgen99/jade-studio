@@ -1,3 +1,33 @@
+.tracking { margin-bottom: 22px; }
+.track-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.track-tools label, .tracking [role=status], .tracking summary {
+  font-size: 14px;
+  color: var(--muted);
+}
+.track-tools :is(select,input) { margin-top: 5px; }
+.tracking summary { cursor: pointer; margin-top: 12px; }
+.tracking [data-bars] { margin: 12px 0 20px; }
+.track-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 30%) 1fr auto;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+  padding: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.track-bar[aria-pressed=true] { background: #224639; color: var(--jade); }
+.track-rail { overflow: hidden; background: #314740; border-radius: 6px; }
+.track-rail i { display: block; height: 12px; background: var(--jade); border-radius: 6px; }
+@media (max-width: 700px) {
+  .track-tools { grid-template-columns: minmax(0, 1fr); }
+}
 :root {
   color-scheme: dark;
   --jade: #62eabb;

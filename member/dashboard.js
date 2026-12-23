@@ -26,6 +26,9 @@ import {
   messageText,
 } from './catalog.js'
 import qrcode from './qr.js'
+import { tracking } from './tracking.js'
+let startTracking
+
 const $ = (s) => document.querySelector(s)
 const main = $('#content'),
   dialog = $('dialog')
@@ -308,9 +311,9 @@ const notes = {
     'Busca en tus grupos guardados o abre Facebook.',
   ),
   links: t(
-    'Mesure tes campagnes dans ton outil d’analyse. Ces liens ne déclenchent aucune commission.',
-    'Track campaigns in your analytics tool. These links do not trigger commissions.',
-    'Mide campañas en tu herramienta de análisis. Estos enlaces no generan comisiones.',
+    'Partage un lien court distinct par publication pour mesurer les clics. Un clic ne déclenche aucune commission.',
+    'Share one short link per post to count clicks. Clicks do not trigger commissions.',
+    'Comparte un enlace corto por publicación para contar clics. Los clics no generan comisiones.',
   ),
   plans: t(
     'Simulations par vente avant frais et taxes, sans versement réel.',
@@ -481,6 +484,7 @@ function entries() {
   ${tag ? `<small>${esc(tag)}</small>` : ''}<p>${esc(description(k, r))}</p>
   ${k === 'groups' && /^https:\/\/(www\.|m\.)?facebook\.com\/groups\//i.test(r[2]) ? `<a class="more" href="${esc(r[2])}" target="_blank" rel="noopener noreferrer">Facebook ↗</a>` : ''}
   <div class="actions">
+  ${k === 'links' ? btn('track-links-' + i, 'links', t('Créer un lien court', 'Create short link', 'Crear enlace corto')) : ''}
   ${k === 'comments' || k === 'help' ? btn('reply-' + k + '-' + i, 'messages', t('Répondre', 'Reply', 'Responder')) : ''}
   ${k === 'help' ? btn('resolve-help-' + i, 'check', status ? t('Rouvrir', 'Reopen', 'Reabrir') : t('Résoudre', 'Resolve', 'Resolver')) : ''}
   ${['products', 'links'].includes(k) ? btn('promote-' + k + '-' + i, 'ads', names.ads) : ''}
@@ -520,6 +524,12 @@ function render() {
       : page === 'tasks'
         ? `<section id="mytasks" class="panel"><h2>${names.tasks}</h2>${taskList()}</section>`
         : (page === 'sales' || page === 'network' ? business() : '') + library(page)
+  if (page === 'links') {
+    const root = document.createElement('div')
+    root.className = 'tracking'
+    main.prepend(root)
+    startTracking = tracking(root, {rows, csrf, clipboard, qr, popup, report})
+  }
   if ($('#period'))
     $('#period').onchange = (e) => {
       period = +e.target.value
@@ -737,8 +747,7 @@ async function clipboard(text) {
     $('dialog textarea').select()
   }
 }
-function qr(row) {
-  const url = campaign(row)
+function qr(row, url = campaign(row)) {
   const code = qrcode(0, 'M')
   code.addData(url)
   code.make()
@@ -755,6 +764,9 @@ document.addEventListener('click', (e) => {
   const i = Number(id),
     r = keys.includes(k) ? rows(k)[i] : null
   switch (action) {
+    case 'track':
+      if (page === 'links' && r) startTracking(r)
+      break
     case 'close':
       dialog.close()
       break
