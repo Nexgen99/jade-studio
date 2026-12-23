@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="titre desc" font-family="'Segoe UI',system-ui,sans-serif">
+  <title id="titre">Schéma du tableau Groupes Facebook</title>
+  <desc id="desc">Extrait de trois jours avec des groupes fictifs. Chaque ligne montre la note, le nom et l’état du groupe. Le palier 2 est ouvert le lundi et verrouillé le mardi et le mercredi.</desc>
+  <defs>
+    <g id="cadre"><rect x=".8" y=".8" width="18.4" height="18.4" rx="4" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/></g>
+    <g id="accepte" color="#62eabb"><use href="#cadre"/><path d="M4.7 10.1l3.5 3.6 7.1-7.4" fill="none" stroke="#62eabb" stroke-width="2"/></g>
+    <g id="neutre" color="#a9c4bc"><use href="#cadre"/><path d="M3.25 10h13.5" fill="none" stroke="#a9c4bc" stroke-width="1.7"/></g>
+    <g id="attente" color="#f2c77a"><use href="#cadre"/><path d="M5.9 4.6h8.2M5.9 15.4h8.2M6.6 4.8c0 3.2 1.6 4 3.4 5.2-1.8 1.2-3.4 2-3.4 5.2M13.4 4.8c0 3.2-1.6 4-3.4 5.2 1.8 1.2 3.4 2 3.4 5.2" fill="none" stroke="#f2c77a" stroke-width="1.4"/></g>
+  </defs>
+  <rect width="900" height="470" rx="16" fill="#0d1715"/>
+
+  <text x="30" y="43" font-size="14" font-weight="600" fill="#e0eee9">Limite du scan</text>
+  <rect x="138" y="22" width="76" height="32" rx="8" fill="#0d1c19" stroke="#38574d"/>
+  <text x="150" y="44" font-size="16" font-weight="600" fill="#62eabb">500</text>
+  <text x="236" y="43" font-size="14" fill="#a9c4bc">En réserve</text>
+  <rect x="312" y="24" width="40" height="28" rx="7" fill="#1a4035"/>
+  <text x="332" y="43" font-size="14" font-weight="600" text-anchor="middle" fill="#62eabb">27</text>
+  <rect x="590" y="20" width="110" height="36" rx="9" fill="none" stroke="#38574d"/>
+  <text x="645" y="43" font-size="13" text-anchor="middle" fill="#e0eee9">Réinitialiser</text>
+  <circle cx="732" cy="38" r="4" fill="#62eabb"/>
+  <text x="744" y="43" font-size="13" fill="#a9c4bc">Facebook détecté</text>
+
+  <rect x="20" y="74" width="860" height="56" fill="#1a322b"/>
+  <g font-size="14" font-weight="600" text-anchor="middle" fill="#dbeee6">
+    <text x="163" y="98">Lundi</text><text x="450" y="98">Mardi</text><text x="737" y="98">Mercredi</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#9bbcb1">
+    <text x="163" y="118">39 sur 39</text><text x="450" y="118">39 sur 39</text><text x="737" y="118">39 sur 39</text>
+  </g>
+
+  <rect x="20" y="130" width="860" height="126" fill="#111f1c"/>
+  <rect x="20" y="172" width="860" height="42" fill="#152521"/>
+  <rect x="20" y="256" width="287" height="126" fill="#111f1c"/>
+  <rect x="307" y="256" width="573" height="126" fill="#222729"/>
+  <path d="M307 74v308M593 74v308M20 130h860M20 172h860M20 214h860M20 340h860" stroke="#263934" fill="none"/>
+
+  <g font-size="11" font-weight="600" text-anchor="middle">
+    <rect x="28" y="141" width="28" height="20" rx="5" fill="hsl(78,50%,15%)"/><text x="42" y="155" fill="hsl(78,90%,76%)">65</text>
+    <rect x="315" y="141" width="28" height="20" rx="5" fill="hsl(74,50%,15%)"/><text x="329" y="155" fill="hsl(74,90%,76%)">62</text>
+    <rect x="601" y="141" width="28" height="20" rx="5" fill="hsl(72,50%,15%)"/><text x="615" y="155" fill="hsl(72,90%,76%)">60</text>
+    <rect x="28" y="183" width="28" height="20" rx="5" fill="hsl(67,50%,15%)"/><text x="42" y="197" fill="hsl(67,90%,76%)">56</text>
+    <rect x="315" y="183" width="28" height="20" rx="5" fill="hsl(65,50%,15%)"/><text x="329" y="197" fill="hsl(65,90%,76%)">54</text>
+    <rect x="601" y="183" width="28" height="20" rx="5" fill="hsl(62,50%,15%)"/><text x="615" y="197" fill="hsl(62,90%,76%)">52</text>
+    <rect x="28" y="225" width="28" height="20" rx="5" fill="hsl(60,50%,15%)"/><text x="42" y="239" fill="hsl(60,90%,76%)">50</text>
+    <rect x="315" y="225" width="28" height="20" rx="5" fill="hsl(58,50%,15%)"/><text x="329" y="239" fill="hsl(58,90%,76%)">48</text>
+    <rect x="601" y="225" width="28" height="20" rx="5" fill="hsl(55,50%,15%)"/><text x="615" y="239" fill="hsl(55,90%,76%)">46</text>
+    <rect x="28" y="309" width="28" height="20" rx="5" fill="hsl(50,50%,15%)"/><text x="42" y="323" fill="hsl(50,90%,76%)">42</text>
+    <rect x="315" y="309" width="28" height="20" rx="5" fill="hsl(49,50%,15%)"/><text x="329" y="323" fill="hsl(49,90%,76%)">41</text>
+    <rect x="601" y="309" width="28" height="20" rx="5" fill="hsl(48,50%,15%)"/><text x="615" y="323" fill="hsl(48,90%,76%)">40</text>
+    <rect x="28" y="351" width="28" height="20" rx="5" fill="hsl(46,50%,15%)"/><text x="42" y="365" fill="hsl(46,90%,76%)">38</text>
+    <rect x="315" y="351" width="28" height="20" rx="5" fill="hsl(44,50%,15%)"/><text x="329" y="365" fill="hsl(44,90%,76%)">37</text>
+    <rect x="601" y="351" width="28" height="20" rx="5" fill="hsl(43,50%,15%)"/><text x="615" y="365" fill="hsl(43,90%,76%)">36</text>
+  </g>
+
+  <g font-size="13" fill="#e0eee9">
+    <text x="64" y="156">Photo débutants (fictif)</text>
+    <text x="351" y="156">Portrait et lumière (fictif)</text>
+    <text x="637" y="156">Atelier photo (fictif)</text>
+    <text x="64" y="198">Photo de famille (fictif)</text>
+    <text x="351" y="198">Photo mobile (fictif)</text>
+    <text x="637" y="198">Photo nature (fictif)</text>
+    <text x="64" y="240">Retouche photo (fictif)</text>
+    <text x="351" y="240">Studio maison (fictif)</text>
+    <text x="637" y="240">Photo de rue (fictif)</text>
+    <text x="64" y="324">Photo argentique (fictif)</text>
+    <text x="64" y="366">Photo culinaire (fictif)</text>
+  </g>
+  <g font-size="13" fill="#bdc7c5">
+    <text x="351" y="324">Photo de voyage (fictif)</text>
+    <text x="637" y="324">Photo sportive (fictif)</text>
+    <text x="351" y="366">Photo animalière (fictif)</text>
+    <text x="637" y="366">Photo macro (fictif)</text>
+  </g>
+
+  <use href="#accepte" x="279" y="141"/><use href="#accepte" x="565" y="141"/><use href="#attente" x="852" y="141"/>
+  <use href="#accepte" x="279" y="183"/><use href="#attente" x="565" y="183"/><use href="#neutre" x="852" y="183"/>
+  <use href="#accepte" x="279" y="225"/><use href="#neutre" x="565" y="225"/><use href="#neutre" x="852" y="225"/>
+  <use href="#neutre" x="279" y="309"/><use href="#neutre" x="565" y="309"/><use href="#neutre" x="852" y="309"/>
+  <use href="#neutre" x="279" y="351"/><use href="#neutre" x="565" y="351"/><use href="#neutre" x="852" y="351"/>
+
+  <g font-size="11" font-weight="600">
+    <rect x="24" y="262" width="279" height="30" rx="5" fill="#1a4035"/><path d="M24 263h279" stroke="#62eabb" stroke-width="3"/>
+    <text x="34" y="282" fill="#62eabb">Palier 2 · Déverrouillé</text><text x="294" y="282" text-anchor="end" fill="#62eabb">✓ 5 / 5</text>
+    <rect x="311" y="262" width="278" height="30" rx="5" fill="#303a39"/><path d="M311 263h278" stroke="#738880" stroke-width="3"/>
+    <text x="321" y="282" fill="#b0bfbb">Palier 2 · Verrouillé</text><text x="580" y="282" text-anchor="end" fill="#b0bfbb">✓ 2 / 5</text>
+    <rect x="597" y="262" width="279" height="30" rx="5" fill="#303a39"/><path d="M597 263h279" stroke="#738880" stroke-width="3"/>
+    <text x="607" y="282" fill="#b0bfbb">Palier 2 · Verrouillé</text><text x="867" y="282" text-anchor="end" fill="#b0bfbb">✓ 0 / 5</text>
+  </g>
+
+  <g font-size="12.5" fill="#a9c4bc">
+    <use href="#accepte" x="24" y="398"/><text x="52" y="413">Publication acceptée</text>
+    <use href="#attente" x="204" y="398"/><text x="232" y="413">En attente</text>
+    <use href="#neutre" x="324" y="398"/><text x="352" y="413">Non traité</text>
+    <rect x="444" y="398" width="28" height="20" rx="5" fill="hsl(78,50%,15%)"/><text x="480" y="413">Note globale sur 100, sans le « /100 »</text>
+    <text x="24" y="448">Schéma simplifié. Groupes et notes fictifs, extrait de trois jours et de quelques lignes par palier.</text>
+  </g>
+</svg>

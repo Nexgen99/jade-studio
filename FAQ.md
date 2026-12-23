@@ -24,7 +24,7 @@ Cette FAQ décrit la version active sur [dev.jade-studio.ca](https://dev.jade-st
 
 - [Utiliser les outils membres](#utiliser-les-outils-membres)
 - Espace personnel avec [Tableau de bord](#tableau-de-bord), [Mes tâches](#mes-tâches) et [Horaire](#horaire)
-- Marketing avec [Créateur de publicités](#créateur-de-publicités), [Publication hebdomadaire](#publication-hebdomadaire), [Groupes Facebook](#groupes-facebook), [Tags](#tags) et [Liens UTM et QR](#liens-utm-et-qr)
+- Marketing avec [Créateur de publicités](#créateur-de-publicités), [Gestionnaire de publications multiréseaux](#gestionnaire-de-publications-multiréseaux), [Groupes Facebook](#groupes-facebook), [Tags](#tags) et [Liens UTM et QR](#liens-utm-et-qr)
 - Communauté avec [Messages](#messages), [Invitations](#invitations), [Commentaires](#commentaires) et [Entraide](#entraide)
 - Vente et affiliation avec [Mes produits](#mes-produits), [Ventes](#ventes), [Mon réseau](#mon-réseau) et [Plans de rémunération](#plans-de-rémunération)
 
@@ -275,6 +275,12 @@ Ignorez-le. Dans le cas d’une réinitialisation, votre mot de passe reste inch
 
 Appuyez sur <kbd>Ctrl</kbd> + <kbd>K</kbd>, ou sur <kbd>⌘</kbd> + <kbd>K</kbd> sur Mac, puis tapez son nom. Cette recherche porte sur les outils, pas sur vos données.
 
+### Puis-je réorganiser le menu ?
+
+Oui. Cliquez sur **Personnaliser le menu**, au bas de la liste des outils, puis glissez les cartes et les sections à l’endroit voulu. Au clavier, utilisez <kbd>↑</kbd> et <kbd>↓</kbd>. Cliquez sur **Enregistrer** pour conserver l’ordre ou sur **Rétablir l’ordre initial** avant d’enregistrer pour revenir au départ.
+
+Cliquez sur le titre d’une section pour la réduire ou l’ouvrir. Ces choix restent dans le navigateur utilisé et ne suivent pas votre compte sur un autre appareil.
+
 ### Comment retrouver un élément enregistré ?
 
 Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance. Mes tâches n’a pas de champ de recherche.
@@ -340,7 +346,7 @@ Choisissez un jour, puis cliquez sur « Ajouter ». Indiquez la date, l’heure,
 
 ### Pourquoi mes publications y figurent-elles ?
 
-L’agenda affiche aussi les fiches datées de la [Publication hebdomadaire](#publication-hebdomadaire), sauf celles à l’état « Ignorée ».
+L’agenda affiche aussi les fiches datées du [Gestionnaire de publications multiréseaux](#gestionnaire-de-publications-multiréseaux), sauf celles à l’état « Ignorée ».
 
 ### Vais-je recevoir un rappel ?
 
@@ -372,7 +378,7 @@ Il sert à classer l’annonce sous Facebook, Instagram, LinkedIn ou Courriel. I
 
 ### Puis-je réutiliser une publicité ?
 
-Oui. « Dupliquer » ouvre une copie à modifier. « Publication hebdomadaire » reprend son contenu dans une publication à planifier.
+Oui. « Dupliquer » ouvre une copie à modifier. « Gestionnaire de publications multiréseaux » reprend son contenu dans une publication à planifier.
 
 ### L’outil crée-t-il des images ou des campagnes payantes ?
 
@@ -382,13 +388,17 @@ Non. Il prépare seulement du texte à copier.
 
 ---
 
-## Publication hebdomadaire
+## Gestionnaire de publications multiréseaux
+
+Cet outil s’appelait auparavant « Publication hebdomadaire ». Il sert à préparer et à planifier. La connexion aux réseaux sociaux et la diffusion automatique ne sont pas encore offertes.
 
 ### Une publication planifiée est-elle envoyée automatiquement ?
 
 Le statut **Planifiée** vous rappelle la date prévue. Cliquez sur l’icône de copie à droite du titre, puis collez le texte dans le réseau social et publiez-le vous-même.
 
 ![Publication Atelier photo planifiée avec les commandes pour copier, modifier et supprimer](docs/faq-publication.png)
+
+*La capture montre l’ancien nom de l’outil. Les commandes sont les mêmes.*
 
 ### Comment planifier une publication ?
 
@@ -408,17 +418,133 @@ Non. Copiez le texte, publiez-le vous-même, puis changez l’état pour « Publ
 
 ## Groupes Facebook
 
-### Comment enregistrer un groupe ?
+Cet outil recherche des groupes par mot-clé, les classe par note et répartit vos publications sur les sept jours de la semaine. La recherche utilise l’extension Jade Studio pour Chrome.
 
-Indiquez son nom et son sujet. Vous pouvez ajouter des notes et un lien commençant par `https://www.facebook.com/groups/`. Un nom ou un lien déjà enregistré est refusé.
+> [!IMPORTANT]
+> Le scan a été vérifié avec des simulations. Un essai réel complet sur Facebook reste à faire, car Facebook peut changer ses pages ou interrompre une recherche. Vérifiez les groupes importés avant de les utiliser.
 
-### Comment chercher de nouveaux groupes ?
+### Comment installer l’extension ?
 
-Tapez un sujet dans le champ de recherche, par exemple `formation en ligne`, puis cliquez sur « Facebook ↗ ». La recherche s’ouvre sur Facebook. Le même champ filtre aussi vos groupes enregistrés.
+La version actuelle est l’extension **0.0.9**, avec le module Groupes Facebook **0.0.8** et le module Liaison Facebook **0.0.1**. Elle demande Chrome 106 ou plus récent, sur ordinateur.
 
-### Mon compte Facebook est-il connecté ?
+1. Téléchargez [Jade-Studio-0.0.9.zip](https://dev.jade-studio.ca/Jade-Studio-0.0.9.zip) et décompressez-le dans un dossier que vous conserverez.
+2. Ouvrez `chrome://extensions` et activez le **Mode développeur**.
+3. Cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier.
+4. Rechargez l’espace membre.
 
-Non. Jade Studio n’importe pas vos groupes, n’envoie pas de demande d’adhésion et n’y publie rien.
+Pour une mise à jour, remplacez le contenu du dossier, actualisez l’extension dans `chrome://extensions`, puis rechargez l’espace membre.
+
+### Que signifie l’indicateur Facebook en haut à droite ?
+
+| Texte affiché | Que faire |
+| --- | --- |
+| Facebook détecté | Vous pouvez lancer une recherche |
+| Se reconnecter à Facebook | Ouvrez Facebook et connectez-vous |
+| Ouvrir Facebook | Ouvrez Facebook dans le même navigateur |
+| Vérifier Facebook | L’état de la session n’a pas pu être confirmé. Ouvrez Facebook pour le vérifier |
+| Extension non détectée | Cliquez sur le texte pour télécharger l’extension, puis installez-la |
+
+### Comment lancer une recherche ?
+
+1. Saisissez un **Mot-clé**, par exemple `photo débutant`.
+2. Ajoutez au besoin des **Mots ou expressions à exclure**, séparés par des virgules, par exemple `à vendre, emploi`.
+3. Choisissez la **Limite du scan**. Elle est de 500 groupes au départ et peut aller de 1 à 1 000.
+4. Cliquez sur **Rechercher** et gardez la fenêtre qui s’ouvre au premier plan jusqu’à la fin.
+
+![Schéma de la fenêtre de scan avec les groupes examinés, exclus, déjà enregistrés et retenus](docs/faq-scan.svg)
+
+« Déjà enregistrés » compte les groupes rencontrés plus d’une fois pendant la recherche.
+
+> [!WARNING]
+> Une recherche terminée **remplace** le tableau précédent, avec ses notes et ses états. En cas d’erreur, le tableau précédent est conservé.
+
+### Puis-je arrêter la recherche avant la fin ?
+
+Oui, avec **Arrêter et importer**. Les groupes déjà retenus remplacent alors le tableau. Si aucun groupe n’a été retenu, l’ancien tableau reste en place.
+
+### Pourquoi la recherche s’arrête-t-elle avant la limite ?
+
+- Facebook ne propose pas assez de résultats pour ce mot-clé.
+- La liste n’avance plus depuis 75 secondes. Le message « Scan incomplet » s’affiche et les groupes retenus sont importés.
+- Facebook demande une connexion, une vérification ou une réponse. La recherche attend 2 minutes, puis s’arrête.
+- La recherche dure depuis 30 minutes.
+
+La limite est donc un maximum, pas un nombre garanti.
+
+### Comment lire le tableau ?
+
+![Schéma du tableau avec les notes, les paliers et les états de trois jours](docs/faq-groupes.svg)
+
+Les groupes sont classés de la meilleure à la moins bonne note au moment du scan, puis répartis du lundi au dimanche. Le tableau contient 273 places, soit 39 par jour. Une case vide affiche 0.
+
+### Où sont les groupes au-delà de 273 ?
+
+Dans la **réserve**. Cliquez sur le compteur **En réserve** pour voir la liste, puis sur un groupe pour ouvrir sa fiche. Avec 300 groupes, 273 figurent dans le tableau et 27 en réserve.
+
+### Que se passe-t-il quand je supprime un groupe ?
+
+Le groupe de la réserve qui a la meilleure note prend sa place, dans la même case. En cas d’égalité, le premier de la liste est choisi. Si la réserve est vide, la case reste vide. Les autres groupes ne bougent pas et le compteur du jour ignore les cases vides.
+
+Supprimer un groupe de la réserve ne change pas le tableau.
+
+### Comment ouvrir le palier suivant ?
+
+Chaque jour compte quatre paliers de 9, 10, 10 et 10 groupes. Un palier s’ouvre quand au moins la moitié des groupes du palier précédent, le même jour, portent l’état **Publication acceptée**.
+
+*Exemple* Le lundi, le palier 1 contient 9 groupes. Il faut 5 publications acceptées pour ouvrir le palier 2 du lundi. Les autres jours ne changent pas.
+
+Si vous retirez un état accepté et repassez sous la moitié, les paliers suivants se verrouillent de nouveau. Leurs états sont conservés.
+
+### Comment indiquer l’état d’une publication ?
+
+Cliquez sur l’icône à droite du groupe et choisissez **Non traité**, **Publication acceptée**, **1**, **2** ou **En attente**. Les repères 1 et 2 sont libres. Seul **Publication acceptée** compte pour ouvrir un palier.
+
+### Que signifie la note ?
+
+C’est une note globale sur 100. La case montre seulement le nombre pour rester compacte. Passez la souris sur la note pour voir le détail, ou sélectionnez le groupe au clavier avec <kbd>Tab</kbd>. Sur un écran tactile, touchez le groupe pour ouvrir sa fiche.
+
+![Schéma de l’infobulle d’une note de 56 sur 100 et de la répartition entre potentiel et résultats](docs/faq-note-groupe.svg)
+
+La couleur va du rouge au vert. Une note de 100 est mise en évidence en vert.
+
+### Comment la note est-elle calculée ?
+
+Elle additionne le **potentiel** du groupe et vos **résultats**. Plus vous avez de résultats, plus ils comptent.
+
+| Étape atteinte | Potentiel | Résultats |
+| --- | ---: | ---: |
+| Aucune, par exemple après le scan | 100 points | 0 point |
+| Publication acceptée | 80 | 20 |
+| Au moins un clic sur un lien dédié | 60 | 40 |
+| Au moins une vente ou une commission | 40 | 60 |
+| Cinq ventes ou plus | 20 | 80 |
+
+- Le potentiel tient compte des mots-clés présents dans le nom, du nombre de membres, de l’activité, de la visibilité estimée et de la facilité de publication.
+- Les résultats tiennent compte de l’acceptation, des clics, des ventes et des commissions.
+- Une donnée absente, affichée « — », vaut zéro.
+- La visibilité est une estimation. Elle baisse quand le groupe reçoit plus de 50 publications par jour.
+
+### Pourquoi la note baisse-t-elle après une publication acceptée ?
+
+Les résultats commencent à compter, mais les clics et les ventes sont encore à zéro. Le groupe fictif du schéma passe ainsi de 65 à 56. Avec 100 clics, 5 ventes et 100 $ de commissions, il atteint 93.
+
+### Comment compléter les données d’un groupe ?
+
+Ouvrez le groupe, puis cliquez sur l’icône de crayon. Vous pouvez saisir les membres, les publications par jour, les codes de liens courts, les ventes, les commissions et la **Facilité de publication** de 0 à 100 %.
+
+Pour les liens courts, inscrivez seulement le code, par exemple `Ab3X9`, et séparez plusieurs codes par des virgules. Un code ne peut servir qu’à un seul groupe. Les clics sont actualisés chaque minute lorsque le tableau est ouvert. Les ventes et les commissions sont saisies à la main.
+
+### Puis-je ajouter un groupe à la main ?
+
+Le tableau actuel n’a pas de bouton d’ajout. Vous pouvez modifier, copier ou supprimer les groupes importés depuis leur fiche.
+
+### Que fait « Réinitialiser » ?
+
+Ce bouton supprime de Jade Studio tous les groupes, réserve comprise, avec leurs notes et leurs états. Une confirmation est demandée et l’action est irréversible. Rien n’est supprimé sur Facebook.
+
+### Jade Studio publie-t-il dans les groupes ?
+
+Non. L’extension lit les résultats de recherche visibles dans votre session Facebook. Jade Studio n’envoie pas de demande d’adhésion et ne publie rien à votre place.
 
 [↑ Retour au sommaire](#sommaire)
 
@@ -703,7 +829,8 @@ Le site est en développement. N’y inscrivez pas de mots de passe, de numéros
 - Encaisser des paiements, livrer des produits ou verser des commissions
 - Publier sur les réseaux sociaux ou envoyer vos messages et invitations
 - Distinguer les visiteurs uniques ou identifier automatiquement les lectures de codes QR
-- Importer des ventes, des contacts ou des groupes
+- Importer des ventes ou des contacts
+- Adhérer à un groupe Facebook ou y publier à votre place
 - Partager les données entre membres
 - Envoyer des rappels ou synchroniser un calendrier
 
@@ -718,6 +845,9 @@ Le site est en développement. N’y inscrivez pas de mots de passe, de numéros
 | Réponse dans Commentaires ou Entraide | 255 caractères |
 | Lien de l’espace membre | 2 048 caractères, paramètres UTM compris |
 | Prix ou montant | De 0,01 $ à 1 000 000 $ |
+| Mot-clé de la recherche de groupes | 100 caractères |
+| Exclusions de la recherche de groupes | 1 000 caractères |
+| Limite du scan | De 1 à 1 000 groupes, 500 au départ |
 
 Tous les montants sont en dollars canadiens.
 
@@ -774,6 +904,14 @@ Vérifiez que le navigateur autorise les données du site et évitez la navigati
 ### « Importer le brouillon local » n’apparaît pas
 
 Enregistrez d’abord un brouillon avec un titre depuis l’accueil actif, dans le même navigateur. Un brouillon de l’ancien aperçu `/accueil/` ne convient pas.
+
+### « Active l’extension Jade Studio dans Chrome » s’affiche
+
+Vérifiez que l’extension est installée et activée dans `chrome://extensions`, puis rechargez l’espace membre. Consultez aussi [Groupes Facebook](#groupes-facebook).
+
+### « Scan incomplet » ou « Erreur de scan » s’affiche
+
+Le message indique l’étape atteinte et le nombre de groupes examinés. Vérifiez que Facebook est ouvert et connecté, gardez la fenêtre de scan au premier plan, puis relancez la recherche. Si le problème revient, [signalez-le](#obtenir-de-laide) avec le texte du message, sans renseignement personnel.
 
 ### Un élément semble avoir disparu
 

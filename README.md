@@ -20,7 +20,7 @@
 | Votre objectif | Ce que vous pouvez faire aujourd’hui |
 | --- | --- |
 | [Préparer une offre](#vente-et-affiliation) | Créer une fiche de produit numérique et reprendre ses informations dans une publicité. |
-| [Organiser une campagne](#marketing) | Planifier les publications de la semaine, classer les groupes Facebook et les tags, créer un lien UTM et télécharger son code QR. |
+| [Organiser une campagne](#marketing) | Planifier les publications de la semaine, rechercher et noter des groupes Facebook, classer les tags, créer un lien UTM et télécharger son code QR. |
 | [Animer une communauté](#communauté) | Préparer des messages, des invitations et des réponses à copier, puis tenir un carnet privé d’entraide. |
 | [Suivre un réseau d’affiliés](#vente-et-affiliation) | Associer manuellement une vente à un code d’affilié et comparer des plans de rémunération sur un à cinq niveaux. |
 | [Organiser sa journée](#espace-personnel) | Consulter l’horaire, cocher les tâches et choisir l’outil à ouvrir après la connexion. |
@@ -31,7 +31,7 @@
 
 ![Tableau de bord avec agenda hebdomadaire, tâches et raccourcis](docs/tableau-de-bord.png)
 
-*Aperçu de l’espace membre avec des données fictives.*
+*Aperçu de l’espace membre avec des données fictives. Depuis cette capture, « Publication hebdomadaire » est devenu « Gestionnaire de publications multiréseaux » et le menu est personnalisable.*
 
 ## Sommaire
 
@@ -48,7 +48,14 @@
 
 ## État du projet
 
-Jade Studio est en développement. L’interface publique affiche la version 0.0.4.
+Jade Studio est en développement. Chaque composant a sa propre version.
+
+| Composant | Version |
+| --- | --- |
+| Site | 0.0.4 |
+| Extension Jade Studio pour Chrome | [0.0.9](https://dev.jade-studio.ca/Jade-Studio-0.0.9.zip) |
+| Module Groupes Facebook de l’extension | 0.0.8 |
+| Module Liaison Facebook de l’extension | 0.0.1 |
 
 | Adresse | Contenu |
 | --- | --- |
@@ -81,7 +88,7 @@ Voici comment préparer la promotion d’une formation à 100 $ depuis l’espac
 1. Dans **Mes produits**, ajoutez la formation, son prix et son lien.
 2. Dans **Liens UTM et QR**, créez un lien avec la source `instagram` et le canal `social`.
 3. Depuis ce lien, cliquez sur **Créateur de publicités**. Le lien de campagne est repris dans l’annonce, qu’il reste à compléter.
-4. Depuis l’annonce enregistrée, cliquez sur **Publication hebdomadaire** et choisissez une date.
+4. Depuis l’annonce enregistrée, cliquez sur **Gestionnaire de publications multiréseaux** et choisissez une date.
 5. Le jour venu, copiez le texte et publiez-le vous-même. Passez ensuite la fiche à l’état « Publiée ».
 6. Depuis la fiche produit, ouvrez **Plans de rémunération**. Avec les taux proposés de 20 %, 5 % et 2 %, il reste 73 $ au vendeur avant taxes et frais.
 7. Après une vente, inscrivez-la dans **Ventes** avec sa référence de commande.
@@ -98,7 +105,7 @@ Ces trois outils sont accessibles depuis l’accueil, sans inscription.
 
 ## Espace membre
 
-Le tableau de bord réunit l’agenda, les tâches, quatre compteurs et l’accès aux outils. Le raccourci <kbd>Ctrl</kbd> + <kbd>K</kbd>, ou <kbd>⌘</kbd> + <kbd>K</kbd> sur Mac, ouvre la recherche d’outils.
+Le tableau de bord réunit l’agenda, les tâches, quatre compteurs et l’accès aux outils. Le raccourci <kbd>Ctrl</kbd> + <kbd>K</kbd>, ou <kbd>⌘</kbd> + <kbd>K</kbd> sur Mac, ouvre la recherche d’outils. **Personnaliser le menu** permet de déplacer les outils et les sections. L’ordre choisi reste dans le navigateur utilisé.
 
 ### Espace personnel
 
@@ -114,6 +121,8 @@ Cliquez sur votre prénom ou votre initiale en haut à droite. **Profil** affich
 
 ### Marketing
 
+**Groupes Facebook** recherche des groupes par mot-clé à l’aide de l’extension Chrome, jusqu’à 1 000 par scan. Les 273 premiers sont répartis sur la semaine et les suivants vont en réserve. Une note sur 100 combine le potentiel du groupe et vos résultats. Le scan a été vérifié par simulation et un essai réel complet sur Facebook reste à faire. Consultez le [guide illustré](FAQ.md#groupes-facebook).
+
 Dans **Liens UTM et QR**, enregistrez une campagne puis sélectionnez **Créer un lien court**. Donnez un nom à la publication et, si nécessaire, choisissez un produit, un affilié, un code personnalisé et une date d’expiration. Conservez le code affilié du vendeur dans l’adresse de destination. Le choix d’un affilié sert au classement interne.
 
 Partagez le lien ou le QR de la section **Suivi des publications**. Créez un lien par diffusion pour comparer les clics par source, campagne, publication, produit ou affilié. Cliquez sur une barre pour afficher le détail. Un repartage reste attribué au lien d’origine. Les clics peuvent inclure des robots et ne confirment ni une visite unique ni une vente.
@@ -123,8 +132,8 @@ Un lien court conserve la destination choisie à sa création. Pour arrêter les
 | Outil | Utilité | Aide |
 | --- | --- | --- |
 | Créateur de publicités | Préparer, dupliquer et copier des annonces | [Voir](FAQ.md#créateur-de-publicités) |
-| Publication hebdomadaire | Planifier des textes et suivre leur état, avec répétition possible sur quatre semaines | [Voir](FAQ.md#publication-hebdomadaire) |
-| Groupes Facebook | Conserver un répertoire de groupes ou lancer une recherche sur Facebook | [Voir](FAQ.md#groupes-facebook) |
+| Gestionnaire de publications multiréseaux | Planifier des textes et suivre leur état, avec répétition possible sur quatre semaines | [Voir](FAQ.md#gestionnaire-de-publications-multiréseaux) |
+| Groupes Facebook | Rechercher, noter et répartir des groupes sur la semaine | [Voir](FAQ.md#groupes-facebook) |
 | Tags | Classer des mots-clés et copier ceux qui sont affichés | [Voir](FAQ.md#tags) |
 | Liens UTM et QR | Enregistrer des liens de campagne et télécharger leur code QR | [Voir](FAQ.md#liens-utm-et-qr) |
 
@@ -184,7 +193,8 @@ L’interface active utilise du HTML, du CSS et du JavaScript sans étape de com
 | `auth.js` | Inscription, connexion, confirmation et réinitialisation |
 | `language.js` | Détection de la langue du navigateur |
 | `dashboard.html`, `member/` | Interface de l’espace membre |
-| `server/` | Validation des mots de passe et sauvegarde de l’espace membre |
+| `extension-jade/` | Extension Chrome et ses modules Groupes Facebook et Liaison Facebook |
+| `server/` | Mots de passe, sauvegarde de l’espace membre, suivi des liens courts et répertoire d’administration |
 | `transactional_mail/` | Modèle et textes des courriels de compte |
 | `accueil/` | Ancien aperçu |
 
