@@ -22,9 +22,9 @@
       if (active || !navigator.userActivation.isActive || !document.querySelector('#content .jg-search')) return
       active = id
       stats = null
-      // Preserve the display aspect ratio while using one fifth of its work area.
-      const width = Math.round(screen.availWidth / Math.sqrt(5))
-      const height = Math.round(screen.availHeight / Math.sqrt(5))
+      // Preserve the display aspect ratio while using one tenth of its work area.
+      const width = Math.round(screen.availWidth / Math.sqrt(10))
+      const height = Math.round(screen.availHeight / Math.sqrt(10))
       bounds = {
         width,height,
         left:Math.round((screen.availLeft || 0) + (screen.availWidth-width)/2),

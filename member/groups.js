@@ -97,7 +97,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!link) return
     link.dataset.state = state
     link.textContent = connectionLabels[state]
-    link.href = state === 'missing' ? '/Jade-Studio-0.0.3.zip' : 'https://www.facebook.com/'
+    link.href = state === 'missing' ? '/Jade-Studio-0.0.4.zip' : 'https://www.facebook.com/'
   }
   window.addEventListener('jade:connection:state', e => updateConnection(e.detail))
   function cancel() {

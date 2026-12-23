@@ -35,10 +35,10 @@ function searchPanel(stop) {
     en:['Scanned','Excluded','Already saved','Selected','Stop and import','Group search']
   })[lang] || ['Scanned','Excluded','Already saved','Selected','Stop and import','Group search']
   const host = document.createElement('div')
-  host.style.cssText='all:initial!important;position:fixed!important;inset:10px 10px auto!important;z-index:2147483647!important;pointer-events:none!important'
+  host.style.cssText='all:initial!important;position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;z-index:2147483647!important;pointer-events:none!important'
   const root = host.attachShadow({mode:'closed'})
   root.innerHTML=`<style>
-    form{pointer-events:auto;box-sizing:border-box;max-width:720px;margin:auto;padding:13px 18px;
+    form{pointer-events:auto;box-sizing:border-box;width:min(720px,96vw);max-height:96vh;overflow:auto;margin:auto;padding:13px 18px;
       background:linear-gradient(120deg,#10221e,#15362c);color:#f0faf6;border:1px solid #417564;
       border-radius:15px;box-shadow:0 7px 24px #001c1740;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
     header,section,strong{display:flex;align-items:center;gap:10px}
@@ -89,7 +89,7 @@ function searchPanel(stop) {
     panel.update(initial.stats)
     const seen = new Set()
     let idle = 0, lastY = -1
-    for (let pass=0; pass<800 && !stopped; pass++) {
+    for (let pass=0; pass<2400 && !stopped; pass++) {
       if (location.href !== original || document.querySelector('input[type=password],[role=dialog],form[action*="checkpoint"]')) {
         await finish('error')
         return
@@ -109,13 +109,13 @@ function searchPanel(stop) {
       if (!result?.running || stopped) return
       panel.update(result.stats)
       idle = !items.length && lastY === window.scrollY ? idle+1 : 0
-      if (idle >= 9) {
+      if (idle >= 12) {
         await finish(main ? 'done' : 'error')
         return
       }
       lastY = window.scrollY
-      window.scrollBy(0,Math.round(innerHeight * .85))
-      await new Promise(resolve => setTimeout(resolve,2000))
+      window.scrollBy(0,Math.round(innerHeight * .95))
+      await new Promise(resolve => setTimeout(resolve,idle ? 1500 : 650))
     }
     await finish('done')
   } catch {
