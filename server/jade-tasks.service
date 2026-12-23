@@ -1,0 +1,19 @@
+[Unit]
+Description=Jade Studio dev - Règles de tâches
+After=jade-dev.service
+Requires=jade-dev.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=jade-dev
+Group=jade-dev
+StateDirectory=jade-dev
+WorkingDirectory=/opt/jade-dev
+ExecStart=/usr/bin/python3 -B /opt/jade-dev/task_rules.py
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+TimeoutStartSec=45

@@ -1199,3 +1199,93 @@ main:has(.jg) { max-width:1800px; padding-block:36px 64px }
 .jg-reset:enabled:hover { color:#ffb9af; border-color:#98675f }
 .jg-reset:disabled { opacity:.5; cursor:default }
 .jg-confirm { margin-top:20px; justify-content:flex-end }
+
+/* Mes tâches */
+#jt { display:grid; gap:18px; min-width:0 }
+#jt>* { min-width:0 }
+.jt-stats,.jt-kanban { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
+.jt-stats button,.jt-card,.jt-kanban section,.jt-empty { border:1px solid var(--line); background:var(--panel); border-radius:15px }
+.jt-stats button { padding:20px; justify-content:flex-start; gap:14px; font-size:13px; font-weight:400; color:#bdd0ca; text-align:left; --tone:var(--jade) }
+.jt-stats button:nth-child(2){--tone:var(--gold)}
+.jt-stats button:nth-child(3){--tone:#ff958f}
+.jt-stats button:nth-child(4){--tone:#89ceff}
+.jt-stats button span { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; color:var(--tone); background:color-mix(in srgb,var(--tone) 12%,transparent); flex:none }
+.jt-stats button b { display:block; color:#fff; font-size:26px; line-height:1.2 }
+.jt-stats button:hover,.jt-stats button[aria-pressed=true] { border-color:var(--tone) }
+.jt-goal,.jt-progress,.jt-bar,.jt-bar>div,.jt-meta,.jt-ops,.jt-filters,.jt-sub { display:flex; align-items:center; gap:12px }
+#jt .jt-goal { padding:15px 20px; flex-wrap:wrap; gap:16px; font-size:13px; color:#b4cfc5; background:linear-gradient(112deg,#14372e,#11251f) }
+.jt-progress { flex:1; font-size:13px; min-width:220px; color:#c5dcd4 }
+.jt-progress b,.jt-goal b { color:var(--jade); white-space:nowrap; margin-left:4px }
+.jt-progress progress,.jt-meta progress { flex:1; min-width:36px; width:54px; height:7px; accent-color:var(--jade); border:0; border-radius:6px; overflow:hidden }
+.jt-progress progress::-webkit-progress-bar,.jt-meta progress::-webkit-progress-bar { background:#305148 }
+.jt-progress progress::-webkit-progress-value,.jt-meta progress::-webkit-progress-value { background:var(--jade) }
+#mytasks .jt-progress { margin:14px 0 }
+#mytasks .task small { display:block; font-size:11px; color:var(--muted); margin-top:3px }
+.jt-bar { flex-wrap:wrap; margin-top:6px }
+.jt-bar>div { margin-right:auto; background:#12221e; border:1px solid var(--line); padding:4px; border-radius:12px; gap:3px }
+.jt-bar>div button,#jt [data-clear] { padding:9px 13px; color:var(--muted) }
+.jt-bar>div button[aria-pressed=true] { background:#204b3e; color:var(--jade) }
+.jt-filters { display:grid; grid-template-columns:minmax(190px,2fr) repeat(3,minmax(115px,1fr)) auto }
+.jt-filters :is(input,select),.jt-ops select { font-size:13px; background:#11211d }
+.jt-card { display:flex; gap:14px; align-items:center; padding:16px 18px; margin-bottom:9px; position:relative; overflow:hidden }
+.jt-card::before { content:''; position:absolute; left:0; width:4px; background:var(--accent); top:14px; bottom:14px; border-radius:0 4px 4px 0 }
+.jt-check { width:22px; height:22px; flex:none; border:1px solid #709488; border-radius:7px }
+.jt-check[aria-pressed=true] { color:#082d23; background:var(--jade) }
+.jt-check[aria-pressed=true]+div .jt-title { text-decoration:line-through; color:var(--muted) }
+.jt-body { flex:1; min-width:0; overflow-wrap:anywhere }
+.jt-title { text-align:left; font-size:15px; justify-content:flex-start }
+.jt-meta,.jt-ops { flex-wrap:wrap; gap:8px 12px; color:var(--muted) }
+.jt-meta { margin-top:7px; font-size:12px }
+.jt-meta a,#jt .jt-title:hover,#jt-add { color:var(--jade) }
+.jt-meta a { font-size:12px }
+.jt-meta span:first-child { padding:2px 7px; border-radius:6px; font-weight:600; background:#ffffff0b }
+.jt-p1 { color:#94cef1 }
+.jt-p2 { color:var(--gold) }
+.jt-p3,.jt-late { color:#ffa39c }
+.jt-ops select { width:auto; padding:6px; max-width:100% }
+.jt-ops button { font-size:12px; gap:6px; min-height:30px }
+.jt-ops svg { width:16px }
+.jt-kanban { align-items:start; gap:10px }
+.jt-kanban section { padding:10px; min-height:220px; background:#10201d }
+.jt-kanban h3 { font-size:14px; display:flex; justify-content:space-between; margin:6px 4px 16px }
+.jt-kanban h3 b { color:var(--jade) }
+.jt-kanban .jt-over { border-color:var(--jade); background:#194236 }
+.jt-kanban .jt-card { cursor:grab; background:#1b312b; padding:14px 10px; gap:9px; flex-wrap:wrap; align-items:start }
+.jt-kanban .jt-ops { width:100%; justify-content:space-between; border-top:1px solid #365047; padding-top:9px }
+.jt-kanban p,.jt-empty { text-align:center; color:var(--muted); font-size:13px; padding:30px 8px }
+.jt-empty { display:grid; place-items:center; gap:15px; padding:42px 16px }
+.jt-empty>svg { width:32px; height:32px; color:var(--jade) }
+.jt-empty h3 { margin:0; font-weight:500 }
+.jt-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.jt-pair>* { min-width:0 }
+#jt-editor input[type=color] { padding:5px; height:45px }
+.jt-settings,#jt-editor fieldset { margin:16px 0; border:1px solid #39564d; border-radius:12px; padding:14px; min-width:0 }
+.jt-settings legend,#jt-editor legend,.jt-settings summary { color:var(--jade); font-size:14px; font-weight:600 }
+.jt-settings summary { cursor:pointer; margin:14px 0 }
+.jt-days { display:flex; flex-wrap:wrap; gap:0 12px }
+dialog .jt-switch { display:flex; align-items:center; gap:9px; cursor:pointer; font-size:13px }
+dialog .jt-switch input,.jt-sub input[type=checkbox] { width:17px; height:17px; accent-color:var(--jade); margin:0; flex:none }
+.jt-sub { margin-bottom:8px }
+.jt-settings p,#jt-editor p:not([role]) { font-size:12px; color:var(--muted); margin-bottom:10px }
+@media(max-width:1250px){
+  .jt-kanban { grid-template-columns:repeat(4,minmax(245px,1fr)); overflow-x:auto; padding-bottom:10px }
+  .jt-stats button { padding:14px 10px; gap:8px }
+  .jt-filters { grid-template-columns:repeat(3,1fr) auto }
+  #jt-query { grid-column:1/-1 }
+}
+@media(max-width:900px){
+  .jt-stats { grid-template-columns:1fr 1fr; gap:8px }
+  .jt-card { flex-wrap:wrap }
+  .jt-ops { width:100%; justify-content:space-between }
+  .jt-goal .jt-progress { flex-basis:100% }
+}
+@media(max-width:560px){
+  .jt-filters { grid-template-columns:1fr 1fr; gap:8px }
+  .jt-bar>div { width:100%; justify-content:space-around }
+  .jt-bar>div button { font-size:13px; padding:9px 6px }
+  .jt-bar>button { flex:1; padding:9px; font-size:12px }
+  .jt-stats button { font-size:11px }
+  .jt-stats button span { width:28px; height:28px }
+  .jt-pair { grid-template-columns:1fr; gap:0 }
+  #jt .jt-goal { padding:12px; gap:8px }
+}

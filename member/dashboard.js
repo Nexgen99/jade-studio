@@ -1,4 +1,6 @@
 import { setupMenu } from './sidebar.js'
+import { taskDesk,task,preferences,readPreferences,order,pack,unpack } from './tasks.js'
+let taskPrefs={}
 import { icon } from './icons.js?v=account1'
 import {
   t,
@@ -126,19 +128,21 @@ function accountMenu() {
       t('Page de démarrage sur ce navigateur', 'Start page in this browser', 'Página de inicio en este navegador') +
       '<select>' + Object.entries(names).map(([k,v]) =>
         '<option value="' + k + '">' + v + '</option>').join('') +
-      '</select></label><p role="alert"></p><button class="primary">' + save + '</button></form>')
+      '</select></label>'+preferences(taskPrefs)+'<p role="alert"></p><button class="primary">' + save + '</button></form>')
     const select = $('dialog select')
     select.value = landing()
-    $('dialog form').onsubmit = e => {
+    $('dialog form').onsubmit = async e => {
       e.preventDefault()
+      let next
+      try { next=readPreferences(e.target,taskPrefs) }
+      catch(error){$('dialog [role=alert]').textContent=error.message;return}
       try {
         localStorage.setItem('jade.landing', select.value)
       } catch {
         $('dialog [role=alert]').textContent = t('Stockage indisponible', 'Storage unavailable', 'Almacenamiento no disponible')
         return
       }
-      dialog.close()
-      report(t('Enregistré', 'Saved', 'Guardado'))
+      await commit('tasks',()=>{},true,next)
     }
   }
 }
@@ -224,6 +228,7 @@ const today = () => dateKey(now())
 function agenda() {
   const monday = shift(activeDate, -((activeDate.getDay() + 6) % 7))
   const events = [
+    ...rows('tasks').flatMap((r,i)=>r[2] && r[1]!=='1' ? [['tasks',i,r[2],r[0]]] : []),
     ...rows('calendar').map((r, i) => ['calendar', i, r[0], r[1]]),
     ...rows('posts').flatMap((r, i) => (r[2] && r[3] !== '3' ? [['posts', i, r[2], r[0]]] : [])),
   ].sort((a, b) => a[2].localeCompare(b[2]))
@@ -242,17 +247,17 @@ function taskList(limit) {
   const tasks = rows('tasks')
   const visible = tasks
     .map((r, i) => [r, i])
-    .sort(([a], [b]) => Number(a[1] === '1') - Number(b[1] === '1'))
+    .sort(([a], [b]) => order(a,b))
     .slice(0, limit)
   return (
-    `<form id="quick"><input maxlength="240" required aria-label="${names.tasks}" placeholder="${t('Ajouter une tâche…', 'Add a task…', 'Añadir tarea…')}"><button aria-label="${add}">${icon('plus')}</button></form>` +
+    desk.progress()+`<form id="quick"><input maxlength="240" required aria-label="${names.tasks}" placeholder="${t('Ajouter une tâche…', 'Add a task…', 'Añadir tarea…')}"><button aria-label="${add}">${icon('plus')}</button></form>` +
     (visible.length
       ? visible
           .map(
             ([
               [name, done],
               i,
-            ]) => `<div class="task"><button class="${done === '1' ? 'done' : ''}" data-do="check-${i}" aria-pressed="${done === '1'}"><i>${icon('check')}</i>${esc(name)}</button>
+            ]) => `<div class="task"><button class="${done === '1' ? 'done' : ''}" data-do="check-${i}" aria-pressed="${done === '1'}"><i>${icon('check')}</i><span>${esc(name)}${tasks[i][2]?'<small>'+esc(tasks[i][2].replace('T',' '))+'</small>':''}</span></button>
  ${btn('edit-tasks-' + i, 'posts', '', 'square', edit)}${btn('delete-tasks-' + i, 'trash', '', 'square', remove)}</div>`,
           )
           .join('')
@@ -523,9 +528,11 @@ function library(k) {
  <div id="entries"></div></section>`
 }
 const board = groupBoard({ main, commit, rows, popup, btn, report })
+const desk = taskDesk({main,dialog,popup,rows,commit,prefs:()=>taskPrefs,agenda,report})
 function render() {
   if (page === 'groups') return board.show()
   board.leave()
+  if(page==='tasks')return desk.show()
   if (page === 'administration') {
     showDirectory(main, csrf, () => {
       administrator = false
@@ -538,9 +545,7 @@ function render() {
   main.innerHTML =
     page === 'home'
       ? home()
-      : page === 'tasks'
-        ? `<section id="mytasks" class="panel"><h2>${names.tasks}</h2>${taskList()}</section>`
-        : (page === 'sales' || page === 'network' ? business() : '') + library(page)
+      : (page === 'sales' || page === 'network' ? business() : '') + library(page)
   if (page === 'links') {
     const root = document.createElement('div')
     root.className = 'tracking'
@@ -561,7 +566,7 @@ function render() {
       e.preventDefault()
       const value = $('#quick input').value.trim()
       if (value)
-        commit('tasks', (a) => a.unshift([value, '0'])).then((ok) => {
+        commit('tasks', (a) => a.unshift(task(value))).then((ok) => {
           if (ok) $('#quick input')?.focus()
         })
     }
@@ -702,6 +707,7 @@ function editor(k, index = -1, initial = [], imported = false) {
     error.textContent = affiliateErrors(k, v, index)
     if (error.textContent) return
     if (original) v.push(...original.slice(fields[k].length))
+    if(k==='messages' && !v[2])v[2]=new Date().toISOString()
     if(k==='groups'){
       v[9] ??= 'untreated'
       v[10]=form.elements.ease.value
@@ -725,11 +731,12 @@ function editor(k, index = -1, initial = [], imported = false) {
   }
 }
 
-async function commit(k, mutate, announce = true) {
+async function commit(k, mutate, announce = true, prefs=taskPrefs) {
   if (busy) return false
   busy = true
   const updated = structuredClone(lists)
   mutate(updated[keys.indexOf(k)])
+  pack(updated[keys.indexOf('tasks')],prefs)
   const target = dialog.open ? dialog : main
   target.inert = true
   try {
@@ -754,11 +761,15 @@ async function commit(k, mutate, announce = true) {
       return false
     }
     if (!res.ok) throw Error()
-    revision = (await res.json()).revision
+    const response=await res.json()
+    revision = response.revision
+    if(response.tasks)updated[keys.indexOf('tasks')]=response.tasks
+    taskPrefs=unpack(updated[keys.indexOf('tasks')])
     lists = updated
     dialog.close()
     render()
-    if (announce) report(t('Enregistré', 'Saved', 'Guardado'))
+    if(response.ruleError)report(t('Enregistré. Automatisations à vérifier.','Saved. Check automation settings.','Guardado. Revisa las automatizaciones.'))
+    else if (announce) report(t('Enregistré', 'Saved', 'Guardado'))
     return true
   } catch {
     const s = t(
@@ -807,18 +818,18 @@ document.addEventListener('click', (e) => {
       dialog.close()
       break
     case 'new':
+      if(k==='tasks')return desk.editTask()
       editor(k)
       break
     case 'edit':
+      if(k==='tasks')return desk.editTask(i)
       editor(k, i)
       break
     case 'duplicate':
       editor(k, -1, r.slice())
       break
     case 'check':
-      commit('tasks', (a) => {
-        a[+k][1] = a[+k][1] === '1' ? '0' : '1'
-      })
+      desk.toggle(+k)
       break
     case 'delete':
       if (
@@ -943,6 +954,23 @@ $('.back').onclick = async () => {
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload()
 })
+async function syncTasks(){
+  if(document.hidden || busy || dialog.open || !Object.values(taskPrefs).includes(true))return
+  const before=revision
+  try{
+    const res=await fetch('/api/session?workspace=2',{cache:'no-store'})
+    if(!res.ok)return
+    const data=await res.json()
+    if(busy || dialog.open || before!==revision || data.revision===before || data.first!==member || !data.lists)return
+    const idx=keys.indexOf('tasks')
+    if(data.lists.some((x,i)=>i!==idx && JSON.stringify(x)!==JSON.stringify(lists[i])))return
+    if(['tasks','calendar','home'].includes(page) && main.contains(document.activeElement))return
+    taskPrefs=unpack(data.lists[idx])
+    lists[idx]=data.lists[idx]
+    revision=data.revision
+    if(['tasks','calendar','home'].includes(page))render()
+  }catch{ /* Retry on the next interval without replacing unsaved input. */ }
+}
 async function start() {
   try {
     const response = await fetch('/api/session?workspace=2', { cache: 'no-store' })
@@ -954,8 +982,13 @@ async function start() {
     }
     if (!Array.isArray(data.lists) || data.lists.length !== keys.length) throw Error()
     ;({ lists, revision, csrf, first: member } = data)
+    taskPrefs=unpack(rows('tasks'))
     administrator = data.administrator === true
     init()
+    desk.tick()
+    setInterval(()=>desk.tick(),15000)
+    setInterval(syncTasks,60000)
+    document.addEventListener('visibilitychange',syncTasks)
   } catch {
     main.innerHTML = `<p>${t('Espace indisponible', 'Workspace unavailable', 'Espacio no disponible')}</p><button class="primary">${t('Réessayer', 'Retry', 'Reintentar')}</button>`
     $('main button').onclick = () => location.reload()

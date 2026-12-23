@@ -1,5 +1,8 @@
 """Account-scoped member dashboard. Original list indexes remain stable."""
 import json
+import datetime as dt
+import sqlite3
+from task_rules import apply as apply_task_rules, MARK
 from django.db import connection, transaction
 from django.http import JsonResponse
 
@@ -46,9 +49,19 @@ def save_workspace(owner, data):
         if len(items) == LEGACY:
             cursor.execute("SELECT items FROM workspace WHERE owner=%s", [owner])
             items = items + json.loads(cursor.fetchone()[0])[LEGACY:]
+        task_result = {}
+        if any(len(r)>2 and not r[0] and r[2]==MARK for r in items[8]):
+            original_tasks = items[8]
+            items[8] = [row[:] for row in original_tasks]
+            try:
+                apply_task_rules(items, connection.connection, owner, dt.datetime.now(dt.timezone.utc))
+            except (ValueError, TypeError, IndexError, AttributeError, KeyError, OverflowError, sqlite3.Error):
+                items[8] = original_tasks
+                task_result['ruleError'] = True
+            task_result['tasks'] = items[8]
         cursor.execute("UPDATE workspace SET items=%s,revision=revision+1 "
                        "WHERE owner=%s AND revision=%s",
                        [json.dumps(items, ensure_ascii=False), owner, revision])
         if not cursor.rowcount:
             return JsonResponse({'error': 12}, status=409)
-    return JsonResponse({'revision': revision + 1})
+    return JsonResponse({'revision': revision + 1, **task_result})
