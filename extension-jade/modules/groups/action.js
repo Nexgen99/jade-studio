@@ -47,7 +47,7 @@ async function handle(message,sender) {
   const job = await load(source)
   if (!job || url.searchParams.get('q') !== job.keyword) return
   if (Date.now()-job.time > 30*60*1000) message.type='error'
-  if (!['batch','done','stopped','error'].includes(message.type)) return
+  if (!['batch','done','stalled','stopped','error'].includes(message.type)) return
   let ack
   try { ack = await notify(job,message.type,message.items) } catch {}
   if (!ack?.running || message.type !== 'batch') {

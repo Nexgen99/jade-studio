@@ -97,7 +97,7 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!link) return
     link.dataset.state = state
     link.textContent = connectionLabels[state]
-    link.href = state === 'missing' ? '/Jade-Studio-0.0.4.zip' : 'https://www.facebook.com/'
+    link.href = state === 'missing' ? '/Jade-Studio-0.0.5.zip' : 'https://www.facebook.com/'
   }
   window.addEventListener('jade:connection:state', e => updateConnection(e.detail))
   function cancel() {
@@ -137,6 +137,15 @@ export function groupBoard({ main, rows, commit, popup, btn, report }) {
     if (!job || detail?.id !== job.id) return
     clearTimeout(timer)
     if (detail.type === 'error') return finish(interrupted)
+    if (detail.type === 'stalled') {
+      const reason=t('Scan incomplet : le chargement ne progresse plus.', 'Incomplete scan: loading stalled.', 'Escaneo incompleto: la carga se detuvo.')
+      if(!job.result.list.length) {
+        cancel()
+        show()
+        return status(reason)
+      }
+      return finish(reason)
+    }
     if (detail.type === 'stopped') return finish(stopped)
     if (detail.type === 'done') return finish()
     if (detail.type === 'batch' && Array.isArray(detail.items)) {

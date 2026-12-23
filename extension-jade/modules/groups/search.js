@@ -72,6 +72,14 @@ function searchPanel(stop) {
   }
 }
 
+function resultsScroller(link,main) {
+  for(let el=link?.parentElement || main; el && el!==document.body; el=el.parentElement) {
+    if(el.clientHeight>0 && el.scrollHeight>el.clientHeight+2 &&
+       /^(auto|scroll|overlay)$/.test(getComputedStyle(el).overflowY)) return el
+  }
+  return document.scrollingElement || document.documentElement
+}
+
 ;(async function collect() {
   const original = location.href
   const send = (type,items) => chrome.runtime.sendMessage({type,items})
@@ -88,7 +96,7 @@ function searchPanel(stop) {
     panel=searchPanel(()=>finish('stopped'))
     panel.update(initial.stats)
     const seen = new Set()
-    let idle = 0, lastY = -1
+    let lastProgress=Date.now(), nextRetry=lastProgress+6000, highWater=-1, previous
     for (let pass=0; pass<2400 && !stopped; pass++) {
       if (location.href !== original || document.querySelector('input[type=password],[role=dialog],form[action*="checkpoint"]')) {
         await finish('error')
@@ -96,28 +104,41 @@ function searchPanel(stop) {
       }
       const main = document.querySelector('[role=main],main')
       const items = []
+      let anchor
       for (const link of main?.querySelectorAll('a[href*="/groups/"]') || []) {
         if (!link.getClientRects().length) continue
         const name = link.innerText.replace(/\s+/g,' ').trim()
         if (!name || name.length > 300) continue
         const match = /^https:\/\/(?:(?:www|m)\.)?facebook\.com\/groups\/([\w.-]+)\/?(?:[?#].*)?$/i.exec(link.href)
-        if (!match || seen.has(match[1].toLowerCase())) continue
+        if (!match) continue
+        anchor=link
+        if (seen.has(match[1].toLowerCase())) continue
         seen.add(match[1].toLowerCase())
         items.push([name,'https://www.facebook.com/groups/'+match[1]+'/',...visibleMetrics(link,main)])
       }
       const result=await send('batch',items)
       if (!result?.running || stopped) return
       panel.update(result.stats)
-      idle = !items.length && lastY === window.scrollY ? idle+1 : 0
-      if (idle >= 12) {
-        await finish(main ? 'done' : 'error')
+      const scroller=resultsScroller(anchor,main)
+      const now=Date.now()
+      if(scroller!==previous) highWater=-1
+      previous=scroller
+      // A retry moving back to the same position must not reset the timeout.
+      if(items.length || (highWater>=0 && scroller.scrollTop>highWater+1)) {
+        lastProgress=now
+        nextRetry=now+6000
+      }
+      highWater=Math.max(highWater,scroller.scrollTop)
+      if (now-lastProgress >= 75000) {
+        await finish(seen.size ? 'stalled' : 'error')
         return
       }
-      lastY = window.scrollY
-      window.scrollBy(0,Math.round(innerHeight * .95))
-      await new Promise(resolve => setTimeout(resolve,idle ? 1500 : 650))
+      const retry=now>=nextRetry && scroller.scrollTop>0
+      if(retry) nextRetry=now+12000
+      scroller.scrollBy(0,Math.round(scroller.clientHeight*(retry ? -.5 : .65)))
+      await new Promise(resolve => setTimeout(resolve,now-lastProgress>2500 ? 1500 : 1100))
     }
-    await finish('done')
+    await finish('stalled')
   } catch {
     await finish('error')
   } finally {
