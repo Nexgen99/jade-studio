@@ -1352,3 +1352,15 @@ dialog .jt-switch input,.jt-sub input[type=checkbox] { width:17px; height:17px; 
 .ad-column .entry p {max-height:9em;overflow:auto}
 .ad-pending {margin:18px 0}
 @media(max-width:650px){.ad-grid{min-width:1470px}.ad-toolbar #ad-status{flex-basis:100%;order:3}.ad-scroll{scroll-snap-type:x proximity}.ad-column{scroll-snap-align:start}}
+
+.action-scroll{overflow-x:auto;padding-bottom:6px}
+.week.action-week{min-width:892px;grid-template-columns:180px 144px repeat(7,minmax(80px,1fr));gap:1px;background:#30483f;border:1px solid #30483f;border-radius:12px;overflow:hidden}
+.action-week>*{margin:0;border-radius:0;min-width:0}
+.action-week>:is(div,label,strong){display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:5px;background:#11221e;font-size:14px}
+.action-week>:is(strong,div:first-child,label){background:#1d302b;font-weight:600;color:#effaf6}
+.action-week input[type=number]{width:88px;height:36px;padding:4px;text-align:center;font-weight:700;color:var(--jade)}
+.action-week .action-time{width:100%;max-width:92px;height:36px;padding:4px;text-align:center;font:600 15px monospace;color:var(--jade)}
+.action-week input[aria-invalid=true]:not(:focus),.action-week .action-time[aria-invalid=true]:is(:not(:placeholder-shown)){border-color:#e4ab63}
+.action-week input[aria-busy]{opacity:.75}
+.week.action-week .auto-slot{background:#292f30;color:#bbc4c4;font:600 14px monospace;white-space:nowrap}
+.action-week .auto-slot span{font:inherit;color:inherit;letter-spacing:0}

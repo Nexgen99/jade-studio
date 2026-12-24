@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-labelledby="titre desc" font-family="'Segoe UI',system-ui,sans-serif">
+  <title id="titre">Schéma de la grille Publication Facebook de l’Horaire</title>
+  <desc id="desc">Une colonne Nombre d’action et sept jours, du lundi 5 au dimanche 11 janvier. Les quatre compteurs indiquent 39, 0, 0 et 0. Le lundi, la première heure 09:00 donne 09:45, 10:30 et 11:15. Le mercredi, 18:30 donne 19:15, 20:00 et 20:45. Le vendredi, 22:30 donne 23:15, puis 00:00 +1 et 00:45 +1. Les heures calculées sont grisées. Les autres jours sont vides.</desc>
+  <rect width="1120" height="400" rx="16" fill="#152521"/>
+  <text x="28" y="44" font-size="19" font-weight="700" fill="#f0faf6">Janvier 2026</text>
+
+  <rect x="28" y="66" width="1063" height="256" fill="#11221e"/>
+  <rect x="28" y="66" width="1063" height="64" fill="#1d302b"/>
+  <rect x="28" y="130" width="170" height="48" fill="#1d302b"/>
+  <rect x="328" y="178" width="763" height="144" fill="#292f30"/>
+  <rect x="328" y="66" width="109" height="64" fill="#62eabb"/>
+  <path d="M28 66h1063v256H28zM28 130h1063M28 178h1063M28 226h1063M28 274h1063M198 66v256M328 66v256M437 66v256M546 66v256M655 66v256M764 66v256M873 66v256M982 66v256" fill="none" stroke="#30483f"/>
+
+  <g font-size="14" font-weight="600" text-anchor="middle" fill="#effaf6">
+    <text x="263" y="103">Nombre d’action</text>
+    <text x="113" y="159">Publication Facebook</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#c4d4cd">
+    <text x="382" y="92" fill="#08271d">Lun</text><text x="491" y="92">Mar</text><text x="600" y="92">Mer</text><text x="709" y="92">Jeu</text><text x="818" y="92">Ven</text><text x="927" y="92">Sam</text><text x="1036" y="92">Dim</text>
+  </g>
+  <g font-size="16" font-weight="600" text-anchor="middle" fill="#f2f7f5">
+    <text x="382" y="115" fill="#08271d">5</text><text x="491" y="115">6</text><text x="600" y="115">7</text><text x="709" y="115">8</text><text x="818" y="115">9</text><text x="927" y="115">10</text><text x="1036" y="115">11</text>
+  </g>
+
+  <g fill="#0d1d1a" stroke="#3a564e">
+    <rect x="219" y="137" width="88" height="34" rx="9"/><rect x="219" y="185" width="88" height="34" rx="9"/><rect x="219" y="233" width="88" height="34" rx="9"/><rect x="219" y="281" width="88" height="34" rx="9"/>
+    <rect x="337" y="137" width="91" height="34" rx="9"/><rect x="446" y="137" width="91" height="34" rx="9"/><rect x="555" y="137" width="91" height="34" rx="9"/><rect x="664" y="137" width="91" height="34" rx="9"/><rect x="773" y="137" width="91" height="34" rx="9"/><rect x="882" y="137" width="91" height="34" rx="9"/><rect x="991" y="137" width="91" height="34" rx="9"/>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="#62eabb">
+    <text x="263" y="159">39</text><text x="263" y="207">0</text><text x="263" y="255">0</text><text x="263" y="303">0</text>
+  </g>
+  <g font-family="monospace" font-size="15" font-weight="600" text-anchor="middle">
+    <g fill="#62eabb"><text x="382" y="159">09:00</text><text x="600" y="159">18:30</text><text x="818" y="159">22:30</text></g>
+    <g fill="#92aaa2"><text x="491" y="159">--:--</text><text x="709" y="159">--:--</text><text x="927" y="159">--:--</text><text x="1036" y="159">--:--</text></g>
+    <g fill="#bbc4c4">
+      <text x="382" y="207">09:45</text><text x="491" y="207">--:--</text><text x="600" y="207">19:15</text><text x="709" y="207">--:--</text><text x="818" y="207">23:15</text><text x="927" y="207">--:--</text><text x="1036" y="207">--:--</text>
+      <text x="382" y="255">10:30</text><text x="491" y="255">--:--</text><text x="600" y="255">20:00</text><text x="709" y="255">--:--</text><text x="818" y="255">00:00 +1</text><text x="927" y="255">--:--</text><text x="1036" y="255">--:--</text>
+      <text x="382" y="303">11:15</text><text x="491" y="303">--:--</text><text x="600" y="303">20:45</text><text x="709" y="303">--:--</text><text x="818" y="303">00:45 +1</text><text x="927" y="303">--:--</text><text x="1036" y="303">--:--</text>
+    </g>
+  </g>
+
+  <text x="28" y="350" font-size="13" fill="#d8e7e1">Cases vertes : à remplir. Cases grises : calculées toutes les 45 minutes, non modifiables. +1 : le lendemain.</text>
+  <text x="28" y="376" font-size="12.5" fill="#a9c4bc">Schéma simplifié établi d’après l’interface du site, avec des heures fictives. Aucune publication n’est envoyée à Facebook.</text>
+</svg>

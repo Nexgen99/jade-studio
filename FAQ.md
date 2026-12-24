@@ -415,6 +415,36 @@ Choisissez un jour, puis cliquez sur « Ajouter ». Indiquez la date, l’heure,
 
 *Exemple* « Webinaire de lancement » le mardi à 19 h, avec le lien de la salle dans les notes
 
+### Comment noter mes heures de publication Facebook ?
+
+La grille en haut de l’Horaire présente la semaine choisie, du lundi au dimanche.
+
+![Schéma de la grille avec quatre compteurs, les premières heures saisies et les heures suivantes grisées](docs/faq-horaire.svg)
+
+1. Sur la ligne **Publication Facebook**, cliquez sur la case du jour voulu.
+2. Tapez l’heure en **4 chiffres**, de `0000` à `2359`. Par exemple, `0900` devient 09:00.
+3. Les trois heures suivantes se calculent toutes seules, à **45 minutes** d’intervalle. Elles sont grisées et ne se modifient pas.
+
+*Exemple* `2230` le vendredi donne 23:15, puis 00:00 +1 et 00:45 +1. Le **+1** indique que l’heure tombe le lendemain.
+
+L’heure est enregistrée automatiquement dans votre compte, pour cette date seulement. Videz la case pour l’effacer. Utilisez les flèches pour préparer une autre semaine.
+
+> [!IMPORTANT]
+> La grille est un aide-mémoire. Jade Studio ne publie rien sur Facebook et n’envoie pas de rappel à ces heures.
+
+### À quoi servent les quatre nombres d’action ?
+
+Ce sont des compteurs à remplir vous-même. Ils indiquent 39, 0, 0 et 0 au départ. Entrez un nombre entier : il est enregistré automatiquement dans votre compte et reste le même d’une semaine à l’autre. Ces nombres ne changent pas les heures et ne déclenchent aucune action.
+
+### Pourquoi mon heure ou mon nombre est-il refusé ?
+
+| Message | Que faire |
+| --- | --- |
+| « Heure invalide » | Tapez 4 chiffres de `0000` à `2359`. La dernière valeur enregistrée est rétablie. |
+| « Nombre invalide » | Entrez un nombre entier, à partir de 0. |
+| « Enregistrement impossible » | Vérifiez votre connexion et saisissez la valeur de nouveau. |
+| « Horaire indisponible » | Rechargez la page. |
+
 ### Pourquoi mes publications y figurent-elles ?
 
 L’agenda affiche aussi les fiches datées du [Gestionnaire de publications multiréseaux](#gestionnaire-de-publications-multiréseaux), sauf celles à l’état « Ignorée », et les [tâches](#mes-tâches) non terminées qui ont une échéance.

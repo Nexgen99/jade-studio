@@ -46,6 +46,8 @@ def valid_lists(items):
 
 
 def save_workspace(owner, data):
+    if 'actionWeek' in data:
+        return action_schedule(owner, data)
     if 'adMedia' in data:
         return media(owner, data)
     items = data.get('lists')
@@ -77,3 +79,32 @@ def save_workspace(owner, data):
             transaction.set_rollback(True)
             return JsonResponse({'error': 12}, status=400)
     return JsonResponse({'revision': revision + 1, **task_result})
+
+
+def action_schedule(owner, data):
+    import re
+    try:
+        monday = dt.date.fromisoformat(data['actionWeek'])
+        if monday.weekday() or monday.isoformat() != data['actionWeek']:
+            raise ValueError
+        days = [(monday + dt.timedelta(days=i)).isoformat() for i in range(7)]
+    except (TypeError, ValueError, OverflowError):
+        return JsonResponse({}, status=400)
+    keys = ['count'+str(i) for i in range(4)] + days
+    key = data.get('field')
+    if 'field' in data:
+        value = data.get('value')
+        pattern = r'0|[1-9][0-9]{0,8}' if key in keys[:4] else r'(?:[01][0-9]|2[0-3]):[0-5][0-9]|'
+        if key not in keys or not isinstance(value, str) or not re.fullmatch(pattern, value):
+            return JsonResponse({}, status=400)
+    with transaction.atomic(), connection.cursor() as cursor:
+        cursor.execute("CREATE TABLE IF NOT EXISTS jade_action_schedule "
+                       "(owner INTEGER, field TEXT, value TEXT, PRIMARY KEY(owner,field))")
+        if 'field' in data:
+            if value:
+                cursor.execute("INSERT OR REPLACE INTO jade_action_schedule VALUES (%s,%s,%s)", [owner,key,value])
+            else:
+                cursor.execute("DELETE FROM jade_action_schedule WHERE owner=%s AND field=%s", [owner,key])
+        cursor.execute("SELECT field,value FROM jade_action_schedule WHERE owner=%s AND field IN (" +
+                       ','.join(['%s']*len(keys)) + ")", [owner]+keys)
+        return JsonResponse({'schedule':dict(cursor.fetchall())})

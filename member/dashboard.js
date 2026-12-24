@@ -229,6 +229,88 @@ const normalize = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 const empty = () => blank('search', t('Aucun résultat', 'No results', 'Sin resultados'))
 const now = () => new Date()
 const today = () => dateKey(now())
+let scheduleQueue=Promise.resolve()
+function clockValue(raw){
+  const digits=raw.replace(':','')
+  return /^([01]\d|2[0-3])[0-5]\d$/.test(digits)?digits.slice(0,2)+':'+digits.slice(2):null
+}
+function actionWeek(week,monday){
+  const count=t("Nombre d’action","Action count","Número de acciones")
+  const post=t("Publication Facebook","Facebook post","Publicación en Facebook")
+  const counter=i=>`<div><input disabled data-slot="count${i}" id="fb-actions-${i}" type="number" min="0" max="999999999" step="1" value="${i?0:39}" aria-label="${i?i+1:post} · ${count}"></div>`
+  const times=Array.from({length:7},(_,i)=>{
+    const day=shift(monday,i)
+    return `<div><input disabled class="action-time" data-slot="${dateKey(day)}" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="--:--" aria-label="${post} · ${esc(date(day))} · 00:00–23:59"></div>`
+  }).join('')
+  return `<div class="action-scroll"><div class="week action-week" data-monday="${dateKey(monday)}">
+    <div></div><strong>${count}</strong>${week}
+    <label for="fb-actions-0">${post}</label>${counter(0)}${times}
+    ${[1,2,3].map(i=>'<div></div>'+counter(i)+Array.from({length:7},(_,d)=>
+      `<div class="auto-slot"><span data-follow="${dateKey(shift(monday,d))}">--:--</span></div>`).join('')).join('')}
+  </div></div>`
+}
+function bindSchedule(grid){
+  function refreshTimes(field){
+    if(field.type!=='text')return
+    const start=clockValue(field.value)
+    grid.querySelectorAll(`[data-follow="${field.dataset.slot}"]`).forEach((cell,i)=>{
+      if(!start){cell.textContent='--:--';return}
+      const minutes=Number(start.slice(0,2))*60+Number(start.slice(3))+45*(i+1)
+      const pad=n=>String(n).padStart(2,'0')
+      cell.textContent=pad(Math.floor(minutes/60)%24)+':'+pad(minutes%60)+(minutes>=1440?' +1':'')
+    })
+  }
+  const actionWeek=grid.dataset.monday
+  const request=async patch=>{
+    const res=await fetch('/api/save',{method:'POST',keepalive:true,
+      headers:{'Content-Type':'application/json','X-CSRFToken':csrf},
+      body:JSON.stringify({actionWeek,...patch})})
+    if(!res.ok)throw Error()
+    const {schedule}=await res.json()
+    if(!schedule)throw Error()
+    return schedule
+  }
+  scheduleQueue=scheduleQueue.then(async()=>{
+    if(!grid.isConnected)return
+    const saved=await request({})
+    for(const field of grid.querySelectorAll('[data-slot]')){
+      const key=field.dataset.slot
+      let committed=field.value=saved[key]??field.value
+      refreshTimes(field)
+      field.disabled=false
+      field.onfocus=()=>field.select()
+      field.oninput=()=>{
+        const time=field.type==='text'
+        const value=time?(field.value===''?'':clockValue(field.value)):
+          (field.value!==''&&field.validity.valid?String(field.valueAsNumber):null)
+        field.setAttribute('aria-invalid',String(value===null))
+        if(value===null)return
+        field.value=value
+        refreshTimes(field)
+        field.setAttribute('aria-busy','true')
+        scheduleQueue=scheduleQueue.then(async()=>{
+          try{
+            await request({field:key,value})
+            committed=value
+          }catch{
+            if(field.value===value){field.value=committed;refreshTimes(field)}
+            report(t('Enregistrement impossible.','Could not save.','No se pudo guardar.'))
+          }finally{
+            field.removeAttribute('aria-busy')
+          }
+        })
+      }
+      field.onblur=()=>{
+        if(field.getAttribute('aria-invalid')==='true'){
+          field.value=committed
+          refreshTimes(field)
+          field.removeAttribute('aria-invalid')
+          report(field.type==='text'?t('Heure invalide. Tape 4 chiffres de 0000 à 2359.','Enter a valid time from 0000 to 2359.','Escribe una hora válida de 0000 a 2359.'):t('Nombre invalide','Invalid count','Número no válido'))
+        }
+      }
+    }
+  }).catch(()=>report(t('Horaire indisponible. Recharge la page.','Schedule unavailable. Reload.','Horario no disponible. Recarga la página.')))
+}
 function agenda() {
   const monday = shift(activeDate, -((activeDate.getDay() + 6) % 7))
   const events = [
@@ -244,7 +326,7 @@ function agenda() {
   }).join('')
   return `<div class="row month"><strong>${date(activeDate, { month: 'long', year: 'numeric' })}</strong>
  <div class="actions">${btn('prev', 'prev', '', 'square', t('Semaine précédente', 'Previous week', 'Semana anterior'))}<button data-do="today">${t('Aujourd’hui', 'Today', 'Hoy')}</button>${btn('next', 'next', '', 'square', t('Semaine suivante', 'Next week', 'Semana siguiente'))}</div></div>
- <div class="week">${week}</div>
+ ${page==="calendar"?actionWeek(week,monday):`<div class="week">${week}</div>`}
  ${selected.length ? selected.map(([k, i, d, title]) => `<button class="event" data-do="edit-${k}-${i}">${icon(k)}<b>${k === 'posts' ? names.posts : d.slice(11, 16)}</b>${esc(title)}</button>`).join('') : blank('calendar', t('Rien de prévu ce jour-là', 'Nothing planned that day', 'Nada previsto para este día'))}`
 }
 function taskList(limit) {
@@ -567,6 +649,7 @@ function render() {
     page === 'home'
       ? home()
       : (page === 'sales' || page === 'network' ? business() : '') + library(page)
+  if(page==='calendar')bindSchedule(main.querySelector('.action-week'))
   if(page==='ads')entries()
   if (page === 'links') {
     const root = document.createElement('div')
