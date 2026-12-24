@@ -309,7 +309,7 @@ Cliquez sur votre prénom ou votre initiale en haut à droite. Dans **Paramètre
 
 - **Tâches ouvertes** compte les tâches non cochées.
 - **Publications prévues** compte les publications à l’état « Planifiée », à partir d’aujourd’hui.
-- **Publicités enregistrées** compte toutes vos annonces.
+- **Publicités enregistrées** compte toutes vos annonces, y compris celles à répartir.
 - **Invitations en attente** compte les invitations à l’état « Envoyée ».
 
 ### Pourquoi certaines tâches n’apparaissent-elles pas ?
@@ -433,9 +433,17 @@ L’heure inscrite reste la même, sans conversion. Une activité notée à 19 h
 
 ## Créateur de publicités
 
+L’outil présente une semaine type, du lundi au dimanche, avec une publicité par jour au maximum. Le compteur, par exemple **3 / 7**, indique le nombre de jours occupés.
+
+![Schéma de la semaine publicitaire avec trois jours occupés, quatre jours libres et une publicité à répartir](docs/faq-publicites.svg)
+
 ### Comment créer une publicité ?
 
-Indiquez le titre, le format, le prix et le canal. Le lien et le texte sont facultatifs. L’aperçu place votre texte en premier, suivi du produit et du lien.
+1. Sur un jour libre, cliquez sur **Créer une publicité**.
+2. Indiquez le titre, le format, le prix et le canal. Le lien et le texte sont facultatifs.
+3. Vérifiez le **Jour de la semaine**, puis enregistrez. Les jours déjà pris portent la mention « Occupé ».
+
+L’aperçu place votre texte en premier, suivi du produit et du lien.
 
 ```text
 Apprenez à préparer votre premier lancement.
@@ -447,9 +455,30 @@ https://example.com/formation
 
 Il sert à classer l’annonce sous Facebook, Instagram, LinkedIn ou Courriel. Il ne publie rien et ne modifie pas le texte.
 
+### Où sont mes anciennes publicités ?
+
+Sous **À répartir**, au bas de la semaine. Rien n’est effacé. Cliquez sur l’icône de modification, choisissez un jour libre et enregistrez.
+
+### Comment changer ou libérer un jour ?
+
+Pour changer de jour, modifiez la publicité et choisissez un jour libre. Pour libérer un jour, cliquez sur **Libérer le jour**. La publicité est conservée sous « À répartir ».
+
+### Pourquoi ne puis-je pas ajouter une publicité ?
+
+Les sept jours sont occupés. Libérez un jour ou modifiez une publicité existante. Tant que la semaine est complète, « Dupliquer » et « Importer le brouillon local » n’apparaissent pas.
+
 ### Puis-je réutiliser une publicité ?
 
-Oui. « Dupliquer » ouvre une copie à modifier. « Gestionnaire de publications multiréseaux » reprend son contenu dans une publication à planifier.
+Oui. S’il reste un jour libre, « Dupliquer » ouvre une copie à modifier.
+
+### Comment planifier la publication ?
+
+Cliquez sur **Gestionnaire de publications multiréseaux**. Une publication s’ouvre avec le texte et le prochain jour correspondant, que vous pouvez changer avant d’enregistrer.
+
+*Exemple* Un mercredi, une publicité du vendredi propose la date du surlendemain. Une publicité du mercredi propose le jour même.
+
+> [!NOTE]
+> Rien n’est publié automatiquement. La semaine type ne crée pas non plus de publication d’elle-même. Le jour venu, copiez le texte et publiez-le vous-même.
 
 ### L’outil crée-t-il des images ou des campagnes payantes ?
 
@@ -937,6 +966,7 @@ Le site est en développement. N’y inscrivez pas de mots de passe, de numéros
 | Élément | Limite |
 | --- | --- |
 | Titre de l’annonce publique | 90 caractères |
+| Publicités de la semaine type | Une par jour, soit sept |
 | Titre de tâche ou sous-tâche | 240 caractères |
 | Champ court de l’espace membre | 260 caractères |
 | Texte long de l’espace membre | 1 500 caractères |
@@ -1001,7 +1031,7 @@ Vérifiez que le navigateur autorise les données du site et évitez la navigati
 
 ### « Importer le brouillon local » n’apparaît pas
 
-Enregistrez d’abord un brouillon avec un titre depuis l’accueil actif, dans le même navigateur. Un brouillon de l’ancien aperçu `/accueil/` ne convient pas.
+Enregistrez d’abord un brouillon avec un titre depuis l’accueil actif, dans le même navigateur. Un brouillon de l’ancien aperçu `/accueil/` ne convient pas. Vérifiez aussi qu’il reste un jour libre dans le [Créateur de publicités](#créateur-de-publicités).
 
 ### « Active l’extension Jade Studio dans Chrome » s’affiche
 

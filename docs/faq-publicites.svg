@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610" role="img" aria-labelledby="titre desc" font-family="'Segoe UI',system-ui,sans-serif">
+  <title id="titre">Schéma de la semaine publicitaire du Créateur de publicités</title>
+  <desc id="desc">Sept lignes, du lundi au dimanche. Le lundi, le mercredi et le vendredi contiennent chacun une publicité fictive. Les quatre autres jours proposent d’en créer une. Le compteur indique 3 sur 7. Une publicité sans jour figure au bas, sous À répartir.</desc>
+  <rect width="900" height="610" rx="16" fill="#0d1715"/>
+
+  <text x="24" y="46" font-size="19" font-weight="700" fill="#f0faf6">Ma semaine publicitaire</text>
+  <rect x="706" y="36" width="112" height="7" rx="3.5" fill="#2a403a"/><rect x="706" y="36" width="48" height="7" rx="3.5" fill="#62eabb"/>
+  <text x="876" y="45" font-size="14" font-weight="700" text-anchor="end" fill="#62eabb">3 / 7</text>
+  <text x="24" y="74" font-size="13" fill="#bdcec7">Une publicité par jour. La publication reste manuelle.</text>
+
+  <g fill="#10201c" stroke="#2a403a">
+    <rect x="24" y="92" width="852" height="46" rx="12"/><rect x="24" y="146" width="852" height="46" rx="12"/><rect x="24" y="200" width="852" height="46" rx="12" stroke="#62eabb"/><rect x="24" y="254" width="852" height="46" rx="12"/><rect x="24" y="308" width="852" height="46" rx="12"/><rect x="24" y="362" width="852" height="46" rx="12"/><rect x="24" y="416" width="852" height="46" rx="12"/>
+  </g>
+  <rect x="25" y="201" width="150" height="44" rx="11" fill="#194235"/>
+  <g font-size="14" font-weight="600" fill="#f0faf6">
+    <text x="40" y="120">Lundi</text><text x="40" y="174">Mardi</text><text x="40" y="228">Mercredi</text><text x="40" y="282">Jeudi</text><text x="40" y="336">Vendredi</text><text x="40" y="390">Samedi</text><text x="40" y="444">Dimanche</text>
+  </g>
+  <text x="108" y="228" font-size="11" fill="#62eabb">Aujourd’hui</text>
+
+  <g font-size="14" font-weight="600" fill="#f0faf6">
+    <text x="192" y="120">Atelier photo</text><text x="192" y="228">Guide de retouche</text><text x="192" y="336">Modèles d’affiches</text>
+  </g>
+  <g font-size="13" fill="#a2b7b1">
+    <text x="192" y="174">+ Créer une publicité</text><text x="192" y="282">+ Créer une publicité</text><text x="192" y="390">+ Créer une publicité</text><text x="192" y="444">+ Créer une publicité</text>
+  </g>
+  <g fill="#21493f">
+    <rect x="378" y="104" width="88" height="22" rx="7"/><rect x="378" y="212" width="88" height="22" rx="7"/><rect x="378" y="320" width="88" height="22" rx="7"/><rect x="378" y="522" width="88" height="22" rx="7"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#62eabb">
+    <text x="422" y="119">Facebook</text><text x="422" y="227">Instagram</text><text x="422" y="335">LinkedIn</text><text x="422" y="537">Courriel</text>
+  </g>
+  <g font-size="12" font-weight="600" fill="#62eabb">
+    <text x="490" y="119">Gestionnaire de publications…</text><text x="690" y="119">Libérer le jour</text><text x="804" y="119">Dupliquer</text>
+    <text x="490" y="227">Gestionnaire de publications…</text><text x="690" y="227">Libérer le jour</text><text x="804" y="227">Dupliquer</text>
+    <text x="490" y="335">Gestionnaire de publications…</text><text x="690" y="335">Libérer le jour</text><text x="804" y="335">Dupliquer</text>
+    <text x="490" y="537">Gestionnaire de publications…</text><text x="804" y="537">Dupliquer</text>
+  </g>
+
+  <text x="24" y="494" font-size="15" font-weight="600" fill="#f0faf6">À répartir · 1</text>
+  <rect x="24" y="510" width="852" height="46" rx="12" fill="none" stroke="#547568" stroke-dasharray="5 4"/>
+  <text x="40" y="538" font-size="14" font-weight="600" fill="#f0faf6">Balado sur la lumière naturelle</text>
+
+  <text x="24" y="588" font-size="12.5" fill="#a9c4bc">Schéma simplifié établi d’après l’interface du site, avec des publicités fictives.</text>
+</svg>
