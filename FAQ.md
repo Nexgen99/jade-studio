@@ -283,7 +283,7 @@ Cliquez sur le titre d’une section pour la réduire ou l’ouvrir. Ces choix r
 
 ### Comment retrouver un élément enregistré ?
 
-Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance, sauf dans Mes tâches, où les accents comptent.
+Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance, sauf dans Mes tâches, où les accents comptent. Le Créateur de publicités n’a pas de recherche, car toute la semaine est affichée.
 
 ### Comment modifier, copier ou supprimer un élément ?
 
@@ -433,17 +433,43 @@ L’heure inscrite reste la même, sans conversion. Une activité notée à 19 h
 
 ## Créateur de publicités
 
-L’outil présente une semaine type, du lundi au dimanche, avec une publicité par jour au maximum. Le compteur, par exemple **3 / 7**, indique le nombre de jours occupés.
+L’outil présente une semaine type en sept colonnes, du lundi au dimanche, avec une publicité par jour au maximum. Le compteur, par exemple **3 / 7**, indique le nombre de jours occupés.
 
-![Schéma de la semaine publicitaire avec trois jours occupés, quatre jours libres et une publicité à répartir](docs/faq-publicites.svg)
+![Schéma de la grille du lundi au dimanche avec trois publicités fictives, leur image, leur texte et leur profil](docs/faq-publicites.svg)
 
-### Comment créer une publicité ?
+### Comment préparer la publicité d’un jour ?
 
-1. Sur un jour libre, cliquez sur **Créer une publicité**.
-2. Indiquez le titre, le format, le prix et le canal. Le lien et le texte sont facultatifs.
-3. Vérifiez le **Jour de la semaine**, puis enregistrez. Les jours déjà pris portent la mention « Occupé ».
+1. Dans la colonne du jour, cliquez sur **Importer** et choisissez une image.
+2. Écrivez votre texte sous l’aperçu.
+3. Choisissez un profil dans **Poster en tant que**.
+4. Cliquez sur **Enregistrer**, au-dessus de la grille. Tous les jours modifiés sont enregistrés ensemble.
 
-L’aperçu place votre texte en premier, suivi du produit et du lien.
+L’image, le texte et le profil sont facultatifs. Sur un petit écran, faites défiler la grille vers la droite pour voir les autres jours.
+
+### Quelles images puis-je importer ?
+
+Les fichiers JPG, PNG et WebP de 12 Mo au maximum. L’aperçu est carré et montre l’image entière, sans la recadrer. Jade Studio en conserve une copie WebP réduite, de 1 440 pixels au plus, dans votre compte. Gardez votre fichier d’origine.
+
+Pour enlever une image, cliquez sur **×**, puis sur **Enregistrer**.
+
+### Comment remplir la liste « Poster en tant que » ?
+
+1. Installez l’[extension](#comment-installer-lextension-) **0.0.15** et ouvrez Facebook dans le même navigateur.
+2. Cliquez sur **Actualiser les profils** et attendez la fin de la lecture.
+3. Choisissez un profil ou une Page pour chaque jour, puis enregistrez.
+
+Deux profils du même nom ne peuvent pas être choisis, car rien ne permet de les distinguer. Un nom déjà enregistré reste affiché même si Facebook est fermé.
+
+> [!IMPORTANT]
+> Ce choix est un aide-mémoire. Il ne change pas le compte actif sur Facebook et ne publie rien. Pour changer de profil, utilisez [Liaison Facebook](#comment-changer-de-profil-facebook-).
+
+### Que se passe-t-il si je quitte sans enregistrer ?
+
+La mention « Modifications non enregistrées » s’affiche. Jade Studio vous demande d’enregistrer avant d’ouvrir un autre outil, et le navigateur vous avertit si vous fermez la page. **Annuler** retire les changements après une confirmation.
+
+### Comment ajouter un prix, un lien ou un canal ?
+
+Sous un jour enregistré, ouvrez **Options**, puis cliquez sur l’icône de modification. Le prix et le lien sont facultatifs. Avec un prix, le texte copié ressemble à ceci.
 
 ```text
 Apprenez à préparer votre premier lancement.
@@ -451,29 +477,31 @@ Formation · Vendre en ligne · 49,99 $
 https://example.com/formation
 ```
 
+Sans prix, seuls le texte et le lien sont copiés. L’image n’est jamais copiée avec le texte.
+
 ### À quoi sert le canal ?
 
 Il sert à classer l’annonce sous Facebook, Instagram, LinkedIn ou Courriel. Il ne publie rien et ne modifie pas le texte.
 
 ### Où sont mes anciennes publicités ?
 
-Sous **À répartir**, au bas de la semaine. Rien n’est effacé. Cliquez sur l’icône de modification, choisissez un jour libre et enregistrez.
+Celles qui avaient un jour figurent dans leur colonne. Les autres sont sous **À répartir**, au bas de la grille. Rien n’est effacé. Cliquez sur l’icône de modification, choisissez un jour libre et enregistrez.
 
 ### Comment changer ou libérer un jour ?
 
-Pour changer de jour, modifiez la publicité et choisissez un jour libre. Pour libérer un jour, cliquez sur **Libérer le jour**. La publicité est conservée sous « À répartir ».
+Ouvrez **Options** sous le jour. Pour changer de jour, modifiez la publicité et choisissez un jour libre. Les jours pris portent la mention « Occupé ». Pour libérer un jour, cliquez sur **Libérer le jour**. La publicité est conservée sous « À répartir ».
 
-### Pourquoi ne puis-je pas ajouter une publicité ?
+### Pourquoi « Dupliquer » n’apparaît-il pas ?
 
-Les sept jours sont occupés. Libérez un jour ou modifiez une publicité existante. Tant que la semaine est complète, « Dupliquer » et « Importer le brouillon local » n’apparaissent pas.
+Les sept jours sont occupés. Libérez un jour pour retrouver « Dupliquer » et « Importer le brouillon local ».
 
 ### Puis-je réutiliser une publicité ?
 
-Oui. S’il reste un jour libre, « Dupliquer » ouvre une copie à modifier.
+Oui. S’il reste un jour libre, « Dupliquer » ouvre une copie à modifier. L’image et le profil ne sont pas repris dans la copie.
 
 ### Comment planifier la publication ?
 
-Cliquez sur **Gestionnaire de publications multiréseaux**. Une publication s’ouvre avec le texte et le prochain jour correspondant, que vous pouvez changer avant d’enregistrer.
+Dans **Options**, cliquez sur **Gestionnaire de publications multiréseaux**. Une publication s’ouvre avec le texte et le prochain jour correspondant, que vous pouvez changer avant d’enregistrer. L’image et le profil n’y sont pas repris.
 
 *Exemple* Un mercredi, une publicité du vendredi propose la date du surlendemain. Une publicité du mercredi propose le jour même.
 
@@ -482,7 +510,7 @@ Cliquez sur **Gestionnaire de publications multiréseaux**. Une publication s’
 
 ### L’outil crée-t-il des images ou des campagnes payantes ?
 
-Non. Il prépare seulement du texte à copier.
+Non. Il conserve les images que vous importez et prépare du texte à copier.
 
 [↑ Retour au sommaire](#sommaire)
 
@@ -525,9 +553,9 @@ Cet outil recherche des groupes par mot-clé, les classe par note et répartit v
 
 ### Comment installer l’extension ?
 
-La version actuelle est l’extension **0.0.14**, avec le module Groupes Facebook **0.0.10** et le module Liaison Facebook **0.0.6**. Elle demande Chrome 106 ou plus récent, sur ordinateur.
+La version actuelle est l’extension **0.0.15**, avec le module Groupes Facebook **0.0.10** et le module Liaison Facebook **0.0.7**. Elle demande Chrome 106 ou plus récent, sur ordinateur.
 
-1. Téléchargez [Jade-Studio-0.0.14.zip](https://dev.jade-studio.ca/Jade-Studio-0.0.14.zip) et décompressez-le dans un dossier que vous conserverez.
+1. Téléchargez [Jade-Studio-0.0.15.zip](https://dev.jade-studio.ca/Jade-Studio-0.0.15.zip) et décompressez-le dans un dossier que vous conserverez.
 2. Ouvrez `chrome://extensions` et activez le **Mode développeur**.
 3. Cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier.
 4. Rechargez l’espace membre.
@@ -967,6 +995,7 @@ Le site est en développement. N’y inscrivez pas de mots de passe, de numéros
 | --- | --- |
 | Titre de l’annonce publique | 90 caractères |
 | Publicités de la semaine type | Une par jour, soit sept |
+| Image d’une publicité | JPG, PNG ou WebP, 12 Mo |
 | Titre de tâche ou sous-tâche | 240 caractères |
 | Champ court de l’espace membre | 260 caractères |
 | Texte long de l’espace membre | 1 500 caractères |
@@ -1032,6 +1061,14 @@ Vérifiez que le navigateur autorise les données du site et évitez la navigati
 ### « Importer le brouillon local » n’apparaît pas
 
 Enregistrez d’abord un brouillon avec un titre depuis l’accueil actif, dans le même navigateur. Un brouillon de l’ancien aperçu `/accueil/` ne convient pas. Vérifiez aussi qu’il reste un jour libre dans le [Créateur de publicités](#créateur-de-publicités).
+
+### « Import impossible » s’affiche dans le Créateur de publicités
+
+Vérifiez que l’image est un fichier JPG, PNG ou WebP de 12 Mo au maximum et que vous êtes connecté à Internet, puis réessayez.
+
+### « Aucun profil reçu » ou « Vérifie la liaison Facebook » s’affiche
+
+Vérifiez que l’extension 0.0.15 est installée et que le bouton **Facebook** indique « Facebook détecté ». Rechargez l’espace membre, puis cliquez de nouveau sur **Actualiser les profils**.
 
 ### « Active l’extension Jade Studio dans Chrome » s’affiche
 

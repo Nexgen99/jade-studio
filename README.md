@@ -53,9 +53,9 @@ Jade Studio est en développement. Chaque composant a sa propre version.
 | Composant | Version |
 | --- | --- |
 | Site | 0.0.4 |
-| Extension Jade Studio pour Chrome | [0.0.14](https://dev.jade-studio.ca/Jade-Studio-0.0.14.zip) |
+| Extension Jade Studio pour Chrome | [0.0.15](https://dev.jade-studio.ca/Jade-Studio-0.0.15.zip) |
 | Module Groupes Facebook de l’extension | 0.0.10 |
-| Module Liaison Facebook de l’extension | 0.0.6 |
+| Module Liaison Facebook de l’extension | 0.0.7 |
 
 | Adresse | Contenu |
 | --- | --- |
@@ -88,7 +88,7 @@ Voici comment préparer la promotion d’une formation à 100 $ depuis l’espac
 1. Dans **Mes produits**, ajoutez la formation, son prix et son lien.
 2. Dans **Liens UTM et QR**, créez un lien avec la source `instagram` et le canal `social`.
 3. Depuis ce lien, cliquez sur **Créateur de publicités**. Le lien de campagne est repris dans l’annonce, qu’il reste à compléter.
-4. Depuis l’annonce enregistrée, cliquez sur **Gestionnaire de publications multiréseaux** et choisissez une date.
+4. Dans la colonne du jour choisi, ouvrez **Options**, cliquez sur **Gestionnaire de publications multiréseaux** et choisissez une date.
 5. Le jour venu, copiez le texte et publiez-le vous-même. Passez ensuite la fiche à l’état « Publiée ».
 6. Depuis la fiche produit, ouvrez **Plans de rémunération**. Avec les taux proposés de 20 %, 5 % et 2 %, il reste 73 $ au vendeur avant taxes et frais.
 7. Après une vente, inscrivez-la dans **Ventes** avec sa référence de commande.
@@ -133,7 +133,7 @@ Un lien court conserve la destination choisie à sa création. Pour arrêter les
 
 | Outil | Utilité | Aide |
 | --- | --- | --- |
-| Créateur de publicités | Préparer, dupliquer et copier des annonces | [Voir](FAQ.md#créateur-de-publicités) |
+| Créateur de publicités | Préparer une image, un texte et un profil par jour, du lundi au dimanche | [Voir](FAQ.md#créateur-de-publicités) |
 | Gestionnaire de publications multiréseaux | Planifier des textes et suivre leur état, avec répétition possible sur quatre semaines | [Voir](FAQ.md#gestionnaire-de-publications-multiréseaux) |
 | Groupes Facebook | Rechercher, noter et répartir des groupes sur la semaine | [Voir](FAQ.md#groupes-facebook) |
 | Tags | Classer des mots-clés et copier ceux qui sont affichés | [Voir](FAQ.md#tags) |
