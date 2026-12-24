@@ -1,3 +1,4 @@
+import {mountFacebook} from './facebook.js'
 import { setupMenu } from './sidebar.js'
 import { taskDesk,task,preferences,readPreferences,order,pack,unpack } from './tasks.js'
 let taskPrefs={}
@@ -179,6 +180,7 @@ function init() {
   $('.demo').textContent = member
   $('.profile b').textContent = Array.from(member)[0].toUpperCase()
   accountMenu()
+  mountFacebook(popup,report)
   if (!location.hash && landing() !== 'home') history.replaceState(null, '', '#' + landing())
   window.addEventListener('hashchange', navigate)
   navigate()
@@ -467,6 +469,24 @@ function description(k, r) {
         .join('\n')
   }
 }
+const adDays=Array.from({length:7},(_,i)=>date(new Date(2024,0,i+1),{weekday:'long'}))
+const adDay=r=>/^ad-day:[0-6]$/.test(r?.[6])?Number(r[6].slice(-1)):-1
+const adToday=()=> (now().getDay()+6)%7
+const availableDays=index=>adDays.map((_,d)=>d).filter(d=>!rows('ads').some((r,i)=>i!==index&&adDay(r)===d))
+const fullWeek=t('Chaque jour a déjà sa publicité. Modifie une publicité ou libère un jour.','All seven days have an ad. Edit an ad or free a day.','Cada día ya tiene un anuncio. Edita uno o libera un día.')
+function adWeek(filtered,card,query){
+  const pending=filtered.filter(({r})=>adDay(r)<0)
+  const html=adDays.map((day,d)=>{
+    const item=filtered.find(({r})=>adDay(r)===d)
+    if(query&&!item)return ''
+    const isToday=d===adToday()
+    return `<section class="ad-slot ${isToday?'ad-today':''} ${item?'ad-filled':''}">
+      <div class="ad-weekday"><h3>${day}</h3>${isToday?'<small>'+t('Aujourd’hui','Today','Hoy')+'</small>':''}</div>
+      ${item?card(item):btn('compose-ads-'+d,'plus',t('Créer une publicité','Create an ad','Crear anuncio'),'ad-create',add+' · '+day)}
+    </section>`
+  }).join('')
+  return html+(pending.length?`<h3 class="ad-pending">${t('À répartir','Unassigned','Sin asignar')} · ${pending.length}</h3>`+pending.map(card).join(''):'')||empty()
+}
 function entries() {
   const k = page
   const query = normalize($('#filter').value)
@@ -476,13 +496,11 @@ function entries() {
     .filter(
       ({ r }) =>
         (!selectedSales || selectedSales.has(r)) &&
-        normalize(r.join(' ') + ' ' + statusName(k, r)).includes(query),
+        normalize((k==='ads'?r.slice(0,6).join(' ')+' '+(adDays[adDay(r)]||''):r.join(' ')) + ' ' + statusName(k, r)).includes(query),
     )
   if (k === 'tags') $('#copyTags').disabled = !filtered.length
   const action = (id, i, ic, label) => btn(id + '-' + k + '-' + i, ic, '', 'square', label)
-  $('#entries').innerHTML =
-    filtered
-      .map(({ r, i }) => {
+  const card=({ r, i }) => {
         const label = k === 'calendar' ? r[1] : r[0]
         const status = statusName(k, r)
         const tag =
@@ -501,10 +519,15 @@ function entries() {
   ${['products', 'links'].includes(k) ? btn('promote-' + k + '-' + i, 'ads', names.ads) : ''}
   ${k === 'products' ? btn('simulate-products-' + i, 'plans', names.plans) : ''}
   ${k === 'ads' ? btn('schedule-ads-' + i, 'calendar', names.posts) : ''}
-  ${['ads', 'plans'].includes(k) ? btn('duplicate-' + k + '-' + i, 'copy', t('Dupliquer', 'Duplicate', 'Duplicar')) : ''}
+  ${k==='ads'&&adDay(r)>=0?btn('release-ads-'+i,'calendar',t('Libérer le jour','Free up day','Liberar día')):''}
+  ${(k==='plans'||k==='ads'&&availableDays().length) ? btn('duplicate-' + k + '-' + i, 'copy', t('Dupliquer', 'Duplicate', 'Duplicar')) : ''}
   </div></article>`
-      })
-      .join('') ||
+      }
+  if(k==='ads'){
+    $('#entries').innerHTML=adWeek(filtered,card,query)
+    return
+  }
+  $('#entries').innerHTML=filtered.map(card).join('') ||
     (query
       ? empty()
       : blank(k, t('Aucun élément enregistré', 'No saved entries', 'Sin elementos guardados')))
@@ -518,13 +541,23 @@ function readDraft() {
 }
 function library(k) {
   const filter = t('Rechercher…', 'Search…', 'Buscar…')
+  if(k==='ads'){
+    const count=7-availableDays().length
+    return `<section class="panel ad-board">
+      <div class="row"><h2>${t('Ma semaine publicitaire','My weekly ads','Mis anuncios semanales')}</h2>
+      <div class="ad-progress"><progress max="7" value="${count}" aria-label="${names.ads}"></progress><b>${count} / 7</b></div></div>
+      <p>${t('Une publicité par jour. La publication reste manuelle.','One ad per day. Publish manually.','Un anuncio por día. La publicación es manual.')}</p>
+      <div class="actions filters"><input type="search" id="filter" placeholder="${filter}" aria-label="${filter}">
+      ${count<7&&readDraft()?.title?btn('import','plus',t('Importer le brouillon local','Import local draft','Importar borrador local'),'secondary'):''}</div>
+      <div id="entries"></div></section>`
+  }
   return `${k === 'calendar' ? `<section class="panel agenda">${agenda()}</section>` : ''}
  <section class="panel"><div class="row"><h2>${names[k]} <span class="count">${rows(k).length}</span></h2>${plus(k)}</div>
  <p>${notes[k] || t('Ces éléments restent dans ton compte. Aucun envoi externe.', 'Saved in your account. No external messages sent.', 'Guardado en tu cuenta. Sin envíos externos.')}</p>
  ${k === 'invites' ? `<div class="summary">${inviteStates.map((s, i) => `<span>${s} <b>${rows(k).filter((r) => Number(r[5] || 0) === i).length}</b></span>`).join('')}</div>` : ''}
  <div class="actions filters"><input type="search" id="filter" placeholder="${filter}" aria-label="${filter}">
  ${k === 'tags' ? `<button class="secondary" id="copyTags" data-do="copyTags">${copy} · ${names.tags}</button>` : ''}
- ${k === 'ads' && readDraft()?.title ? btn('import', 'plus', t('Importer le brouillon local', 'Import local draft', 'Importar borrador local'), 'secondary') : ''}</div>
+ </div>
  <div id="entries"></div></section>`
 }
 const board = groupBoard({ main, commit, rows, popup, btn, report })
@@ -587,8 +620,17 @@ function controls(k, r) {
     })
     .join('')
 }
-function editor(k, index = -1, initial = [], imported = false) {
+function editor(k, index = -1, initial = [], imported = false, preferredDay=-1) {
   const original = rows(k)[index]
+  let dayControl=''
+  if(k==='ads'){
+    const free=availableDays(index)
+    if(!free.length)return report(fullWeek)
+    const chosen=original?adDay(original):preferredDay
+    const selected=free.includes(chosen)?chosen:free.includes(adToday())?adToday():free[0]
+    dayControl=`<label>${t('Jour de la semaine','Day of the week','Día de la semana')} *
+      <select name="adDay" required>${adDays.map((day,d)=>`<option value="${d}" ${free.includes(d)?'':'disabled'} ${selected===d?'selected':''}>${day}${free.includes(d)?'':' · '+t('Occupé','Taken','Ocupado')}</option>`).join('')}</select></label>`
+  }
   const r = original || initial
   if (!r.length && k === 'sales') r.push('', '', today())
   if (!r.length && k === 'calendar') r.push(dateKey(activeDate) + 'T09:00')
@@ -598,6 +640,7 @@ function editor(k, index = -1, initial = [], imported = false) {
   popup(
     names[k],
     `<form id="editor">
+ ${dayControl}
  ${controls(k, r)}
  ${k==='groups' ? `<label>${easeLabel} (%)<input name="ease" type="number" min="0" max="100" step="1" value="${esc(r[10]??'')}"></label>` : ''}
  ${repeated ? `<label class="repeat"><input type="checkbox" id="repeat">${t('Répéter sur 4 semaines', 'Repeat for 4 weeks', 'Repetir 4 semanas')}</label>` : ''}
@@ -707,6 +750,14 @@ function editor(k, index = -1, initial = [], imported = false) {
     error.textContent = affiliateErrors(k, v, index)
     if (error.textContent) return
     if (original) v.push(...original.slice(fields[k].length))
+    if(k==='ads'){
+      const day=Number(form.elements.adDay.value)
+      if(!availableDays(index).includes(day)){
+        error.textContent=t('Choisis un jour libre.','Choose an available day.','Elige un día libre.')
+        return
+      }
+      v[6]='ad-day:'+day
+    }
     if(k==='messages' && !v[2])v[2]=new Date().toISOString()
     if(k==='groups'){
       v[9] ??= 'untreated'
@@ -811,6 +862,12 @@ document.addEventListener('click', (e) => {
   const i = Number(id),
     r = keys.includes(k) ? rows(k)[i] : null
   switch (action) {
+    case 'compose':
+      editor('ads',-1,[],false,i)
+      break
+    case 'release':
+      if(k==='ads'&&adDay(r)>=0)commit(k,list=>{list[i][6]=''})
+      break
     case 'track':
       if (page === 'links' && r) startTracking(r)
       break
@@ -901,7 +958,7 @@ document.addEventListener('click', (e) => {
       editor('plans', -1, [r[0], r[2], '3', '20', '5', '2', '1', '1'])
       break
     case 'schedule':
-      editor('posts', -1, [r[0], adText(r), today(), '1'])
+      editor('posts', -1, [r[0], adText(r), adDay(r)<0?today():dateKey(shift(now(),(adDay(r)-adToday()+7)%7)), '1'])
       break
     case 'resolve':
       commit(k, (a) => {

@@ -26,6 +26,7 @@ def valid_lists(items):
     for index, group in enumerate(items):
         if not isinstance(group, list):
             return False
+        ad_days = set()
         for row in group:
             if not isinstance(row, list) or not row:
                 return False
@@ -35,6 +36,11 @@ def valid_lists(items):
                 return False
             if index == 10 and not row[1].lower().startswith(('https://', 'http://')):
                 return False
+            if index == 9 and len(row) > 6 and row[6].startswith('ad-day:'):
+                day = row[6][7:]
+                if len(day) != 1 or day not in '0123456' or day in ad_days:
+                    return False
+                ad_days.add(day)
     return True
 
 
