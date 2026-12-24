@@ -28,7 +28,7 @@
   document.addEventListener('click',async e=>{
     if(!e.isTrusted||pending)return
     const button=e.target.closest?.('dialog[open] #jf-details button[data-jf-switch]')
-    if(!button&&!e.target.closest?.('#jf-link,#jf-refresh'))return
+    if(!button&&!e.target.closest?.('#jf-link,#jf-refresh,#ad-profiles'))return
     const msg={module:'connection',type:'directory'}
     if(button){
       const target=rows[Number(button.dataset.jfSwitch)]

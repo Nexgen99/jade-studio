@@ -2,6 +2,7 @@
 import json
 import datetime as dt
 import sqlite3
+from ad_media import media, sync_images
 from task_rules import apply as apply_task_rules, MARK
 from django.db import connection, transaction
 from django.http import JsonResponse
@@ -45,6 +46,8 @@ def valid_lists(items):
 
 
 def save_workspace(owner, data):
+    if 'adMedia' in data:
+        return media(owner, data)
     items = data.get('lists')
     revision = data.get('revision')
     if type(revision) is not int or revision < 0 or not valid_lists(items):
@@ -70,4 +73,7 @@ def save_workspace(owner, data):
                        [json.dumps(items, ensure_ascii=False), owner, revision])
         if not cursor.rowcount:
             return JsonResponse({'error': 12}, status=409)
+        if len(items)>9 and not sync_images(cursor, owner, items[9]):
+            transaction.set_rollback(True)
+            return JsonResponse({'error': 12}, status=400)
     return JsonResponse({'revision': revision + 1, **task_result})

@@ -42,7 +42,7 @@ const strings = ({
   en:['Facebook connection','Facebook detected','Sign in again','Open Facebook','Check session'],
   es:['Conexión con Facebook','Facebook detectado','Volver a iniciar sesión','Abrir Facebook','Verificar sesión']
 })[document.documentElement.lang]
-connection.innerHTML = jadeIcons.links + '<span>'+strings[0]+'<output></output></span><small>0.0.6</small>'
+connection.innerHTML = jadeIcons.links + '<span>'+strings[0]+'<output></output></span><small>0.0.7</small>'
 el('installed').append(connection)
 async function refresh() {
   const output=connection.querySelector('output')

@@ -1,7 +1,7 @@
 import {t,esc,locale} from './catalog.js'
 import {icon} from './icons.js?v=account1'
 
-export const extensionZip='/Jade-Studio-0.0.14.zip'
+export const extensionZip='/Jade-Studio-0.0.15.zip'
 const title=t('Liaison Facebook','Facebook connection','Conexión con Facebook')
 export const states=Object.freeze({
   ready:t('Facebook détecté','Facebook detected','Facebook detectado'),
@@ -28,13 +28,19 @@ const events={
 const time=n=>new Date(n).toLocaleString(locale,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
 let current={state:'missing',history:[]}
 const subscribers=new Set()
+let profiles=[]
 export const connection={
+  get profiles(){return profiles},
   get snapshot(){return current},
   refresh(){window.dispatchEvent(new Event('jade:connection:check'))},
   subscribe(fn){subscribers.add(fn);fn(current);return ()=>subscribers.delete(fn)}
 }
 function publish(data){
   if(!Object.hasOwn(states,data?.state))return
+  if(data.state!=='ready'&&profiles.length){
+    profiles=[]
+    window.dispatchEvent(new Event('jade:profiles'))
+  }
   const history=Array.isArray(data.history)?data.history.filter(e=>Number.isFinite(e?.at) && typeof e.event==='string').slice(0,30):[]
   current=Object.freeze({state:data.state,name:data.state==='ready'?String(data.name||'').slice(0,80):'',
     version:String(data.version||'').slice(0,20),history,at:Date.now()})
@@ -60,6 +66,10 @@ export function mountFacebook(popup,report){
     paint()
   }
   window.addEventListener('jade:connection:directory',e=>{
+    if(current.state==='ready'&&Array.isArray(e.detail?.rows)){
+      profiles=e.detail.rows.filter(row=>typeof row?.name==='string'&&row.name.length<=100)
+    }
+    window.dispatchEvent(new Event('jade:profiles'))
     if(!loading||current.state!=='ready')return
     clearTimeout(timeout)
     loading=switching=false
@@ -128,7 +138,7 @@ export function mountFacebook(popup,report){
     popup(title,`<div id="jf-details"></div><div class="actions jf-actions">
     <button type="button" class="secondary" id="jf-refresh">${t('Actualiser','Refresh','Actualizar')}</button>
     <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-    <a href="${extensionZip}" download>${t('Extension','Extension','Extensión')} 0.0.14</a></div>`)
+    <a href="${extensionZip}" download>${t('Extension','Extension','Extensión')} 0.0.15</a></div>`)
     document.querySelector('#jf-refresh').onclick=request
     paint()
     request()

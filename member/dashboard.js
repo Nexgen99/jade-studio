@@ -1,3 +1,4 @@
+import {adPlanner,adGrid,adToolbar,adDirty,warning as adWarning} from './ad-planner.js'
 import {mountFacebook} from './facebook.js'
 import { setupMenu } from './sidebar.js'
 import { taskDesk,task,preferences,readPreferences,order,pack,unpack } from './tasks.js'
@@ -189,6 +190,7 @@ function navigate() {
   if (dialog.open) dialog.close()
   drawer(false)
   const next = location.hash.slice(1)
+  if(page==='ads'&&next!=='ads'&&adDirty()){history.replaceState(null,'','#ads');report(adWarning);return}
   page = (next === 'administration' && administrator) || Object.hasOwn(names, next) ? next : 'home'
   if (next === 'administration' && !administrator) history.replaceState(null, '', '#home')
   markCurrent()
@@ -474,22 +476,9 @@ const adDay=r=>/^ad-day:[0-6]$/.test(r?.[6])?Number(r[6].slice(-1)):-1
 const adToday=()=> (now().getDay()+6)%7
 const availableDays=index=>adDays.map((_,d)=>d).filter(d=>!rows('ads').some((r,i)=>i!==index&&adDay(r)===d))
 const fullWeek=t('Chaque jour a déjà sa publicité. Modifie une publicité ou libère un jour.','All seven days have an ad. Edit an ad or free a day.','Cada día ya tiene un anuncio. Edita uno o libera un día.')
-function adWeek(filtered,card,query){
-  const pending=filtered.filter(({r})=>adDay(r)<0)
-  const html=adDays.map((day,d)=>{
-    const item=filtered.find(({r})=>adDay(r)===d)
-    if(query&&!item)return ''
-    const isToday=d===adToday()
-    return `<section class="ad-slot ${isToday?'ad-today':''} ${item?'ad-filled':''}">
-      <div class="ad-weekday"><h3>${day}</h3>${isToday?'<small>'+t('Aujourd’hui','Today','Hoy')+'</small>':''}</div>
-      ${item?card(item):btn('compose-ads-'+d,'plus',t('Créer une publicité','Create an ad','Crear anuncio'),'ad-create',add+' · '+day)}
-    </section>`
-  }).join('')
-  return html+(pending.length?`<h3 class="ad-pending">${t('À répartir','Unassigned','Sin asignar')} · ${pending.length}</h3>`+pending.map(card).join(''):'')||empty()
-}
 function entries() {
   const k = page
-  const query = normalize($('#filter').value)
+  const query = normalize($('#filter')?.value||'')
   const selectedSales = k === 'sales' ? new Set(periodSales()) : null
   const filtered = rows(k)
     .map((r, i) => ({ r, i }))
@@ -524,7 +513,8 @@ function entries() {
   </div></article>`
       }
   if(k==='ads'){
-    $('#entries').innerHTML=adWeek(filtered,card,query)
+    $('#entries').innerHTML=adGrid(adDays,adToday(),rows('ads'),adDay,card)
+    adPlanner({days:adDays,dayOf:adDay,rows,commit,csrf,report})
     return
   }
   $('#entries').innerHTML=filtered.map(card).join('') ||
@@ -546,9 +536,7 @@ function library(k) {
     return `<section class="panel ad-board">
       <div class="row"><h2>${t('Ma semaine publicitaire','My weekly ads','Mis anuncios semanales')}</h2>
       <div class="ad-progress"><progress max="7" value="${count}" aria-label="${names.ads}"></progress><b>${count} / 7</b></div></div>
-      <p>${t('Une publicité par jour. La publication reste manuelle.','One ad per day. Publish manually.','Un anuncio por día. La publicación es manual.')}</p>
-      <div class="actions filters"><input type="search" id="filter" placeholder="${filter}" aria-label="${filter}">
-      ${count<7&&readDraft()?.title?btn('import','plus',t('Importer le brouillon local','Import local draft','Importar borrador local'),'secondary'):''}</div>
+      ${adToolbar()}<div class="actions">      ${count<7&&readDraft()?.title?btn('import','plus',t('Importer le brouillon local','Import local draft','Importar borrador local'),'secondary'):''}</div>
       <div id="entries"></div></section>`
   }
   return `${k === 'calendar' ? `<section class="panel agenda">${agenda()}</section>` : ''}
@@ -579,6 +567,7 @@ function render() {
     page === 'home'
       ? home()
       : (page === 'sales' || page === 'network' ? business() : '') + library(page)
+  if(page==='ads')entries()
   if (page === 'links') {
     const root = document.createElement('div')
     root.className = 'tracking'
@@ -607,6 +596,7 @@ function render() {
 function controls(k, r) {
   return fields[k]
     .map(([name, kind, optional], i) => {
+      if(k==='ads'&&i===2)optional=true
       const attr = `name="f${i}" ${optional ? '' : 'required'}`
       const value = esc(r[i])
       const input = Array.isArray(kind)
@@ -698,7 +688,7 @@ function editor(k, index = -1, initial = [], imported = false, preferredDay=-1) 
     if (error.textContent) return
     const v = values()
     if (
-      fields[k].some(([, kind, optional], i) => !optional && !v[i] && !form.elements['f' + i].disabled)
+      fields[k].some(([, kind, optional], i) => !(k==='ads'&&i===2) && !optional && !v[i] && !form.elements['f' + i].disabled)
     ) {
       error.textContent = t(
         'Complète les champs obligatoires.',
@@ -858,6 +848,7 @@ function qr(row, url = campaign(row)) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]')
   if (!b || busy) return
+  if(page==='ads'&&adDirty()&&b.closest('.ad-board'))return report(adWarning)
   const [action, k, id] = b.dataset.do.split('-')
   const i = Number(id),
     r = keys.includes(k) ? rows(k)[i] : null

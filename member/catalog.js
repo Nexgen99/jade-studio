@@ -214,6 +214,7 @@ export function split(row) {
   return { total, shares, seller: (cents - paid) / 100 }
 }
 export function adText(row) {
+  if(!row[2])return [row[4]||row[0],row[3]].filter(Boolean).join('\n')
   return [row[4], formats[row[1]] + ' · ' + row[0] + ' · ' + cash(Number(row[2])), row[3]]
     .filter(Boolean)
     .join('\n')
