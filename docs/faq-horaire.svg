@@ -1,44 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-labelledby="titre desc" font-family="'Segoe UI',system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 456" width="1160" height="456" role="img" aria-labelledby="titre desc" font-family="'Segoe UI',system-ui,sans-serif">
   <title id="titre">Schéma de la grille Publication Facebook de l’Horaire</title>
-  <desc id="desc">Une colonne Nombre d’action et sept jours, du lundi 5 au dimanche 11 janvier. Les quatre compteurs indiquent 39, 0, 0 et 0. Le lundi, la première heure 09:00 donne 09:45, 10:30 et 11:15. Le mercredi, 18:30 donne 19:15, 20:00 et 20:45. Le vendredi, 22:30 donne 23:15, puis 00:00 +1 et 00:45 +1. Les heures calculées sont grisées. Les autres jours sont vides.</desc>
-  <rect width="1120" height="400" rx="16" fill="#152521"/>
+  <desc id="desc">Une colonne de repères indique Publication Facebook, puis + 45 min, + 1 h 30 et + 2 h 15. Suivent une colonne Nombre d’actions, à 39, 0, 0 et 0, et sept jours du lundi 5 au dimanche 11 janvier. Le mercredi 7 est sélectionné : son en-tête est vert avec un trait en haut. Le lundi, la première heure 09:00 donne 09:45, 10:30 et 11:15. Le mercredi, 18:30 donne 19:15, 20:00 et 20:45. Le vendredi, 22:30 donne 23:15, puis 00:00 +1 et 00:45 +1. Les heures calculées sont grisées. Les autres jours sont vides.</desc>
+  <rect width="1160" height="456" rx="16" fill="#152521"/>
   <text x="28" y="44" font-size="19" font-weight="700" fill="#f0faf6">Janvier 2026</text>
 
-  <rect x="28" y="66" width="1063" height="256" fill="#11221e"/>
-  <rect x="28" y="66" width="1063" height="64" fill="#1d302b"/>
-  <rect x="28" y="130" width="170" height="48" fill="#1d302b"/>
-  <rect x="328" y="178" width="763" height="144" fill="#292f30"/>
-  <rect x="328" y="66" width="109" height="64" fill="#62eabb"/>
-  <path d="M28 66h1063v256H28zM28 130h1063M28 178h1063M28 226h1063M28 274h1063M198 66v256M328 66v256M437 66v256M546 66v256M655 66v256M764 66v256M873 66v256M982 66v256" fill="none" stroke="#30483f"/>
+  <rect x="28" y="66" width="1104" height="304" fill="#13241f"/>
+  <rect x="28" y="66" width="1104" height="72" fill="#1b322b"/>
+  <rect x="28" y="196" width="200" height="174" fill="#152622"/>
+  <rect x="348" y="196" width="784" height="174" fill="#242e2c"/>
+  <rect x="572" y="66" width="112" height="72" fill="#204a3d"/>
+  <rect x="572" y="66" width="112" height="3" fill="#62eabb"/>
+  <path d="M28 66h1104v304H28zM28 138h1104M28 196h1104M28 254h1104M28 312h1104M228 66v304M348 66v304M460 66v304M572 66v304M684 66v304M796 66v304M908 66v304M1020 66v304" fill="none" stroke="#30483f"/>
 
-  <g font-size="14" font-weight="600" text-anchor="middle" fill="#effaf6">
-    <text x="263" y="103">Nombre d’action</text>
-    <text x="113" y="159">Publication Facebook</text>
+  <circle cx="57" cy="167" r="13" fill="#2672e4"/>
+  <text x="57" y="175" font-size="21" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">f</text>
+  <text x="80" y="172" font-size="14" font-weight="600" fill="#effaf6">Publication Facebook</text>
+  <path d="M57 196v139q0 6 6 6h6M57 219q0 6 6 6h6M57 277q0 6 6 6h6" fill="none" stroke="#48645a"/>
+  <g font-size="13" font-weight="600" fill="#b3c6c0">
+    <text x="80" y="230">+ 45 min</text><text x="80" y="288">+ 1 h 30</text><text x="80" y="346">+ 2 h 15</text>
   </g>
-  <g font-size="12" text-anchor="middle" fill="#c4d4cd">
-    <text x="382" y="92" fill="#08271d">Lun</text><text x="491" y="92">Mar</text><text x="600" y="92">Mer</text><text x="709" y="92">Jeu</text><text x="818" y="92">Ven</text><text x="927" y="92">Sam</text><text x="1036" y="92">Dim</text>
+
+  <text x="288" y="106" font-size="12" font-weight="600" text-anchor="middle" fill="#c2d7cf">Nombre d’actions</text>
+  <g font-size="11" font-weight="600" text-anchor="middle" fill="#c4d4cd" letter-spacing=".6">
+    <text x="404" y="95">LUN</text><text x="516" y="95">MAR</text><text x="628" y="95" fill="#62eabb">MER</text><text x="740" y="95">JEU</text><text x="852" y="95">VEN</text><text x="964" y="95">SAM</text><text x="1076" y="95">DIM</text>
   </g>
   <g font-size="16" font-weight="600" text-anchor="middle" fill="#f2f7f5">
-    <text x="382" y="115" fill="#08271d">5</text><text x="491" y="115">6</text><text x="600" y="115">7</text><text x="709" y="115">8</text><text x="818" y="115">9</text><text x="927" y="115">10</text><text x="1036" y="115">11</text>
+    <text x="404" y="119">5</text><text x="516" y="119">6</text><text x="628" y="119" fill="#62eabb">7</text><text x="740" y="119">8</text><text x="852" y="119">9</text><text x="964" y="119">10</text><text x="1076" y="119">11</text>
   </g>
 
-  <g fill="#0d1d1a" stroke="#3a564e">
-    <rect x="219" y="137" width="88" height="34" rx="9"/><rect x="219" y="185" width="88" height="34" rx="9"/><rect x="219" y="233" width="88" height="34" rx="9"/><rect x="219" y="281" width="88" height="34" rx="9"/>
-    <rect x="337" y="137" width="91" height="34" rx="9"/><rect x="446" y="137" width="91" height="34" rx="9"/><rect x="555" y="137" width="91" height="34" rx="9"/><rect x="664" y="137" width="91" height="34" rx="9"/><rect x="773" y="137" width="91" height="34" rx="9"/><rect x="882" y="137" width="91" height="34" rx="9"/><rect x="991" y="137" width="91" height="34" rx="9"/>
+  <g fill="#0d1c18" stroke="#406358">
+    <rect x="241" y="148" width="94" height="38" rx="9"/><rect x="241" y="206" width="94" height="38" rx="9"/><rect x="241" y="264" width="94" height="38" rx="9"/><rect x="241" y="322" width="94" height="38" rx="9"/>
   </g>
-  <g font-size="15" font-weight="700" text-anchor="middle" fill="#62eabb">
-    <text x="263" y="159">39</text><text x="263" y="207">0</text><text x="263" y="255">0</text><text x="263" y="303">0</text>
+  <g fill="#112e25" stroke="#386753">
+    <rect x="357" y="148" width="94" height="38" rx="9"/><rect x="469" y="148" width="94" height="38" rx="9"/><rect x="581" y="148" width="94" height="38" rx="9"/><rect x="693" y="148" width="94" height="38" rx="9"/><rect x="805" y="148" width="94" height="38" rx="9"/><rect x="917" y="148" width="94" height="38" rx="9"/><rect x="1029" y="148" width="94" height="38" rx="9"/>
   </g>
-  <g font-family="monospace" font-size="15" font-weight="600" text-anchor="middle">
-    <g fill="#62eabb"><text x="382" y="159">09:00</text><text x="600" y="159">18:30</text><text x="818" y="159">22:30</text></g>
-    <g fill="#92aaa2"><text x="491" y="159">--:--</text><text x="709" y="159">--:--</text><text x="927" y="159">--:--</text><text x="1036" y="159">--:--</text></g>
-    <g fill="#bbc4c4">
-      <text x="382" y="207">09:45</text><text x="491" y="207">--:--</text><text x="600" y="207">19:15</text><text x="709" y="207">--:--</text><text x="818" y="207">23:15</text><text x="927" y="207">--:--</text><text x="1036" y="207">--:--</text>
-      <text x="382" y="255">10:30</text><text x="491" y="255">--:--</text><text x="600" y="255">20:00</text><text x="709" y="255">--:--</text><text x="818" y="255">00:00 +1</text><text x="927" y="255">--:--</text><text x="1036" y="255">--:--</text>
-      <text x="382" y="303">11:15</text><text x="491" y="303">--:--</text><text x="600" y="303">20:45</text><text x="709" y="303">--:--</text><text x="818" y="303">00:45 +1</text><text x="927" y="303">--:--</text><text x="1036" y="303">--:--</text>
-    </g>
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <g fill="#ecfaf4"><text x="288" y="172">39</text><text x="288" y="230">0</text><text x="288" y="288">0</text><text x="288" y="346">0</text></g>
+    <g fill="#62eabb"><text x="404" y="172">09:00</text><text x="628" y="172">18:30</text><text x="852" y="172">22:30</text></g>
+    <g fill="#92aaa2"><text x="516" y="172">--:--</text><text x="740" y="172">--:--</text><text x="964" y="172">--:--</text><text x="1076" y="172">--:--</text></g>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#bac5c2">
+    <text x="404" y="230">09:45</text><text x="516" y="230">--:--</text><text x="628" y="230">19:15</text><text x="740" y="230">--:--</text><text x="852" y="230">23:15</text><text x="964" y="230">--:--</text><text x="1076" y="230">--:--</text>
+    <text x="404" y="288">10:30</text><text x="516" y="288">--:--</text><text x="628" y="288">20:00</text><text x="740" y="288">--:--</text><text x="852" y="288">00:00 +1</text><text x="964" y="288">--:--</text><text x="1076" y="288">--:--</text>
+    <text x="404" y="346">11:15</text><text x="516" y="346">--:--</text><text x="628" y="346">20:45</text><text x="740" y="346">--:--</text><text x="852" y="346">00:45 +1</text><text x="964" y="346">--:--</text><text x="1076" y="346">--:--</text>
   </g>
 
-  <text x="28" y="350" font-size="13" fill="#d8e7e1">Cases vertes : à remplir. Cases grises : calculées toutes les 45 minutes, non modifiables. +1 : le lendemain.</text>
-  <text x="28" y="376" font-size="12.5" fill="#a9c4bc">Schéma simplifié établi d’après l’interface du site, avec des heures fictives. Aucune publication n’est envoyée à Facebook.</text>
+  <text x="28" y="402" font-size="13" fill="#d8e7e1">En-tête vert : jour sélectionné. Cases encadrées : à remplir. Cases grises : calculées, non modifiables. +1 : le lendemain.</text>
+  <text x="28" y="428" font-size="12.5" fill="#a9c4bc">Schéma simplifié établi d’après l’interface du site, avec des heures fictives. Aucune publication n’est envoyée à Facebook.</text>
 </svg>

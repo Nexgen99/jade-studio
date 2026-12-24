@@ -283,7 +283,7 @@ Cliquez sur le titre d’une section pour la réduire ou l’ouvrir. Ces choix r
 
 ### Comment retrouver un élément enregistré ?
 
-Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance, sauf dans Mes tâches, où les accents comptent. Le Créateur de publicités n’a pas de recherche, car toute la semaine est affichée.
+Utilisez le champ « Rechercher… » dans l’outil concerné. Les majuscules et les accents n’ont pas d’importance, sauf dans Mes tâches, où les accents comptent. Le Créateur de publicités et l’Horaire n’ont pas de recherche, car ils affichent la semaine.
 
 ### Comment modifier, copier ou supprimer un élément ?
 
@@ -411,19 +411,28 @@ Chaque règle crée une seule tâche à la fois, au plus une fois par jour.
 
 ### Comment planifier une activité ?
 
-Choisissez un jour, puis cliquez sur « Ajouter ». Indiquez la date, l’heure, l’activité et des notes au besoin. Le formulaire propose 9 h par défaut.
+Ouvrez le [Tableau de bord](#tableau-de-bord), puis cliquez sur « Planifier une activité ». Indiquez la date, l’heure, l’activité et des notes au besoin. Le formulaire propose 9 h par défaut.
 
 *Exemple* « Webinaire de lancement » le mardi à 19 h, avec le lien de la salle dans les notes
 
+### Où sont passées la recherche et la liste des activités ?
+
+La carte placée sous la grille, avec la recherche, la liste et le bouton « Ajouter », a été retirée de l’Horaire. **Vos activités sont conservées.** Choisissez un jour dans la grille pour voir les siennes dessous, puis cliquez sur une activité pour la modifier.
+
+> [!NOTE]
+> L’Horaire n’offre plus de bouton pour supprimer une activité. Vous pouvez en modifier le texte ou la date.
+
 ### Comment noter mes heures de publication Facebook ?
 
-La grille en haut de l’Horaire présente la semaine choisie, du lundi au dimanche.
+La grille de l’Horaire présente la semaine choisie, du lundi au dimanche. Le jour sélectionné a un en-tête vert. Les cases à remplir sont encadrées.
 
-![Schéma de la grille avec quatre compteurs, les premières heures saisies et les heures suivantes grisées](docs/faq-horaire.svg)
+![Schéma de la grille avec les intervalles à gauche, le mercredi sélectionné, les premières heures saisies et les heures suivantes grisées](docs/faq-horaire.svg)
 
 1. Sur la ligne **Publication Facebook**, cliquez sur la case du jour voulu.
 2. Tapez l’heure en **4 chiffres**, de `0000` à `2359`. Par exemple, `0900` devient 09:00.
-3. Les trois heures suivantes se calculent toutes seules, à **45 minutes** d’intervalle. Elles sont grisées et ne se modifient pas.
+3. Les trois heures suivantes se calculent toutes seules, à **45 minutes** d’intervalle. Elles sont grisées et ne se modifient pas. À gauche, les repères **+ 45 min**, **+ 1 h 30** et **+ 2 h 15** indiquent l’écart avec la première heure.
+
+Sur un petit écran, faites défiler la grille vers la droite : la colonne des repères reste visible.
 
 *Exemple* `2230` le vendredi donne 23:15, puis 00:00 +1 et 00:45 +1. Le **+1** indique que l’heure tombe le lendemain.
 
@@ -432,7 +441,7 @@ L’heure est enregistrée automatiquement dans votre compte, pour cette date se
 > [!IMPORTANT]
 > La grille est un aide-mémoire. Jade Studio ne publie rien sur Facebook et n’envoie pas de rappel à ces heures.
 
-### À quoi servent les quatre nombres d’action ?
+### À quoi servent les quatre nombres d’actions ?
 
 Ce sont des compteurs à remplir vous-même. Ils indiquent 39, 0, 0 et 0 au départ. Entrez un nombre entier : il est enregistré automatiquement dans votre compte et reste le même d’une semaine à l’autre. Ces nombres ne changent pas les heures et ne déclenchent aucune action.
 

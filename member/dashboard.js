@@ -235,19 +235,21 @@ function clockValue(raw){
   return /^([01]\d|2[0-3])[0-5]\d$/.test(digits)?digits.slice(0,2)+':'+digits.slice(2):null
 }
 function actionWeek(week,monday){
-  const count=t("Nombre d’action","Action count","Número de acciones")
+  const count=t("Nombre d’actions","Action count","Número de acciones")
   const post=t("Publication Facebook","Facebook post","Publicación en Facebook")
   const counter=i=>`<div><input disabled data-slot="count${i}" id="fb-actions-${i}" type="number" min="0" max="999999999" step="1" value="${i?0:39}" aria-label="${i?i+1:post} · ${count}"></div>`
   const times=Array.from({length:7},(_,i)=>{
     const day=shift(monday,i)
     return `<div><input disabled class="action-time" data-slot="${dateKey(day)}" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="--:--" aria-label="${post} · ${esc(date(day))} · 00:00–23:59"></div>`
   }).join('')
-  return `<div class="action-scroll"><div class="week action-week" data-monday="${dateKey(monday)}">
+  return `<div class="action-scroll" tabindex="0" role="region" aria-label="${post}"><div class="week action-week" data-monday="${dateKey(monday)}">
     <div></div><strong>${count}</strong>${week}
-    <label for="fb-actions-0">${post}</label>${counter(0)}${times}
-    ${[1,2,3].map(i=>'<div></div>'+counter(i)+Array.from({length:7},(_,d)=>
+    <label for="fb-actions-0"><b class="fb-mark" aria-hidden="true">f</b>${post}</label>${counter(0)}${times}
+    ${[1,2,3].map(i=>`<label class="interval" for="fb-actions-${i}">+ ${["45 min","1 h 30","2 h 15"][i-1]}</label>`+counter(i)+Array.from({length:7},(_,d)=>
       `<div class="auto-slot"><span data-follow="${dateKey(shift(monday,d))}">--:--</span></div>`).join('')).join('')}
-  </div></div>`
+  </div></div>
+  <div class="schedule-hint"><span>${icon('clock')}${t('Saisis 4 chiffres','Enter 4 digits','Introduce 4 cifras')} <b>1830 → 18:30</b></span>
+  <span>${t('Heures grisées à intervalles de 45 min','Grey times at 45-minute intervals','Horas en gris a intervalos de 45 min')}</span></div>`
 }
 function bindSchedule(grid){
   function refreshTimes(field){
@@ -621,7 +623,8 @@ function library(k) {
       ${adToolbar()}<div class="actions">      ${count<7&&readDraft()?.title?btn('import','plus',t('Importer le brouillon local','Import local draft','Importar borrador local'),'secondary'):''}</div>
       <div id="entries"></div></section>`
   }
-  return `${k === 'calendar' ? `<section class="panel agenda">${agenda()}</section>` : ''}
+  if(k==="calendar")return `<section class="panel agenda schedule-panel">${agenda()}</section>`
+  return `
  <section class="panel"><div class="row"><h2>${names[k]} <span class="count">${rows(k).length}</span></h2>${plus(k)}</div>
  <p>${notes[k] || t('Ces éléments restent dans ton compte. Aucun envoi externe.', 'Saved in your account. No external messages sent.', 'Guardado en tu cuenta. Sin envíos externos.')}</p>
  ${k === 'invites' ? `<div class="summary">${inviteStates.map((s, i) => `<span>${s} <b>${rows(k).filter((r) => Number(r[5] || 0) === i).length}</b></span>`).join('')}</div>` : ''}
